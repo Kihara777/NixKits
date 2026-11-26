@@ -116,7 +116,7 @@ let
       - insert:
         - id: ${p.id}
           name: ${builtins.toJSON p.name}
-        ${lib.optionalString (p.config != { }) "config: ${builtins.toJSON p.config}\n"}
+          ${lib.optionalString (p.config != { }) "config: ${builtins.toJSON p.config}\n"}
     '') cfg.plugins.packages}
     ${lib.optionalString (presetDefault != null) ''
       # 新会话默认预设：`agent-preset-registry` 行的 config.default（**必填**，
