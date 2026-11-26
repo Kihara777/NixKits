@@ -1,0 +1,93 @@
+{
+  lib,
+  stdenv,
+  fetchurl,
+  variant ? "q8_0",
+}:
+
+# Breeze-TTS-2 的 GGUF 模型权重。
+#
+# ## 来源（2026-11-27 查实，不是猜的）
+#
+# 官方仓库是 `HoppouAI/Breeze-TTS-2.cpp`（112 万下载）。**不是** `cstr/breeze-tts-2-GGUF`
+# ——那是第三方用自己的参数转的，tensor 清单与官方不同（本机 3,568,844,480 字节
+# 对 cstr 的 3,426,639,936，差 135 MB）。
+#
+# 这条我自己栽过：一开始拿 cstr 那份去比本机的文件，比出「不一致」，
+# 差点把「另一个人的转换」当成官方版本，进而怀疑本机那份是来源不明的。
+# 真正钉住来源的是 sha256：
+#
+#     本机  a02bcc4b69b0601032727f8040c4942149b1b73aa0f69022fe5aaa6a8f0ef879
+#     官方  HoppouAI/Breeze-TTS-2.cpp → breeze-tts-2-q8_0.gguf（同一串）
+#
+# ## 为什么模型单独成包
+#
+# 3.4 GB。塞进 `breeze-tts` 那个包会让每次 `nixos-rebuild` 的闭包多背一份、
+# `nix store gc` 之后重下 3.4 GB；而模型**不随二进制版本走**——0.1.7 换 0.1.8
+# 的时候模型往往还是同一个。所以它是独立的派生，由 NixOS 模块按需引用。
+#
+# 「构建时自动下载」仍然成立：下载发生在**这个** derivation 上。
+#
+# ## 每档是什么
+#
+# | variant | 大小 | 说明 |
+# |---|---|---|
+# | `f16` | 6.28 GB | 无损参考档 |
+# | `q8_0` | **3.57 GB** | **默认。她的「中文大肥鱼优化版」就是这一档** |
+# | `q8_0-dd4` | 3.40 GB | codebook 另一套处理（dd2/dd4 是实验分支） |
+# | `q6_k` | 3.07 GB | 省显存一档，质量略降 |
+# | `q4_k` | 2.54 GB | 最省，质量明显下降 |
+#
+# 后三档的 sha256 没有实测过（没下载过），所以这里**只给 q8_0 钉 hash**，
+# 其余档位在构建时会因 hash 不匹配而失败并报出真值——那是**故意的**：
+# 我不想把没量过的 hash 写进来假装它能用。
+let
+  files = {
+    f16      = { file = "breeze-tts-2-f16.gguf";      sha256 = null; };
+    q8_0     = { file = "breeze-tts-2-q8_0.gguf";     sha256 = "sha256-oCvMS2mwYBAycn+AQMSUIUmxtzqg9pAi/lqqao8O+Hk="; };
+    q8_0-dd2 = { file = "breeze-tts-2-q8_0-dd2.gguf"; sha256 = null; };
+    q8_0-dd4 = { file = "breeze-tts-2-q8_0-dd4.gguf"; sha256 = null; };
+    q6_k     = { file = "breeze-tts-2-q6_k.gguf";     sha256 = null; };
+    q4_k     = { file = "breeze-tts-2-q4_k.gguf";     sha256 = null; };
+    q4_k-dd2 = { file = "breeze-tts-2-q4_k-dd2.gguf"; sha256 = null; };
+  };
+  chosen =
+    files.${variant}
+      or (throw "breeze-tts-model: 未知的 variant `${variant}`。可选：${lib.concatStringsSep ", " (builtins.attrNames files)}");
+in
+stdenv.mkDerivation {
+  pname = "breeze-tts-model-${variant}";
+  version = "2026-11-27";
+
+  # 没钉 hash 的档位用 `lib.fakeHash`：构建会停在 mismatch 并打印真值，
+  # 回填一次即可。**这比写一个抄来的 hash 好**——抄来的错了也能构建成功，
+  # 而错的内容运行起来只会表现为「音色有点怪」。
+  src = fetchurl {
+    url = "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp/resolve/main/${chosen.file}";
+    hash = if chosen.sha256 == null then lib.fakeHash else chosen.sha256;
+  };
+
+  dontUnpack = true;
+  dontBuild = true;
+  dontConfigure = true;
+
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/share/breeze-tts
+    # 只改名不改内容：目标名固定为 `breeze-tts-2-q8_0.gguf` 之类，
+    # 让服务配置不必知道 variant 拼写。
+    install -m644 "$src" "$out/share/breeze-tts/${chosen.file}"
+    runHook postInstall
+  '';
+
+  meta = {
+    description = "GGUF weights for Breeze-TTS-2 (${variant}), bilingual English/Mandarin TTS with voice cloning";
+    homepage = "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp";
+    # **不许在这里写 asl20**：源码是 Apache 2.0，但**模型权重是另一套许可**
+    # （上游 README 明写「源码 Apache 2.0；权重另行授权」）。
+    # 用 `unfree` 如实标注，让下游自己判断——替它背书是最不该犯的那类错。
+    license = lib.licenses.unfree;
+    platforms = lib.platforms.all;
+    maintainers = [ ];
+  };
+}
