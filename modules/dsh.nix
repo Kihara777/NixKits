@@ -460,6 +460,39 @@ in
       '';
     };
 
+    publicUrl = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "http://harukax.lan:8625/";
+      description = ''
+        **对外可达的根地址**，传成 `--public-url`。不设时 dsh 用 listener 自己的
+        origin（也就是 `http://127.0.0.1:8615`）。
+
+        ## 为什么这个选项必须存在（2026-11-27 实机暴露）
+
+        她打开「设置 → 远程连接」，页面顶着一条警告：
+
+            当前地址无法用于跨设备登录。请用另一台设备能访问的地址重新启动服务。
+
+        而「访问地址」显示的是 `http://127.0.0.1:8615/?token=…` ——
+        **`127.0.0.1` 在手机上指的是手机自己**。配对二维码里编码的正是这个
+        地址（`<advertisedUrl>/?login=qr#<token>`），所以扫出来必然打不开。
+
+        根因是 `dsh-web-app` 的 `appRootUrl = () => publicUrl ?? ctx.webServer.getOrigin()`：
+        不传 `--public-url`，它就用 listener 的 origin，而 listener 为了安全
+        只绑 loopback。**这是一个「不配置就默默给出一个永远用不了的地址」的默认值。**
+
+        ## 填什么
+
+        · 局域网：`http://<主机名或局域网 IP>:<reverseProxy.port>/`
+          （本项目里就是 `http://harukax.lan:8625/`）
+        · 走 VPN / 公网：`https://<你的域名>/`
+
+        **结尾带斜杠**：`create()` 只在缺斜杠时补，补出来的 `/?` 与手写的
+        `?` 会生成不同的 URL 字面量，而凭据是对 URL 整体签的。
+      '';
+    };
+
     port = lib.mkOption {
       type = lib.types.port;
       default = 8615;
@@ -1214,7 +1247,11 @@ in
         # ExecStart 只引用稳定路径 /run/dsh/current（activation script 在每次
         # switch/boot 时翻链）——插件包更新不改变本 unit 的内容，switch 不再
         # 在激活阶段重启 dsh，在途工具调用零中断。
-        ExecStart = "${lib.getExe pkgs.nodejs} --expose-internals /run/dsh/current/lib/node_modules/@deepseek-ai/dsh/lib/bin.js web --host ${cfg.host} --port ${toString cfg.port} ${lib.concatMapStringsSep " " (h: "--trusted-host ${h}") cfg.trustedHosts}";
+        # **`--public-url` 决定 dsh 对外宣称的地址**（2026-11-27 加）。
+        # 不传时它退回 listener 的 origin（loopback），而「设置 → 远程连接」
+        # 里的配对二维码正是拿这个地址拼的——于是码扫出来必然打不开，
+        # 页面上还会顶一条「当前地址无法用于跨设备登录」。
+        ExecStart = "${lib.getExe pkgs.nodejs} --expose-internals /run/dsh/current/lib/node_modules/@deepseek-ai/dsh/lib/bin.js web --host ${cfg.host} --port ${toString cfg.port} ${lib.concatMapStringsSep " " (h: "--trusted-host ${h}") cfg.trustedHosts}${lib.optionalString (cfg.publicUrl != null) " --public-url ${lib.escapeShellArg cfg.publicUrl}"}";
         WorkingDirectory = cfg.dshHome;
         Restart = "always";
         # 快速恢复：dsh 上游有已知崩溃 bug（cordis-plugin-timer 的 Context
