@@ -115,12 +115,18 @@ in
       };
       model = lib.mkOption {
         type = lib.types.path;
-        # **让包自己报路径**（`passthru.modelPath`），不在这里拼文件名——
-        # `q8_0-dd2` 那种带后缀的档位，字符串拼接很容易拼成
-        # `breeze-tts-2-dd2.gguf` 然后服务起不来，而且报的是「模型文件不存在」，
-        # 看不出是拼错了名字。
-        default = cfg.breeze.modelPackage.passthru.modelPath;
-        defaultText = lib.literalExpression "''${cfg.breeze.modelPackage.passthru.modelPath}";
+        # **文件名由包报（`passthru.modelFile`），路径在这里拼。**
+        #
+        # 反过来做会踩一个静默坑：包里的 `passthru.modelPath` 若用
+        # `placeholder "out"`，那个 placeholder 只有在**包自己的 builder 里**
+        # 才指向 `$out`；被插进 systemd unit 的文本时，它会指向**unit** 的
+        # store 路径（实测：`…-unit-breeze-tts.service/share/breeze-tts/…`，
+        # 那个路径不存在）。服务启动报「模型文件不存在」，看不出是拼错。
+        #
+        # 而 `${cfg.breeze.modelPackage}` 求值出来就是那个 derivation 的
+        # outPath 字符串，不随上下文变。
+        default = "${cfg.breeze.modelPackage}/share/breeze-tts/${cfg.breeze.modelPackage.passthru.modelFile}";
+        defaultText = lib.literalExpression "''${cfg.breeze.modelPackage}/share/breeze-tts/''${cfg.breeze.modelPackage.passthru.modelFile}";
         description = "GGUF 模型文件路径。默认取 modelPackage 里的那一份。";
       };
       modelPackage = lib.mkOption {
