@@ -2,7 +2,15 @@
   lib,
   stdenv,
   fetchurl,
-  variant ? "q8_0",
+  # **她 2026-11-27 定的词**：这个选项切的是**量化档**，不是「官方/非官方」。
+  # 官方只有一个来源（`HoppouAI/Breeze-TTS-2.cpp`）；「切来源」是伪需求，
+  # 那是我早期把第三方的 `cstr` 转换误当官方之后编出来的。
+  #
+  # 参数名不叫 `version`：Nix 里那是**包版本**（本包是 2026-11-27），
+  # 两者同名会让 `breeze-tts-model.override { version = "q6_k"; }` 与
+  # 「把包版本改成 q6_k」长得一模一样。所以这里叫 `modelVersion`，
+  # 而它的取值就是量化档名。
+  modelVersion ? "q8_0",
 }:
 
 # Breeze-TTS-2 的 GGUF 模型权重。
@@ -30,7 +38,7 @@
 #
 # ## 每档是什么
 #
-# | variant | 大小 | 说明 |
+# | `modelVersion` | 大小 | 说明 |
 # |---|---|---|
 # | `f16` | 6.28 GB | 无损参考档 |
 # | `q8_0` | **3.57 GB** | **默认。她的「中文大肥鱼优化版」就是这一档** |
@@ -52,11 +60,11 @@ let
     q4_k-dd2 = { file = "breeze-tts-2-q4_k-dd2.gguf"; sha256 = null; };
   };
   chosen =
-    files.${variant}
-      or (throw "breeze-tts-model: 未知的 variant `${variant}`。可选：${lib.concatStringsSep ", " (builtins.attrNames files)}");
+    files.${modelVersion}
+      or (throw "breeze-tts-model: 未知的 modelVersion `${modelVersion}`。可选：${lib.concatStringsSep ", " (builtins.attrNames files)}");
 in
 stdenv.mkDerivation {
-  pname = "breeze-tts-model-${variant}";
+  pname = "breeze-tts-model-${modelVersion}";
   version = "2026-11-27";
 
   # 没钉 hash 的档位用 `lib.fakeHash`：构建会停在 mismatch 并打印真值，
@@ -65,6 +73,14 @@ stdenv.mkDerivation {
   src = fetchurl {
     url = "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp/resolve/main/${chosen.file}";
     hash = if chosen.sha256 == null then lib.fakeHash else chosen.sha256;
+  };
+
+  # **由包自己报文件名**，别让调用方去猜（`q8_0-dd2` 这种带后缀的档位，
+  # 用字符串拼名字很容易拼成 `breeze-tts-2-dd2.gguf`）。
+  # 服务模块拿 `${pkg.passthru.modelPath}` 即可。
+  passthru = {
+    modelFile = chosen.file;
+    modelPath = "${placeholder "out"}/share/breeze-tts/${chosen.file}";
   };
 
   dontUnpack = true;
@@ -81,7 +97,7 @@ stdenv.mkDerivation {
   '';
 
   meta = {
-    description = "GGUF weights for Breeze-TTS-2 (${variant}), bilingual English/Mandarin TTS with voice cloning";
+    description = "GGUF weights for Breeze-TTS-2 (${modelVersion}), bilingual English/Mandarin TTS with voice cloning";
     homepage = "https://huggingface.co/HoppouAI/Breeze-TTS-2.cpp";
     # **不许在这里写 asl20**：源码是 Apache 2.0，但**模型权重是另一套许可**
     # （上游 README 明写「源码 Apache 2.0；权重另行授权」）。

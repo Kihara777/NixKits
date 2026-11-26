@@ -52,15 +52,96 @@ in
         default = 8605;
         description = "Breeze 本体端口（只监听 127.0.0.1）。她 2026-11-15 定的。";
       };
+      parallel = lib.mkOption {
+        type = lib.types.ints.positive;
+        default = 2;
+        description = ''
+          并发槽数。**不是越大越好**：文档说 chunk-first 会在「GPU too busy」时
+          自己变大，4 个流抢 GPU 只会让首块更晚。她 2026-11-17 从 1 提到 2。
+        '';
+      };
+      splitChars = lib.mkOption {
+        type = lib.types.ints.positive;
+        default = 1000;
+        description = ''
+          切片长度。**这是流式能不能用、以及「语气是不是连贯」的关键**：
+          文档说「Each piece starts a new prompt」——每段重新起 prompt 就是重新起调。
+          100/300 时她听出「明显的两种声线」。1000 通常只切 1-2 段。
+        '';
+      };
+      webUi = {
+        enable = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = ''
+            Breeze 自带的 web UI（`--webui`）。**loopback 上始终可访问**；
+            `exposePort` 决定要不要给局域网。
+          '';
+        };
+        exposePort = lib.mkOption {
+          type = lib.types.nullOr lib.types.port;
+          default = 8626;
+          description = ''
+            局域网访问端口。`null` = 只在本机。
+
+            为什么单开一个端口而不是挂到 8625 下面：8625 是 dsh 的 vhost，
+            Breeze 的 UI 与 dsh 的认证边界不同——**混在同一个 vhost 里，
+            等于让「能看语音界面」的人自动获得 dsh 的访问面**。分开之后
+            哪个端口能做什么是一目了然的。
+
+            同理，这里**不带 `autoAuth`**：Breeze 的 web UI 是给人试听和
+            调音色用的，它不需要 dsh 的 token，也不该替它注入。
+          '';
+        };
+      };
+      modelVersion = lib.mkOption {
+        type = lib.types.enum [ "f16" "q8_0" "q8_0-dd2" "q8_0-dd4" "q6_k" "q4_k" "q4_k-dd2" ];
+        default = "q8_0";
+        description = ''
+          **量化档**（不是「官方/非官方」——官方只有一个来源）。
+
+          | 档 | 大小 | 说明 |
+          |---|---|---|
+          | `f16` | 6.28 GB | 无损参考档 |
+          | `q8_0` | **3.57 GB** | **默认。她一直在用的这一档** |
+          | `q8_0-dd2` / `q8_0-dd4` | 3.32 / 3.40 GB | codebook 的另一套处理 |
+          | `q6_k` | 3.07 GB | 省显存一档 |
+          | `q4_k` / `q4_k-dd2` | 2.54 / 2.46 GB | 最省，质量明显下降 |
+
+          注意：包内**只给 `q8_0` 钉了 hash**，其余档构建时会停在 mismatch
+          并打印真值——那是故意的，抄来的 hash 错了也能构建成功，
+          而错的内容只会表现为「音色有点怪」，只有听的人能发现。
+        '';
+      };
       model = lib.mkOption {
         type = lib.types.path;
-        default = "${dataDir}/breeze-tts-2-q8_0.gguf";
-        description = "GGUF 模型路径。3.4 GB。";
+        # **让包自己报路径**（`passthru.modelPath`），不在这里拼文件名——
+        # `q8_0-dd2` 那种带后缀的档位，字符串拼接很容易拼成
+        # `breeze-tts-2-dd2.gguf` 然后服务起不来，而且报的是「模型文件不存在」，
+        # 看不出是拼错了名字。
+        default = cfg.breeze.modelPackage.passthru.modelPath;
+        defaultText = lib.literalExpression "''${cfg.breeze.modelPackage.passthru.modelPath}";
+        description = "GGUF 模型文件路径。默认取 modelPackage 里的那一份。";
+      };
+      modelPackage = lib.mkOption {
+        type = lib.types.package;
+        default = pkgs.callPackage ../packages/breeze-tts-model.nix { modelVersion = cfg.breeze.modelVersion; };
+        defaultText = lib.literalExpression "pkgs.callPackage ../packages/breeze-tts-model.nix { inherit modelVersion; }";
+        description = "提供 GGUF 的派生。默认按 modelVersion 现取，**构建时自动下载**。";
       };
       package = lib.mkOption {
-        type = lib.types.path;
-        default = "${dataDir}/bin";
-        description = "解压后的 breeze 二进制目录（已 patchelf 过，见下）。";
+        type = lib.types.package;
+        default = pkgs.callPackage ../packages/breeze-tts.nix { };
+        defaultText = lib.literalExpression "pkgs.callPackage ../packages/breeze-tts.nix { }";
+        description = ''
+          Breeze 运行时。2026-11-27 起走 NixKits 的 `packages/breeze-tts.nix`
+          （官方 release 预编译件 + autoPatchelf），不再用 `~/.local/share`
+          里手工 patchelf 过的那份。
+
+          旧路径留下的注释仍然成立、但**不再是必须的**：那时二进制是从 tarball
+          解压的通用 Linux 构建，在 NixOS 上跑不起来（要 `/lib64/ld-linux`），
+          所以用 patchelf 改过 interpreter 与 rpath。现在这个由打包流程做。
+        '';
       };
     };
 
@@ -180,7 +261,8 @@ in
         ];
         ExecStart = "${cfg.breeze.package}/breeze-server ${cfg.breeze.model} "
           + "--host 127.0.0.1 --port ${toString cfg.breeze.port} "
-          + "--parallel 2 --split-chars 1000 "
+          + "--parallel ${toString cfg.breeze.parallel} --split-chars ${toString cfg.breeze.splitChars} "
+          + lib.optionalString cfg.breeze.webUi.enable "--webui "
           + "--voices-dir ${dataDir}/voices";
         Restart = "on-failure";
         RestartSec = "5s";
@@ -198,5 +280,40 @@ in
       DSH_VOICE_ENDPOINT = "http://127.0.0.1:${toString cfg.breeze.port}";
       DSH_VOICE_AUTO = if cfg.autoSpeak then "1" else "0";
     };
+
+    # ── Breeze web UI 的局域网入口（2026-11-27 她要求的「前端服务代理」）──
+    #
+    # 照 dsh 那套 8625 的形状，但**故意不复用它的 vhost**：
+    #   · 8625 走 dsh 的 token 与 autoAuth，Breeze 的 UI 不需要也不必知道 token；
+    #   · Breeze 的 web UI 是试听/调音色用的工具页，暴露面比 dsh 小得多。
+    # 合成一个 vhost 会让「谁能看语音界面」自动等于「谁能进 dsh」。
+    #
+    # 依赖 `services.lighttpd.enable`：本模块不自建实例，只往已有的那份
+    # 追加 vhost 与所需模块（`enableModules` 是 listOf，会拼接）。
+    assertions = lib.optional (cfg.breeze.enable && cfg.breeze.webUi.enable && cfg.breeze.webUi.exposePort != null) {
+      assertion = config.services.lighttpd.enable;
+      message = "services.dsh-voice.breeze.webUi.exposePort 需要 services.lighttpd.enable = true（与 nixkits.dsh.reverseProxy 同一前提）";
+    };
+
+    services.lighttpd.enableModules = lib.mkIf (cfg.breeze.enable && cfg.breeze.webUi.enable && cfg.breeze.webUi.exposePort != null) [
+      "mod_proxy"
+      "mod_setenv"
+    ];
+
+    services.lighttpd.extraConfig = lib.mkIf (cfg.breeze.enable && cfg.breeze.webUi.enable && cfg.breeze.webUi.exposePort != null) ''
+      # Breeze web UI —— 局域网访问。**只反代 UI，不反代 /v1**：
+      # 推理接口留在 loopback 上，插件走 DSH_VOICE_ENDPOINT 直连。
+      # 把 /v1 也暴露出去等于给同一网段开一个「随便调模型」的入口，
+      # 而她的需求只是「手机上能打开试听页」。
+      $HTTP["remoteip"] =~ ".*" {
+        $SERVER["socket"] == "0.0.0.0:${toString cfg.breeze.webUi.exposePort}" {
+          proxy.server = ( "" => ( ( "host" => "127.0.0.1", "port" => ${toString cfg.breeze.port} ) ) )
+          # 音频是流式回来的：默认 `stream-response-body = 0` 会先把整段
+          # 收完再发，界面点一下要等十几秒才出声（2026-11-17 在 dsh 那侧
+          # 实测过同一条：直连 283ms、经反代 28s）。
+          server.stream-response-body = 1
+        }
+      }
+    '';
   };
 }
