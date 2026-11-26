@@ -1198,7 +1198,22 @@ in
         ${lib.optionalString (cfg.plugins.packages != []) ''
           rm -rf ${cfg.dshHome}/node_modules
           mkdir -p ${cfg.dshHome}/node_modules
-          ln -sfn /run/dsh/current/lib/node_modules/@deepseek-ai/dsh/node_modules/@kihara777 ${cfg.dshHome}/node_modules/@kihara777
+          # **逐条链接，不硬编码 scope 名**（2026-11-27 修）。
+          #
+          # 原来这里写死了 `@kihara777` 与 `@deepseek-ai` 两个 scope。
+          # 而**无 scope 的插件**（如 `ds-harness-remote`）落在 node_modules 根下，
+          # 两个 scope 链接都不覆盖它 —— 症状是启动日志里一句
+          #     ds-harness-remote (ds-harness-remote): failed to import:
+          #     ModuleNotFoundError: Cannot find package 'ds-harness-remote'
+          # 而 `ls` 那个 store 目录**看得见这个包**，于是很容易以为「装错了版本」。
+          #
+          # 现在遍历上游 node_modules 的每一项：目录（scope 如 @kihara777）与
+          # 文件（无 scope 的包）都链接过去。这样「装了个新插件但它没有被暴露」
+          # 这类问题从机制上消失，而不是靠记得来补第三行 ln。
+          for entry in /run/dsh/current/lib/node_modules/@deepseek-ai/dsh/node_modules/*; do
+            [ -e "$entry" ] || continue
+            ln -sfn "$entry" "${cfg.dshHome}/node_modules/$(basename "$entry")"
+          done
           # ⚠️ `@deepseek-ai` 这一条**不是可选的**（2026-10-02 实测）：
           # 预设自带的插件文件（掌灯模式的 `components/lib/*.js`、新闻三要素的
           # `plugins/*.js`）用**裸包名** import `@deepseek-ai/schemastery`、
