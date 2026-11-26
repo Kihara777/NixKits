@@ -25,6 +25,13 @@
     kitsfmtDrv = pkgs.callPackage ./packages/kitsfmt.nix { };
   in {
     packages = rec {
+      # Breeze-TTS-2.cpp（2026-11-27）：本地语音合成的运行时。
+      # 打的是官方 release 的 linux-x64-vulkan 预编译件——从源码编要拉整套
+      # Vulkan SDK，而产物依赖实测只有 libvulkan.so.1 一条（见包内注释）。
+      # **模型不在这里**：3.4 GB 的 GGUF 是独立的 `breeze-tts-model` 派生，
+      # 因为它不随二进制版本走，塞进同一个闭包等于每次换代多背一份。
+      breeze-tts           = pkgs.callPackage ./packages/breeze-tts.nix { };
+      breeze-tts-model     = pkgs.callPackage ./packages/breeze-tts-model.nix { };
       blender-mcp          = pkgs.callPackage ./packages/blender-mcp.nix { };
       codewhale            =
         if pkgs.stdenv.hostPlatform.isRiscV
