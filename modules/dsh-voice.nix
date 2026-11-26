@@ -265,7 +265,15 @@ in
           "VK_ICD_FILENAMES=${pkgs.mesa}/share/vulkan/icd.d/radeon_icd.x86_64.json"
           "VK_DRIVER_FILES=${pkgs.mesa}/share/vulkan/icd.d/radeon_icd.x86_64.json"
         ];
-        ExecStart = "${cfg.breeze.package}/breeze-server ${cfg.breeze.model} "
+        # **`/bin/` 不能少**（2026-11-27 实机栽过）：
+        # `package` 从「一个放二进制的目录」换成了「derivation」，
+        # 而 derivation 的结构是 `$out/bin/…`。写成 `${pkg}/breeze-server`
+        # 时 systemd 报的是一条会误导人的错：
+        #     Unable to locate executable '…-breeze-tts-0.1.7/breeze-server':
+        #     No such file or directory
+        # 它说的是「解释器/文件不存在」，而真实原因是**路径少了一层**——
+        # `ls` 那个目录能看见 bin/，所以很容易以为包构建坏了。
+        ExecStart = "${cfg.breeze.package}/bin/breeze-server ${cfg.breeze.model} "
           + "--host 127.0.0.1 --port ${toString cfg.breeze.port} "
           + "--parallel ${toString cfg.breeze.parallel} --split-chars ${toString cfg.breeze.splitChars} "
           + lib.optionalString cfg.breeze.webUi.enable "--webui "
