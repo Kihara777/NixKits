@@ -75,12 +75,20 @@ stdenv.mkDerivation {
     hash = if chosen.sha256 == null then lib.fakeHash else chosen.sha256;
   };
 
-  # **由包自己报文件名**，别让调用方去猜（`q8_0-dd2` 这种带后缀的档位，
-  # 用字符串拼名字很容易拼成 `breeze-tts-2-dd2.gguf`）。
-  # 服务模块拿 `${pkg.passthru.modelPath}` 即可。
+  # **只给文件名，不给完整路径。**
+  #
+  # 原来这里还有一个 `modelPath = "${placeholder "out"}/share/…"`，那是个陷阱：
+  # `placeholder` 只在**本 derivation 的 builder 上下文**里被替换成 `$out`。
+  # 被 NixOS 模块取出来、插进另一个 derivation（systemd unit 的文本）时，
+  # 它会被替换成**那个** derivation 的 out —— 实测结果是
+  #   ExecStart = …/bin/breeze-server /nix/store/xxx-unit-breeze-tts.service/share/breeze-tts/…
+  # 而那个路径根本不存在。服务启动时会报「模型文件不存在」，
+  # 看不出是路径拼错还是模型没构建。
+  #
+  # 所以：文件名由包报（它知道自己在哪个档），**拼路径由调用方做**，
+  # 用 `${最终 derivation 的 outPath}` —— 那是真字符串，不随上下文变。
   passthru = {
     modelFile = chosen.file;
-    modelPath = "${placeholder "out"}/share/breeze-tts/${chosen.file}";
   };
 
   dontUnpack = true;
