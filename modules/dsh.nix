@@ -1478,7 +1478,15 @@ in
       # 这是**全局指令**，不能放进 $SERVER["socket"] 块里。
       server.stream-response-body = 1
 
-      $SERVER["socket"] == "0.0.0.0:${toString cfg.reverseProxy.port}" {
+      # **双栈**（2026-11-27 修）：`0.0.0.0` 在 lighttpd 里只意味着 IPv4。
+      # 而这个域名同时有 A 与 AAAA 记录 —— 手机优先走 IPv6，
+      # 连不上再回落 IPv4。**能用，但每次连接都白等一个 RTT**，
+      # 而任何「只测了 IPv4」的验证都会显示一切正常。
+      #
+      # `[::]` 在 Linux 上默认双栈（v6only=0），一处写法同时收 v4 与 v6。
+      # 实测：语法 OK、`LISTEN 0.0.0.0:PORT` 与 `[::]:PORT` 同时出现、
+      # 两种地址都能连上。
+      $SERVER["socket"] == "[::]:${toString cfg.reverseProxy.port}" {
         proxy.server = ( "" => (("host" => "127.0.0.1", "port" => ${toString cfg.port})) )
         # dsh 的 /api/events.* 是 WebSocket（Upgrade: websocket）。
         # lighttpd 1.4.56+ 的 mod_proxy 原生支持 WebSocket 隧道，但必须
@@ -1506,8 +1514,35 @@ in
           magnet.attract-raw-url-to = ( "${dshAutoAuthScript}" )
         ''}
       }
+
+      # ── 安全密钥测试页的旁路（2026-11-27）──────────────────────────
+      #
+      # 自托管的 passkey 服务是**独立进程**（另一个仓库，端口由
+      # `passkeyProxy.port` 给）。它挂在这里而不是新开一个对外端口，
+      # 理由是**这条链路已经被验证过是通的**：手机经 8625 能到 dsh，
+      # 而另开端口要重新赌一次运营商/路由器的入站策略。
+      #
+      # 只转发一个前缀，**不转发整个站**：那个服务的其他端点不该
+      # 从公网可达（它们只服务于本机的引导流程）。
+      ${lib.optionalString (cfg.passkeyProxy.port != null) ''
+        $HTTP["url"] =~ "^/passkey/" {
+          proxy.server = ( "" => (("host" => "127.0.0.1", "port" => ${toString cfg.passkeyProxy.port})) )
+        }
+      ''}
     '';
 
     networking.firewall.allowedTCPPorts = lib.mkIf cfg.reverseProxy.enable [ cfg.reverseProxy.port ];
+
+    # 安全密钥服务的本地端口。**null = 不挂**（默认关，因为它属于另一个仓库）。
+    passkeyProxy.port = lib.mkOption {
+      type = lib.types.nullOr lib.types.port;
+      default = null;
+      description = ''
+        自托管 passkey 服务的本地端口。设了之后，反代会把 `/passkey/`
+        前缀转给它（经 `reverseProxy.port` 那一条已通的链路，不新开端口）。
+
+        **只转这一个前缀**：那个服务其余的端点不该从公网可达。
+      '';
+    };
   };
 }
