@@ -55,19 +55,46 @@ import yaml
 MAP = "tag:yaml.org,2002:map"
 SEQ = "tag:yaml.org,2002:seq"
 STR = "tag:yaml.org,2002:str"
+# 标量类型标签。**只在 `from_python` 里用**：overlay 的键始终是字符串
+# （`scalar()` 固定 STR），值才需要保类型。
+BOOL = "tag:yaml.org,2002:bool"
+INT = "tag:yaml.org,2002:int"
+FLOAT = "tag:yaml.org,2002:float"
+NULL = "tag:yaml.org,2002:null"
 
 
 def scalar(text):
     return yaml.ScalarNode(STR, str(text))
 
 
+# **类型要保住**（2026-11-27 修）：原来 `from_python` 一律走 `scalar()`，
+# 而它强制 `STR` —— 于是 overlay 里写的 `targetWords: 5` 落进产物变成 `'5'`。
+#
+# 对 YAML 来说两者都合法，**对下游 schema 不合法**：`z.number()` 收到字符串直接拒。
+# 而 reject 的表现是插件起不来，看起来像「配置没写」—— 我在
+# `dsh-session-title-all-prompts-llm` 上正是这么撞的。
+#
+# 这以前没暴露，是因为 insert 里从没放过数字/布尔值（都是 name 与 id）。
+def literal(value):
+    """Python 标量 → 带正确 tag 的 YAML 标量（bool 先判，因为 bool 是 int 子类）。"""
+    if isinstance(value, bool):
+        return yaml.ScalarNode(BOOL, "true" if value else "false")
+    if isinstance(value, int):
+        return yaml.ScalarNode(INT, str(value))
+    if isinstance(value, float):
+        return yaml.ScalarNode(FLOAT, repr(value))
+    if value is None:
+        return yaml.ScalarNode(NULL, "null")
+    return scalar(value)
+
+
 def from_python(obj):
-    """overlay 里的纯数据 → Node。"""
+    """overlay 里的纯数据 → Node（**保留 Python 的标量类型**）。"""
     if isinstance(obj, dict):
         return yaml.MappingNode(MAP, [(scalar(k), from_python(v)) for k, v in obj.items()])
     if isinstance(obj, list):
         return yaml.SequenceNode(SEQ, [from_python(v) for v in obj])
-    return scalar(obj)
+    return literal(obj)
 
 
 def items(node):
