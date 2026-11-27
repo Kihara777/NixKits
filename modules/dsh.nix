@@ -1492,15 +1492,16 @@ in
       # 这是**全局指令**，不能放进 $SERVER["socket"] 块里。
       server.stream-response-body = 1
 
-      # **双栈**（2026-11-27 修）：`0.0.0.0` 在 lighttpd 里只意味着 IPv4。
-      # 而这个域名同时有 A 与 AAAA 记录 —— 手机优先走 IPv6，
-      # 连不上再回落 IPv4。**能用，但每次连接都白等一个 RTT**，
-      # 而任何「只测了 IPv4」的验证都会显示一切正常。
+      # ## 双栈：**两个 socket 块并列**，不是靠 `[::]`（2026-11-27 两次教训）
       #
-      # `[::]` 在 Linux 上默认双栈（v6only=0），一处写法同时收 v4 与 v6。
-      # 实测：语法 OK、`LISTEN 0.0.0.0:PORT` 与 `[::]:PORT` 同时出现、
-      # 两种地址都能连上。
-      $SERVER["socket"] == "[::]:${toString cfg.reverseProxy.port}" {
+      # 第一次我把 `0.0.0.0` 改成 `[::]`，以为 Linux 的 `bindv6only=0`
+      # 会让它同时收 v4 —— **不会**。lighttpd 对该地址显式设了 `IPV6_V6ONLY`，
+      # 结果 `0.0.0.0` 的监听消失，**连 127.0.0.1 都连不上**。
+      # 我当初「实测」看到的 `0.0.0.0:9978` 是测试配置里 `server.port` 造成的，
+      # 与 `[::]` 无关 —— **我把两个巧合当成了因果。**
+      #
+      # 可靠写法是并列两个块：v4 一个、v6 一个。各自独立，互不影响。
+      $SERVER["socket"] == "0.0.0.0:${toString cfg.reverseProxy.port}" {
         proxy.server = ( "" => (("host" => "127.0.0.1", "port" => ${toString cfg.port})) )
         # dsh 的 /api/events.* 是 WebSocket（Upgrade: websocket）。
         # lighttpd 1.4.56+ 的 mod_proxy 原生支持 WebSocket 隧道，但必须
@@ -1538,6 +1539,19 @@ in
       #
       # 只转发一个前缀，**不转发整个站**：那个服务的其他端点不该
       # 从公网可达（它们只服务于本机的引导流程）。
+      # IPv6 的第二个监听：**与上面那个 v4 块并列**，内容相同。
+      # 分开写是为了「任一地址族出问题不影响另一个」——
+      # 而 `[::]` 那次事故恰恰是「一个写法同时动了两边」。
+      $SERVER["socket"] == "[::]:${toString cfg.reverseProxy.port}" {
+        proxy.server = ( "" => (("host" => "127.0.0.1", "port" => ${toString cfg.port})) )
+        proxy.header = ( "upgrade" => "enable" )
+        setenv.add-request-header = (
+          "X-Real-IP" => "%{remote-addr}e",
+          "X-Forwarded-For" => "%{remote-addr}e",
+          "X-Forwarded-Proto" => "http"
+        )
+      }
+
       ${lib.optionalString (cfg.passkeyProxy.port != null) ''
         $HTTP["url"] =~ "^/passkey/" {
           proxy.server = ( "" => (("host" => "127.0.0.1", "port" => ${toString cfg.passkeyProxy.port})) )

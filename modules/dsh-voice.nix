@@ -320,13 +320,19 @@ in
       # 把 /v1 也暴露出去等于给同一网段开一个「随便调模型」的入口，
       # 而她的需求只是「手机上能打开试听页」。
       $HTTP["remoteip"] =~ ".*" {
-        # **双栈**（2026-11-27，理由同 modules/dsh.nix 的 8625 那一处）：
-        # `0.0.0.0` 只收 IPv4，而域名有 AAAA 记录，手机会先撞 IPv6 再回落。
-        $SERVER["socket"] == "[::]:${toString cfg.breeze.webUi.exposePort}" {
+        # **双栈要并列两块**（2026-11-27，理由见 modules/dsh.nix 里 8625 那段：
+        # `[::]` 不会顺带收 v4，改成它会让 IPv4 彻底连不上）。
+        $SERVER["socket"] == "0.0.0.0:${toString cfg.breeze.webUi.exposePort}" {
           proxy.server = ( "" => ( ( "host" => "127.0.0.1", "port" => ${toString cfg.breeze.port} ) ) )
           # 音频是流式回来的：默认 `stream-response-body = 0` 会先把整段
           # 收完再发，界面点一下要等十几秒才出声（2026-11-17 在 dsh 那侧
           # 实测过同一条：直连 283ms、经反代 28s）。
+          server.stream-response-body = 1
+        }
+
+        # IPv6 的第二个监听，与上面的 v4 块并列、内容相同。
+        $SERVER["socket"] == "[::]:${toString cfg.breeze.webUi.exposePort}" {
+          proxy.server = ( "" => ( ( "host" => "127.0.0.1", "port" => ${toString cfg.breeze.port} ) ) )
           server.stream-response-body = 1
         }
       }
