@@ -527,9 +527,6 @@ in
       description = "Environment variables for the service (e.g. DEEPSEEK_API_KEY)";
     };
 
-    reverseProxy = {
-      enable = lib.mkEnableOption "lighttpd reverse proxy to expose dsh on a non-loopback port";
-
     # 安全密钥服务的本地端口。**null = 不挂**（默认关，因为它属于另一个仓库）。
     #
     # 它是**独立进程**，不是本模块启动的 —— 这里只声明反代往哪转。
@@ -544,6 +541,8 @@ in
       '';
     };
 
+    reverseProxy = {
+      enable = lib.mkEnableOption "lighttpd reverse proxy to expose dsh on a non-loopback port";
       port = lib.mkOption {
         type = lib.types.port;
         default = 8625;
