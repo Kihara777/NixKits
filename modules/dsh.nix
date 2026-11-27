@@ -529,6 +529,21 @@ in
 
     reverseProxy = {
       enable = lib.mkEnableOption "lighttpd reverse proxy to expose dsh on a non-loopback port";
+
+    # 安全密钥服务的本地端口。**null = 不挂**（默认关，因为它属于另一个仓库）。
+    #
+    # 它是**独立进程**，不是本模块启动的 —— 这里只声明反代往哪转。
+    # 挂 `/passkey/` 而不是新开端口：这条链路已经被验证是通的，
+    # 另开端口要重新赌一次运营商/路由器的入站策略。
+    passkeyProxy.port = lib.mkOption {
+      type = lib.types.nullOr lib.types.port;
+      default = null;
+      description = ''
+        自托管 passkey 服务的本地端口。设了之后，反代会把 `/passkey/`
+        前缀转给它。**只转这一个前缀**：那个服务其余的端点不该从公网可达。
+      '';
+    };
+
       port = lib.mkOption {
         type = lib.types.port;
         default = 8625;
@@ -1532,17 +1547,5 @@ in
     '';
 
     networking.firewall.allowedTCPPorts = lib.mkIf cfg.reverseProxy.enable [ cfg.reverseProxy.port ];
-
-    # 安全密钥服务的本地端口。**null = 不挂**（默认关，因为它属于另一个仓库）。
-    passkeyProxy.port = lib.mkOption {
-      type = lib.types.nullOr lib.types.port;
-      default = null;
-      description = ''
-        自托管 passkey 服务的本地端口。设了之后，反代会把 `/passkey/`
-        前缀转给它（经 `reverseProxy.port` 那一条已通的链路，不新开端口）。
-
-        **只转这一个前缀**：那个服务其余的端点不该从公网可达。
-      '';
-    };
   };
 }
