@@ -35,6 +35,12 @@ buildNpmPackage (finalAttrs: {
   # 纯 JS 插件（index.js / client.js 已提交），没有构建脚本。
   dontNpmBuild = true;
 
+  # **依赖已经随 tarball 打进来了**（package.json 的 bundleDependencies）。
+  # 不装一遍的理由： 走 ，而它要求仓库根有
+  # package-lock.json —— 但 ** 永远不打包 lock 文件**，
+  # 这是 npm 的硬行为。于是源码树里永远缺 lock， 永远失败。
+  dontNpmInstall = true;
+
   meta = {
     description = "Passkey (WebAuthn) 设备绑定插件 for the DeepSeek Harness — 用安全密钥把设备绑定到 DSH，并在宿主界面里管理已绑定的凭据";
     homepage = "https://github.com/Kihara777/dsh-passkey";
