@@ -83,6 +83,7 @@
       # 二选一，不需要用户手写。
       dsh-nixos-shell-stable = pkgs.callPackage ./packages/dsh-nixos-shell-stable.nix { };
       dsh-api-balance      = pkgs.callPackage ./packages/dsh-api-balance.nix { };
+      dsh-passkey          = pkgs.callPackage ./packages/dsh-passkey.nix { };
       # 独立分发的 Agent 预设包（新闻三要素模式）：只装预设数据，模块把它
       # 注册为 agent-presets roster 的额外 root。
       dsh-preset-news-three-elements = pkgs.callPackage ./packages/dsh-preset-news-three-elements.nix { };
