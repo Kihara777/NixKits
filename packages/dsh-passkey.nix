@@ -25,21 +25,17 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-passkey";
-    rev = "9af44afe070be41ae7c52c33e5b01ef81531eb24";
-    hash = "sha256-WEvSKiOzM0b+0cpD9ONVxAf/r/md1sJVk6fkWN+e2TM=";
+    rev = "c9c495deb15628835cf6bd963cb7af822aa664ee";
+    hash = "sha256-p0JCHfT/n6NoM72HDjBUME8j6ej6HXoRPoFVuvUYFBg=";
   };
 
-  # `@simplewebauthn/server` 需要联网装依赖；lock 文件已入库。
+  # `@simplewebauthn/server` 有传递依赖，从 npm 装；lock 在仓库根。
+  # **`npm pack` 不打包 lock** —— 那是发行 tarball 的事，
+  # 而 Nix 构建用的是 fetchFromGitHub 取的**整棵仓库树**，lock 在里面。
   npmDepsHash = "sha256-IPZTGf0BrZx9odmQcHxKbJRDpKEc+cCe9BTceI1kyq8=";
 
   # 纯 JS 插件（index.js / client.js 已提交），没有构建脚本。
   dontNpmBuild = true;
-
-  # **依赖已经随 tarball 打进来了**（package.json 的 bundleDependencies）。
-  # 不装一遍的理由： 走 ，而它要求仓库根有
-  # package-lock.json —— 但 ** 永远不打包 lock 文件**，
-  # 这是 npm 的硬行为。于是源码树里永远缺 lock， 永远失败。
-  dontNpmInstall = true;
 
   meta = {
     description = "Passkey (WebAuthn) 设备绑定插件 for the DeepSeek Harness — 用安全密钥把设备绑定到 DSH，并在宿主界面里管理已绑定的凭据";
