@@ -30,7 +30,7 @@ buildNpmPackage (finalAttrs: {
   };
 
   # `@simplewebauthn/server` 需要联网装依赖；lock 文件已入库。
-  npmDepsHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  npmDepsHash = "sha256-0832upHrblFbRrIXnPvhknSLUJ6qkzJnke767/gkXcM=";
 
   # 纯 JS 插件（index.js / client.js 已提交），没有构建脚本。
   dontNpmBuild = true;
