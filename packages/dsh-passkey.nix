@@ -25,8 +25,8 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-passkey";
-    rev = "9f3a4ea91e7cccb04cb22d08b4f593970ea49c83";
-    hash = "sha256-kUKydc0DLxDxDhiq+jErP51YTxT6y+rlY/CgyJ3O7y0=";
+    rev = "6dad0e5c7b6e323fdfe0434b062a964f5bc5f478";
+    hash = "sha256-E11TIVD3dS7sd7NP9XmXfrOF+PEtEPPHCkmjlqbL2iI=";
   };
 
   # `@simplewebauthn/server` 需要联网装依赖；lock 文件已入库。
