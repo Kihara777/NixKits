@@ -32,7 +32,7 @@ final: prev: {
   dsh-nixos-shell-stable = final.callPackage ../packages/dsh-nixos-shell-stable.nix { };
   # API 用量余额插件: webui 用量显示旁添加「用量 / 开销」标签切换。
   dsh-api-balance      = final.callPackage ../packages/dsh-api-balance.nix { };
-  dsh-passkey          = final.callPackage ../packages/dsh-passkey.nix { };
+  dsh-webauthn-host    = final.callPackage ../packages/dsh-webauthn-host.nix { };
   # dsh-go 的 Host 侧插件（2026-11-27）。放在 overlay 里，
   # /etc/nixos 那边就能直接写 `pkgs.ds-harness-remote` —— 不必伸手进 flake input。
   ds-harness-remote    = final.callPackage ../packages/ds-harness-remote.nix { };
