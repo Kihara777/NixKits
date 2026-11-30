@@ -16,7 +16,7 @@
 # 升级时要同时改 `version`、`rev`、`hash` 与 `npmDepsHash`；
 # 流程见 `nix-flake-update-check` 技能。
 buildNpmPackage (finalAttrs: {
-  pname = "dsh-passkey";
+  pname = "dsh-webauthn-host";
   version = "0.1.0";
 
   strictDeps = true;
@@ -24,7 +24,7 @@ buildNpmPackage (finalAttrs: {
 
   src = fetchFromGitHub {
     owner = "Kihara777";
-    repo = "dsh-passkey";
+    repo = "dsh-webauthn-host";
     rev = "9726599f37170d94fe1124789c6fb3fe86a96f34";
     hash = "sha256-hig5FJNXL1GjWiX7S+POJNcx6FARsw1+ZrvV+c0YKl0=";
   };
@@ -39,7 +39,7 @@ buildNpmPackage (finalAttrs: {
 
   meta = {
     description = "Passkey (WebAuthn) 设备绑定插件 for the DeepSeek Harness — 用安全密钥把设备绑定到 DSH，并在宿主界面里管理已绑定的凭据";
-    homepage = "https://github.com/Kihara777/dsh-passkey";
+    homepage = "https://github.com/Kihara777/dsh-webauthn-host";
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
     maintainers = [ ];
