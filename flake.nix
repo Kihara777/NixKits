@@ -237,7 +237,19 @@
           opencode-telegram = { nixkits.opencode-telegram.enable = true; };
           obs-bilibili-stream = { nixkits.obs-bilibili-stream.enable = true; };
           dsh = { nixkits.dsh.enable = true; };
-          dsh-voice = { services.dsh-voice.enable = true; };
+          # **fixture 要满足模块声明的前提**：它断言
+          # `breeze.webUi.exposePort` 需要 lighttpd，而 module-eval 的
+          # base 配置里没有 —— 于是整条 checks 红了。
+          # 「最小可行配置」包含模块自己要求的东西。
+          dsh-voice = {
+            services.dsh-voice.enable = true;
+            services.lighttpd.enable = true;
+            # 它带的 TTS 模型是 unfree 的。**在 fixture 里显式允许** ——
+            # 那是一条真实的部署前提，而不是「为了让它通过」的让步：
+            # 任何人开这个服务都得做这件事。
+            nixpkgs.config.allowUnfreePredicate = pkg:
+              builtins.elem (lib'.getName pkg) [ "breeze-tts-model-q8_0" ];
+          };
           shell-index = { nixkits.shellIndex.enable = true; };
         };
         # 无法在本仓 env 里求值的模块，**必须在这里登记理由**（不许静默跳过）。
