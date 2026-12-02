@@ -25,14 +25,14 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-webauthn-host";
-    rev = "9726599f37170d94fe1124789c6fb3fe86a96f34";
-    hash = "sha256-hig5FJNXL1GjWiX7S+POJNcx6FARsw1+ZrvV+c0YKl0=";
+    rev = "d8170d29a08be187374f33ebd71b6425ebb056ef";
+    hash = "sha256-L1RYoPC2oSVMUPXiZi1sjKX5W7crfrhStf3X7yO8LNY=";
   };
 
   # `@simplewebauthn/server` 有传递依赖，从 npm 装；lock 在仓库根。
   # **`npm pack` 不打包 lock** —— 那是发行 tarball 的事，
   # 而 Nix 构建用的是 fetchFromGitHub 取的**整棵仓库树**，lock 在里面。
-  npmDepsHash = "sha256-0832upHrblFbRrIXnPvhknSLUJ6qkzJnke767/gkXcM=";
+  npmDepsHash = "sha256-YOKvX7CMXyrL/NngXFA12u9w6sCbcbOwLRhTCwuo+yE=";
 
   # 纯 JS 插件（index.js / client.js 已提交），没有构建脚本。
   dontNpmBuild = true;
