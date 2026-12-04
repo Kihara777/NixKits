@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-api-balance";
-    rev = "29c8c85a3d73d9f2f5cd146981239ada0c7e45bb";
+    rev = "8dc6cc0276e31f3ce05bcd87aaf5641a7baf4b66";
     hash = "sha256-i8Lce5d4uIsR3NA4rIITVSDHAOdrK8vjSlEiFb+GvkU=";
   };
 
