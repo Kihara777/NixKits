@@ -25,8 +25,8 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-webauthn-host";
-    rev = "2d3c73326ee3c2bdcdbf3b6b3ce1ac45180bbc7a";
-    hash = "sha256-ognDvDgFvuuGpp/N4JXjF2iVqjamZDeIkd2OkJvrqNY=";
+    rev = "de5c7f675b795d7760e3e9a9d26bd3d6ef0650a1";
+    hash = "sha256-SjHIw7a3Plric4H0rXlr8h9wAI3G4cmwVDDNCL/H14E=";
   };
 
   # `@simplewebauthn/server` 有传递依赖，从 npm 装；lock 在仓库根。
