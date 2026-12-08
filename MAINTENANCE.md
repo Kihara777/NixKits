@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-08T15:14:08+09:00
+
+**摘要**：dsh-ajar-plugin 0.1.0 — 新包
+
+- ajar 的面板入口：面板是 dsh 自己的 `/api/ajar/` 路由，不是 hatch 那个端口的代理
+- 与 hatch 读同一批文件（主机密钥、名单、码）—— `stateDir` 必须等于它的 `AJAR_STATE_DIR`
+- 判据：包能构建、`import` 出 `apply`/`inject`/`name`、假 ctx 下挂上两条路由
+
+| 提交 | 说明 |
+|------|------|
+| `72c6214` | feat(ajar): 面板改成 dsh 的 API 路由（hatch 仓） |
+
 ## 2026-11-25T17:21:14+09:00
 
 **摘要**：fix: dsh 0.2.3-alpha.2 落地暴露的三处失败，和一条判据的采样源错位
