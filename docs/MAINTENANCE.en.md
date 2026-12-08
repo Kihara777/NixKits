@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-08T15:49:20+09:00
+
+**Summary**: fix(dsh-ajar-plugin): the panel no longer judges "location" itself
+
+- Dropped the two checks (loopback source + local Host header) — `harukax.lan` and `127.0.0.1` are the same machine here, and the Host header cannot tell "sitting at this machine" from "another device on the same LAN"
+- Both routes now rely only on dsh's auth (`auth: required`): being able to reach the dsh WebUI *is* the boundary; judging again in the plugin is over-handling
+- Checks: a fake ctx registers both routes as `auth=required`; no `isLocal`/`LOOPBACK` remains
+
+| Commit | Description |
+|------|------|
+| `f798157` | fix(ajar): drop the plugin-level location check (hatch repo) |
+
 ## 2026-12-08T15:14:08+09:00
 
 **Summary**: dsh-ajar-plugin 0.1.0 — new package
