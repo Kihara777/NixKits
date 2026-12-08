@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-08T15:14:08+09:00
+
+**摘要**: dsh-ajar-plugin 0.1.0 — 新規包
+
+- ajar 面板入口：面板為 dsh 自身 `/api/ajar/` 路、非 hatch 端口代理
+- hatch 同一批文件読取（主机鍵、許可名簿、碼）—— `stateDir` 必須等同其 `AJAR_STATE_DIR`
+- 判据：包構築可、`import` 出 `apply`/`inject`/`name`、偽 ctx 下二路由登録
+
+| 提交 | 説明 |
+|------|------|
+| `72c6214` | feat(ajar): 面板為 dsh API 路変更（hatch 倉） |
+
 ## 2026-11-25T17:21:14+09:00
 
 **摘要**：fix: dsh 0.2.3-alpha.2 適用 露出 三失敗、一判据 采样元 偏差

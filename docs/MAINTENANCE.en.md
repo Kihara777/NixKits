@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-08T15:14:08+09:00
+
+**Summary**: dsh-ajar-plugin 0.1.0 — new package
+
+- The ajar panel entry: the panel is a route on dsh's own `/api/ajar/`, not a proxy to hatch's port
+- It reads the same files hatch does (host key, allow-list, code) — `stateDir` must equal that `AJAR_STATE_DIR`
+- Checks: the package builds, `import` yields `apply`/`inject`/`name`, and a fake ctx gets both routes registered
+
+| Commit | Description |
+|------|------|
+| `72c6214` | feat(ajar): panel became a dsh API route (hatch repo) |
+
 ## 2026-11-25T17:21:14+09:00
 
 **Summary**: fix: three failures that dsh 0.2.3-alpha.2 brought to the surface, and one check measuring from the wrong source

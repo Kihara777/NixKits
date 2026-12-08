@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-08T15:14:08+09:00
+
+**概要**: dsh-ajar-plugin 0.1.0 — 新規パッケージ
+
+- ajar パネル入口：パネルは dsh 自身の `/api/ajar/` ルートであり、hatch のポートへのプロキシではない
+- hatch と同じファイルを読む（ホスト鍵、許可リスト、コード）—— `stateDir` はその `AJAR_STATE_DIR` と一致させる
+- 検証：パッケージがビルドでき、`import` で `apply`/`inject`/`name` が出て、偽 ctx で二つのルートが登録される
+
+| コミット | 説明 |
+|------|------|
+| `72c6214` | feat(ajar): パネルを dsh の API ルートに変更（hatch リポジトリ） |
+
 ## 2026-11-25T17:21:14+09:00
 
 **概要**：fix: dsh 0.2.3-alpha.2 の適用で露出した三つの失敗と、一つの判据のサンプリング元のずれ
