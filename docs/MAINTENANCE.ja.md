@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-08T15:49:20+09:00
+
+**概要**: fix(dsh-ajar-plugin): パネルが自ら「位置」を判定しなくなった
+
+- 「送信元が回環 + Host がローカル」の二つの判定を削除 —— `harukax.lan` と `127.0.0.1` は同一の機械であり、Host ヘッダでは「この機械の前にいる」と「同一 LAN の別端末」を区別できない
+- 二つのルートは dsh の認証のみに依存（`auth: required`）：dsh WebUI に到達できること自体が境界であり、プラグイン層での再判定は過剰処理
+- 検証：偽 ctx で二つのルートが `auth=required` で登録される。`isLocal`/`LOOPBACK` の残存なし
+
+| コミット | 説明 |
+|------|------|
+| `f798157` | fix(ajar): プラグイン層の位置判定を削除（hatch リポジトリ） |
+
 ## 2026-12-08T15:14:08+09:00
 
 **概要**: dsh-ajar-plugin 0.1.0 — 新規パッケージ

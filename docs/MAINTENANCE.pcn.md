@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-08T15:49:20+09:00
+
+**摘要**: fix(dsh-ajar-plugin): 面板自判「位置」廃止
+
+- 「送信元回環 + Host 本機」二判定削除 —— `harukax.lan` 與 `127.0.0.1` 是同一機械、Host 頭部不能区別「本機前」與「同一 LAN 別端末」
+- 二路由只依 dsh 認証（`auth: required`）：dsh WebUI 到達自体即境界、插件層再判定是過剰処理
+- 判据：偽 ctx 下二路由 `auth=required` 登録、`isLocal`/`LOOPBACK` 残存零
+
+| 提交 | 説明 |
+|------|------|
+| `f798157` | fix(ajar): 插件層位置判定削除（hatch 倉） |
+
 ## 2026-12-08T15:14:08+09:00
 
 **摘要**: dsh-ajar-plugin 0.1.0 — 新規包

@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-ajar-hatch";
-    rev = "72c62148a8cde3e215fc5f214b911a65895e8174";
-    hash = "sha256-CpVkR+xW+v7vyGC1SmC0TROk/XDvJrrkfHrhSXNhr0Q=";
+    rev = "f798157d7e4f61580b58157cae1bf8e0c9f148b1";
+    hash = "sha256-mM3tRjS9be5Wrq3k0Vo71bMNVEQu3TSJS1l6EgHmemk=";
   };
 
   dontBuild = true;
