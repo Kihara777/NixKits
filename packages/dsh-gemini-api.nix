@@ -22,8 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-gemini-api";
-    rev = "ffcafcdfc715a697a1dcb8a04501dc7b580fc2c7";
-    hash = "sha256-AXrRk9jiHwXX70AI7jcuHPu1UbVNlUxwT51I1cudsp0=";
+    rev = "5ceed36c5995f42b6525b4cfcb2c8f01ddd62284";
+    hash = "sha256-6HLid8TYPi7reWZglzXFuiK8Ex8ZVOBqgMNKH8M83tM=";
   };
 
   dontBuild = true;
