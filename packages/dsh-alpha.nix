@@ -1,27 +1,21 @@
-# dsh-alpha — 0.2.x 线的最新预发布通道
+# dsh-alpha — 0.3.x 线的最新预发布通道
 #
 # Thin wrapper around the stable dsh.nix with version + hash + channel overrides.
 #
-# ── 为什么跟 npm `alpha`（2026-10-08 改回；2026-10-15 复核）──────────────
-# 三个 dist-tag 在 2026-10-15 的取值（`curl -s https://registry.npmjs.org/@deepseek-ai%2Fdsh
-# | jq '.["dist-tags"]'` 原文）：
+# ── 为什么跟 npm `next`（2026-12-21 复核；上一次 2026-10-15 跟 `alpha`）────
+# 三个 dist-tag 在 2026-12-21 的取值（`npm view @deepseek-ai/dsh dist-tags --json`）：
 #
-#     { "alpha": "0.2.1-alpha.3", "next": "0.2.0-rc.2", "latest": "0.2.0-rc.2" }
+#     { "alpha": "0.3.0-alpha.1", "next": "0.3.0-rc.4", "latest": "0.3.0-rc.4" }
 #
-# **复核结论：`alpha` 仍领先**（0.2.1-alpha.3 > 0.2.0-rc.2），故继续跟 `alpha`。
-# 2026-10-08 改回时的取值是 `{ "alpha": "0.2.1-alpha.1", "next": "0.2.0-rc.2",
-# "latest": "0.2.0-rc.2" }`。
+# **复核结论：`alpha` 已落后**（0.3.0-alpha.1 < 0.3.0-rc.4），故改跟 `next`。
+# 判据仍是「哪个 tag 指到的版本更新」。这次升级同时带来一项具体收益：
+# 0.3.0-rc.4 的 llm-pi-ai 依赖 ^1.9.0，重新生成 lock 后 pi-ai 到 **1.10.0**
+# ——内置模型目录里才有 `gpt-6.3-astra`（旧的 pi-ai 1.6.0 目录只到 6.2-astra）。
 #
-# 即 **`alpha` 已比 `next` / `latest` 更新**。2026-10-02 改跟 `next` 的理由是
-# 「`alpha` 挂在 0.1.x 旧线上（当时 = 0.1.7-alpha.2），比 stable 低」——该前提
-# **已经反转**：0.2.1-alpha.3 与 stable 同在 0.2.x 线，且是 `next` 的下一个预发布。
-# 继续跟 `next` 等于把本通道钉在**比 `alpha` 旧**的版本上，与本文件自述的
-# 「0.2.x 线的最新预发布」相反。故改回跟 `alpha`。
-#
-# 将来若 `alpha` 再次落后：判据**不是「哪个 tag 名字更像预发布」**，而是
-# 「哪个 tag 指到的版本在 0.2.x 线上更新」——复核时重取一次 dist-tags 比较两者
-# 版本序；`alpha` 不再领先时改回跟 `next`，并把当时的取值与日期写进这段注释，
-# 而不是继续留着一条已经不作数的理由。
+# ── 历史（已被 2026-12-21 取代）：2026-10-08 改回跟 `alpha`；2026-10-15 复核 ──
+# 当时 dist-tags `{ "alpha": "0.2.1-alpha.3", "next": "0.2.0-rc.2",
+# "latest": "0.2.0-rc.2" }`，`alpha` 领先，故跟 `alpha`；更早 2026-10-02 跟 `next`
+# 是因为 `alpha` 挂在 0.1.x 旧线上、比 stable 低。判据不变，取值会反转。
 #
 # 与 stable 的**行为差异有两处**：① dsh 版本（本通道更新），故 hash / npmDepsHash /
 # vendored lock **各自独立**——版本不同时不能共用 stable 的 lock；② **预设内容**
@@ -29,9 +23,9 @@
 # dsh-nixos-shell-stable 钉住的 commit（稳定通道的预设内容冻结）。
 { callPackage, lib, allowLanSettings ? false }:
 callPackage ./dsh.nix {
-  version = "0.2.3-alpha.2";
-  hash = "sha256-mQB5Ogd/+myXlPc0nHxpEgzWok3sQWODenJWFn5h0lA=";
-  npmDepsHash = "sha256-iF+fMVzGPbNv0fvKvl8/dt6x4E6ZhZzGTYMrquI4Pwk=";
+  version = "0.3.0-rc.4";
+  hash = "sha256-tPsdRBoiSa0Pv9rb5Dli3JNh7JAYaSG5yOk9YVrOg4I=";
+  npmDepsHash = "sha256-HbPmQvA5SPmvLpyziJryzF6Lpipi3H7gvcm+lhHsbkU=";
   # 与 stable 版本不同 ⇒ 不同 tarball ⇒ 独立的 vendored lock。生成方式（AGENTS.md
   # 的 npm 流程）：tarball 的 package.json 经 dsh.nix postPatch **同一段** awk 去掉
   # devDependencies，再 `npm install --package-lock-only`（**不加** --legacy-peer-deps，
