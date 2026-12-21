@@ -6,7 +6,7 @@ Gemini multi-modal 委譲 plugin（DeepSeek Harness）——利用者 同意後�
 
 > **本 project 独立 repo 移転 済**：<https://github.com/Kihara777/dsh-gemini-api>
 >
-> **完全 document（四言語）新 repo 内 有**：<https://github.com/Kihara777/dsh-gemini-api>
+> **完全 document 新 repo 内 有**：<https://github.com/Kihara777/dsh-gemini-api>
 >
 > 本 page NixKits 固有 一節——**宣言的 install**——限定 保持。
 

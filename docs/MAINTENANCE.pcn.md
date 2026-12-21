@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T11:17:07+09:00
+
+**摘要**: fix(dsh-gemini-api): 認証情報 service 任意化
+
+- `credentials` `inject` 自 除外、同 service 無 構成（headless 探針 等）預設 mount 可能
+- service 有 場合 `resolveCredentialRef` 経由 `GOOGLE_API_KEY` 解決、無 場合 起動環境 回退
+- 判据：隔離 dsh 預設 mount 探針 通過、三 Gemini tool lampkeeper 預設 内 可視
+
+| 提交 | 説明 |
+|------|------|
+| `09cad07` | fix(packages): dsh-gemini-api f8f4ac2 追従（認証情報 service 任意化） |
+
 ## 2026-12-21T11:06:32+09:00
 
 **摘要**: dsh-gemini-api 0.1.0 — 新規 package（薄 wrapper）

@@ -6,7 +6,7 @@ Gemini multimodal delegation plugin for DeepSeek Harness — sends multimodal ta
 
 > **This project has moved to its own repository**: <https://github.com/Kihara777/dsh-gemini-api>
 >
-> **The full documentation (four languages) lives in the new repository**: <https://github.com/Kihara777/dsh-gemini-api>
+> **The full documentation lives in the new repository**: <https://github.com/Kihara777/dsh-gemini-api>
 >
 > This page keeps only the section unique to NixKits — **declarative installation**.
 

@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T11:17:07+09:00
+
+**Summary**: fix(dsh-gemini-api): credentials service is now optional
+
+- `credentials` is no longer in `inject`: compositions without it (e.g. the headless probe) can mount the preset
+- With the service present, `GOOGLE_API_KEY` still resolves through `resolveCredentialRef`; without it, falls back to the launch environment
+- Checks: the isolated-dsh preset mount probe passes; the three Gemini tools are visible inside the lampkeeper preset
+
+| Commit | Description |
+|------|------|
+| `09cad07` | fix(packages): follow f8f4ac2 for dsh-gemini-api (optional credentials service) |
+
 ## 2026-12-21T11:06:32+09:00
 
 **Summary**: dsh-gemini-api 0.1.0 — new package (thin wrapper)

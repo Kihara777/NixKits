@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T11:17:07+09:00
+
+**概要**: fix(dsh-gemini-api): 認証情報サービスを任意化
+
+- `credentials` を `inject` から外し、同サービスを持たない構成（headless 探針など）でもプリセットをマウント可能に
+- サービスがある場合は `resolveCredentialRef` で `GOOGLE_API_KEY` を解決し、ない場合は起動環境へフォールバック
+- 検証：隔離 dsh のプリセットマウント探針が通過、三つの Gemini ツールが lampkeeper プリセット内で可視
+
+| コミット | 説明 |
+|------|------|
+| `09cad07` | fix(packages): dsh-gemini-api を f8f4ac2 に追従（認証情報サービスを任意化） |
+
 ## 2026-12-21T11:06:32+09:00
 
 **概要**: dsh-gemini-api 0.1.0 — 新規パッケージ（薄いラッパー）

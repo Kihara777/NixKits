@@ -6,7 +6,7 @@ Gemini マルチモーダル委譲プラグイン（DeepSeek Harness）——ユ
 
 > **本プロジェクトは独立リポジトリへ移転しました**：<https://github.com/Kihara777/dsh-gemini-api>
 >
-> **完全なドキュメント（四言語）は新リポジトリ内にあります**：<https://github.com/Kihara777/dsh-gemini-api>
+> **完全なドキュメントは新リポジトリ内にあります**：<https://github.com/Kihara777/dsh-gemini-api>
 >
 > 本ページは NixKits 固有の一節——**宣言的インストール**——のみを保持します。
 

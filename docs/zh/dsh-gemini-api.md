@@ -6,7 +6,7 @@ Gemini 多模态委派插件（DeepSeek Harness）——经用户同意后，把
 
 > **本项目已迁出为独立仓库**：<https://github.com/Kihara777/dsh-gemini-api>
 >
-> **完整文档（四语）在新仓库内**：<https://github.com/Kihara777/dsh-gemini-api>
+> **完整文档在新仓库内**：<https://github.com/Kihara777/dsh-gemini-api>
 >
 > 本页只保留 NixKits 独有的一节——**声明式安装**。
 

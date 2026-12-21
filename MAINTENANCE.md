@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T11:17:07+09:00
+
+**摘要**：fix(dsh-gemini-api): 凭据服务改为可选
+
+- 不再把 `credentials` 放进 `inject`：无该服务的组合（如 headless 探针）也能挂载预设
+- 有凭据服务时仍经 `resolveCredentialRef` 解析 `GOOGLE_API_KEY`，缺席时回退启动环境
+- 判据：隔离 dsh 的预设挂载探针通过；三个 Gemini 工具在 lampkeeper 预设内可见
+
+| 提交 | 说明 |
+|------|------|
+| `09cad07` | fix(packages): dsh-gemini-api 跟进 f8f4ac2（凭据服务可选） |
+
 ## 2026-12-21T11:06:32+09:00
 
 **摘要**：dsh-gemini-api 0.1.0 — 新包（薄封装）
