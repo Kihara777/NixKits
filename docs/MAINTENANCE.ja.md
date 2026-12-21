@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T09:02:34+09:00
+
+**概要**: docs(skill): nixos-specialisation-tuning に原生 toface・既定面反転・複数デスクトップ面を追記
+
+- 原生ホットスイッチ `nixos-rebuild test --store-path` と引き続き必要な収尾ユニット
+- 既定面反転（`sharedModules` / `inheritParentConfig=false`）と選択肢単位の検証
+- 複数デスクトップ面の共有基盤・GUI アプリ；GNOME のアクセシビリティ既定値と色反転拡張
+- Limine 既定項目 `default_entry: 1` / `Default` パス上書きと `grep -A4` ガードの罠
+- 四言語のスキル文書ページを同期
+
+| コミット | 説明 |
+|------|------|
+| `dbe9f00` | docs(skill): nixos-specialisation-tuning 補原生 toface、既定面反転與多桌面面 |
+
 ## 2026-12-08T15:49:20+09:00
 
 **概要**: fix(dsh-ajar-plugin): パネルが自ら「位置」を判定しなくなった

@@ -3,6 +3,20 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T09:02:34+09:00
+
+**摘要**：docs(skill): nixos-specialisation-tuning 补原生 toface、默认面翻转与多桌面面
+
+- 原生热切换 `nixos-rebuild test --store-path` 与仍需自备的收尾单元
+- 默认面翻转（`sharedModules` / `inheritParentConfig=false`）与选项级验证
+- 多桌面面共用底座与 GUI 软件；GNOME 无障碍默认项与反色扩展
+- Limine 默认项 `default_entry: 1` / `Default` 路径覆盖与 `grep -A4` 守卫坑
+- 四语技能文档页同步
+
+| 提交 | 说明 |
+|------|------|
+| `dbe9f00` | docs(skill): nixos-specialisation-tuning 补原生 toface、默认面翻转与多桌面面 |
+
 ## 2026-12-08T15:49:20+09:00
 
 **摘要**：fix(dsh-ajar-plugin): 面板不再自己判「位置」

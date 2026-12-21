@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T09:02:34+09:00
+
+**摘要**: docs(skill): nixos-specialisation-tuning 原生 toface・既定面反転・複数机上面追加
+
+- 原生熱切換 `nixos-rebuild test --store-path` 與仍必要収尾単元
+- 既定面反転（`sharedModules` / `inheritParentConfig=false`）與選択肢単位検証
+- 複数机上面共有基盤・GUI 應用；GNOME 無障碍既定項與色反転拡張
+- Limine 既定項目 `default_entry: 1` / `Default` 経路上書與 `grep -A4` 守衛坑
+- 四語技能文書頁同期
+
+| 提交 | 説明 |
+|------|------|
+| `dbe9f00` | docs(skill): nixos-specialisation-tuning 原生 toface・既定面反転・複数机上面追加 |
+
 ## 2026-12-08T15:49:20+09:00
 
 **摘要**: fix(dsh-ajar-plugin): 面板自判「位置」廃止

@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T09:02:34+09:00
+
+**Summary**: docs(skill): nixos-specialisation-tuning gains native toface, default-face flip and multi-desktop faces
+
+- Native hot-switch via `nixos-rebuild test --store-path` and the finaliser still needed on top
+- Flipping the default face (`sharedModules` / `inheritParentConfig=false`) and option-level checks
+- Shared base and GUI apps for multiple desktop faces; GNOME accessibility defaults and colour-inversion extension
+- Limine default entry `default_entry: 1` / `Default` path override and the `grep -A4` guard pitfall
+- Four-language skill doc pages synced
+
+| 提交 | 説明 |
+|------|------|
+| `dbe9f00` | docs(skill): nixos-specialisation-tuning 補原生 toface、既定面反転與多桌面面 |
+
 ## 2026-12-08T15:49:20+09:00
 
 **Summary**: fix(dsh-ajar-plugin): the panel no longer judges "location" itself
