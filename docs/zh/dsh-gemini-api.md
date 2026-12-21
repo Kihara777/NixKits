@@ -15,7 +15,7 @@ Gemini 多模态委派插件（DeepSeek Harness）——经用户同意后，把
 | 项目 | 值 |
 |------|-----|
 | 源码仓库 | <https://github.com/Kihara777/dsh-gemini-api> |
-| npm 名 | `@kihara777/dsh-gemini-api` |
+| 包名 | `@kihara777/dsh-gemini-api`（暂不发布 npm；渠道为 GitHub 源码 + NixKits） |
 | 类型 | DSH 预设插件（工具 + 内置技能） |
 | 版本 | `0.1.0` |
 | 许可 | MIT |
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-gemini-api
     package = pkgs.dsh-gemini-api;
     id = "gemini-api";
     name = "@kihara777/dsh-gemini-api";
-    # config 可选：enabled / defaultModel / allowedModels / models / outputDir …
+    # config 可选：enabled / defaultModel / allowedModels / models / outputDir / retry / budget / usageLog …
   }];
 }
 ```
@@ -51,7 +51,8 @@ dsh plugin --profile web add github:Kihara777/dsh-gemini-api
 
 ## 功能概览
 
-- `gemini_analyze`：直连 Gemini API 理解文本 / 图片 / 音频 / 视频 / PDF
-- `gemini_generate`：生成图像 / 视频 / 音乐
-- `gemini_delegate`：用户同意后启动 Gemini 4 子代理（3D 走 Blender 脚本）
-- 内置 `gemini-multimodal` 技能：触发、确认与结果评估
+- `gemini_analyze`：直连 Gemini API 理解文本 / 图片 / 音频 / 视频 / PDF；大文件走 Files API
+- `gemini_generate`：生成图像 / 视频 / 音乐；图像与视频可带比例/分辨率/时长等参数
+- `gemini_delegate`：用户同意后启动 Gemini 4 子代理（3D 走 Blender 脚本）；仅该子代理可免二次确认
+- 授权：主代理调用经 `askTimed` 提问（120 秒 pending 不外发）；错误分类与有界重试；JSONL 用量账本与可配置预算守卫
+- 内置 `gemini-multimodal` 技能：触发、确认、失败与结果评估

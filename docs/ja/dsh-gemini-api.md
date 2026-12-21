@@ -15,7 +15,7 @@ Gemini マルチモーダル委譲プラグイン（DeepSeek Harness）——ユ
 | 項目 | 値 |
 |------|-----|
 | ソースリポジトリ | <https://github.com/Kihara777/dsh-gemini-api> |
-| npm 名 | `@kihara777/dsh-gemini-api` |
+| パッケージ名 | `@kihara777/dsh-gemini-api`（npm 未公開。配布は GitHub ソース + NixKits） |
 | 種別 | DSH プリセットプラグイン（ツール + 内蔵スキル） |
 | バージョン | `0.1.0` |
 | ライセンス | MIT |
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-gemini-api
     package = pkgs.dsh-gemini-api;
     id = "gemini-api";
     name = "@kihara777/dsh-gemini-api";
-    # 任意の設定：enabled / defaultModel / allowedModels / models / outputDir …
+    # 任意の設定：enabled / defaultModel / allowedModels / models / outputDir / retry / budget / usageLog …
   }];
 }
 ```
@@ -51,7 +51,8 @@ dsh plugin --profile web add github:Kihara777/dsh-gemini-api
 
 ## 機能概要
 
-- `gemini_analyze`：Gemini API 直接呼び出しでテキスト / 画像 / 音声 / 動画 / PDF を理解
-- `gemini_generate`：画像 / 動画 / 音楽を生成
-- `gemini_delegate`：ユーザー同意後に Gemini 4 サブエージェントを起動（3D は Blender スクリプト）
-- 内蔵 `gemini-multimodal` スキル：トリガー、同意、結果評価
+- `gemini_analyze`：Gemini API 直接呼び出しでテキスト / 画像 / 音声 / 動画 / PDF を理解。大容量ファイルは Files API
+- `gemini_generate`：画像 / 動画 / 音楽を生成。画像と動画は比率・解像度・長さなどを指定可能
+- `gemini_delegate`：ユーザー同意後に Gemini 4 サブエージェントを起動（3D は Blender スクリプト）。二次確認を省略できるのはこの子だけ
+- 認可：ルート呼び出しは `askTimed`（120 秒 pending は送信なし）、エラー分類と有界リトライ、JSONL 使用台帳と設定可能な予算ガード
+- 内蔵 `gemini-multimodal` スキル：トリガー、同意、失敗、結果評価

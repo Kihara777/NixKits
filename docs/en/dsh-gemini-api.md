@@ -15,7 +15,7 @@ Gemini multimodal delegation plugin for DeepSeek Harness — sends multimodal ta
 | Item | Value |
 |------|-------|
 | Source repository | <https://github.com/Kihara777/dsh-gemini-api> |
-| npm name | `@kihara777/dsh-gemini-api` |
+| Package name | `@kihara777/dsh-gemini-api` (not published to npm; channels are GitHub source + NixKits) |
 | Type | DSH preset plugin (tools + embedded skill) |
 | Version | `0.1.0` |
 | License | MIT |
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-gemini-api
     package = pkgs.dsh-gemini-api;
     id = "gemini-api";
     name = "@kihara777/dsh-gemini-api";
-    # optional config: enabled / defaultModel / allowedModels / models / outputDir ...
+    # optional config: enabled / defaultModel / allowedModels / models / outputDir / retry / budget / usageLog ...
   }];
 }
 ```
@@ -51,7 +51,8 @@ Update both when upgrading; the general flow is in the `nix-flake-update-check` 
 
 ## Features
 
-- `gemini_analyze`: direct Gemini API analysis of text / images / audio / video / PDF
-- `gemini_generate`: generate images / video / music
-- `gemini_delegate`: ask the user, then start a Gemini 4 subagent (3D via Blender scripts)
-- Built-in `gemini-multimodal` skill: triggers, consent, and result evaluation
+- `gemini_analyze`: direct Gemini API analysis of text / images / audio / video / PDF; large files use the Files API
+- `gemini_generate`: generate images / video / music; image and video accept aspect ratio, resolution and duration options
+- `gemini_delegate`: ask the user, then start a Gemini 4 subagent (3D via Blender scripts); only that child skips a second consent prompt
+- Authorization: root calls use `askTimed` (120s pending sends nothing); error taxonomy and bounded retries; JSONL usage ledger and configurable budget guards
+- Built-in `gemini-multimodal` skill: triggers, consent, failures, and result evaluation
