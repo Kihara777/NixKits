@@ -3,6 +3,22 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T17:27:08+09:00
+
+**摘要**：dsh-api-balance 薄封装 re-pin —— 面板与分页按当前内容自适应（[子仓日志](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1555520900)）
+
+- rev `106ffc8` → `962b9d7`；版本仍 `0.1.70`；子仓同步修复压力投影空值时 hook 顺序导致的组件崩溃
+- 判据：`nix build .#dsh-api-balance` 成功，产物 `client.js` 与本仓一致
+
+| 提交 | 说明 |
+|------|------|
+| `388bfb3` | chore(dsh-api-balance): 薄封装 rev 跟进 962b9d7 |
+
+| 软件名 | 旧版本 | 新版本 |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70（rev 重钉） |
+| 　 | src rev | `106ffc8` → `962b9d7` |
+
 ## 2026-12-21T16:34:43+09:00
 
 **摘要**：feat(dsh-gemini-api): 工具结果显示 token 用量摘要

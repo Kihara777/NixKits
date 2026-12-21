@@ -3,6 +3,22 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T17:27:08+09:00
+
+**概要**：dsh-api-balance 薄ラッパー再ピン —— パネルとページ幅を現在の内容に追従（[子リポジトリのログ](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1555520900)）
+
+- rev `106ffc8` → `962b9d7`；バージョンは `0.1.70` のまま；子リポジトリは圧力投影が空になった際の hook 順序によるクラッシュも修正
+- 判据：`nix build .#dsh-api-balance` 成功、生成された `client.js` は本リポジトリと一致
+
+| コミット | 説明 |
+|------|------|
+| `388bfb3` | chore(dsh-api-balance): 薄ラッパー rev 追従 962b9d7 |
+
+| パッケージ | 旧バージョン | 新バージョン |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70（rev 再ピン） |
+| 　 | src rev | `106ffc8` → `962b9d7` |
+
 ## 2026-12-21T16:34:43+09:00
 
 **概要**: feat(dsh-gemini-api): ツール結果にトークン使用量の要約を表示

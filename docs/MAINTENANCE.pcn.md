@@ -3,6 +3,22 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T17:27:08+09:00
+
+**摘要**：dsh-api-balance 薄 wrapper re-pin —— 面板與分頁幅 追従現内容自適応（[子倉 log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1555520900)）
+
+- rev `106ffc8` → `962b9d7`；版本 仍 `0.1.70`；子倉 同期修 圧力投影 空化時 hook 順序 導致 故障
+- 判据：`nix build .#dsh-api-balance` 成功、生成 `client.js` 與本倉一致
+
+| 提交 | 説明 |
+|------|------|
+| `388bfb3` | chore(dsh-api-balance): 薄 wrapper rev 追従 962b9d7 |
+
+| package | 旧版本 | 新版本 |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70（rev 再 pin） |
+| 　 | src rev | `106ffc8` → `962b9d7` |
+
 ## 2026-12-21T16:34:43+09:00
 
 **摘要**: feat(dsh-gemini-api): 工具結果 token 用量 摘要 表示

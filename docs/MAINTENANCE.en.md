@@ -3,6 +3,22 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T17:27:08+09:00
+
+**Summary**: dsh-api-balance wrapper re-pin — panel and pager widths adapt to current content ([child log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1555520900))
+
+- rev `106ffc8` → `962b9d7`; version stays `0.1.70`; the child also fixes a hook-order crash when the pressure projection becomes empty
+- criteria: `nix build .#dsh-api-balance` succeeds and the built `client.js` matches this repository
+
+| Commit | Description |
+|------|------|
+| `388bfb3` | chore(dsh-api-balance): wrapper rev bump to 962b9d7 |
+
+| Package | Old version | New version |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70 (rev re-pin) |
+| 　 | src rev | `106ffc8` → `962b9d7` |
+
 ## 2026-12-21T16:34:43+09:00
 
 **Summary**: feat(dsh-gemini-api): show a token usage summary in tool results
