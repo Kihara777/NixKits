@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T15:58:13+09:00
+
+**Summary**: fix(dsh-gemini-api): error taxonomy, bounded retries and usage ledger
+
+- Stable codes for 429/402/401/403/404/400/5xx/network/abort/non-JSON; bounded backoff for 429 and safe GETs; generation POSTs are not retried on 5xx
+- JSONL usage ledger records ok/declined/error; `usageLog` can be disabled, retry settings are configurable
+- Checks: 50 unit tests pass; deployed tree `q4ic…`; a real usage entry awaits the next root-level call
+
+| Commit | Description |
+|------|------|
+| `add2fa6` | feat(packages): follow ffcafcd for dsh-gemini-api (error taxonomy, retries and usage ledger) |
+
 ## 2026-12-21T13:37:34+09:00
 
 **Summary**: fix(dsh-gemini-api): tighten the subagent no-consent boundary

@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T15:58:13+09:00
+
+**摘要**：fix(dsh-gemini-api): 错误分类、有界重试与调用账本
+
+- 429/402/401/403/404/400/5xx/网络/取消/非 JSON 映射到稳定 code；429 与安全 GET 有界退避，生成 POST 的 5xx 不重试
+- 用量账本 JSONL 记录成功/拒绝/失败；`usageLog` 可关闭，重试参数可配
+- 判据：50 项单测全绿；部署树 `q4ic…`；真实调用账本留待下一次根级调用验证
+
+| 提交 | 说明 |
+|------|------|
+| `add2fa6` | feat(packages): dsh-gemini-api 跟进 ffcafcd（错误分类、重试与用量账本） |
+
 ## 2026-12-21T13:37:34+09:00
 
 **摘要**：fix(dsh-gemini-api): 子代理免确认边界收紧

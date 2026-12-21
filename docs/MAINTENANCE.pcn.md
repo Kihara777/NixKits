@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T15:58:13+09:00
+
+**摘要**: fix(dsh-gemini-api): 錯誤分類、有界再試行 與 呼出賬本
+
+- 429/402/401/403/404/400/5xx/network/cancel/非JSON 安定 code 対映；429 與 安全 GET 有界退避、生成 POST 5xx 再試行 無
+- 用量賬本 JSONL 成功/拒否/失敗 記録；`usageLog` 無効化 可、再試行 設定値 変更 可
+- 判据：単体 test 50 件 全通過；部署樹 `q4ic…`；実呼出 賬本 次回 根級呼出 検証待
+
+| 提交 | 説明 |
+|------|------|
+| `add2fa6` | feat(packages): dsh-gemini-api ffcafcd 追従（錯誤分類、再試行 與 呼出賬本） |
+
 ## 2026-12-21T13:37:34+09:00
 
 **摘要**: fix(dsh-gemini-api): 子代理 確認免除 境界 収縮
