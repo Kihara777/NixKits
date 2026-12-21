@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T11:06:32+09:00
+
+**摘要**：dsh-gemini-api 0.1.0 — 新包（薄封装）
+
+- 钉住 `Kihara777/dsh-gemini-api` 的 rev 与源码树 hash，纯 JS 静态安装并自检产物齐备
+- 同步暴露于 `flake.nix` 与 overlay，新增 x86_64 / aarch64 构建 workflow
+- 四语包文档与 README 插件行；版本 `0.1.0`
+
+| 提交 | 说明 |
+|------|------|
+| `52661d2` | feat(packages): 添加 dsh-gemini-api 薄封装与四语文档 |
+
 ## 2026-12-21T09:02:34+09:00
 
 **摘要**：docs(skill): nixos-specialisation-tuning 补原生 toface、默认面翻转与多桌面面

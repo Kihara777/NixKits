@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T11:06:32+09:00
+
+**摘要**: dsh-gemini-api 0.1.0 — 新規 package（薄 wrapper）
+
+- `Kihara777/dsh-gemini-api` 之 rev 與 source tree hash 固定、純 JS 静的 install 與 成果物 自己検査
+- `flake.nix` 與 overlay 両方 公開、x86_64 / aarch64 build workflow 追加
+- 四言語 package document 與 README plugin 行、版 `0.1.0`
+
+| 提交 | 説明 |
+|------|------|
+| `52661d2` | feat(packages): dsh-gemini-api 薄 wrapper 與 四言語文書 追加 |
+
 ## 2026-12-21T09:02:34+09:00
 
 **摘要**: docs(skill): nixos-specialisation-tuning 原生 toface・既定面反転・複数机上面追加

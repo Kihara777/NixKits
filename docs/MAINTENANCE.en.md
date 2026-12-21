@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T11:06:32+09:00
+
+**Summary**: dsh-gemini-api 0.1.0 — new package (thin wrapper)
+
+- Pins the `Kihara777/dsh-gemini-api` rev and source-tree hash; pure-JS static install with an artifact self-check
+- Exposed in both `flake.nix` and the overlay; x86_64 / aarch64 build workflows added
+- Four-language package docs and README plugin row; version `0.1.0`
+
+| Commit | Description |
+|------|------|
+| `52661d2` | feat(packages): add dsh-gemini-api thin wrapper and four-language docs |
+
 ## 2026-12-21T09:02:34+09:00
 
 **Summary**: docs(skill): nixos-specialisation-tuning gains native toface, default-face flip and multi-desktop faces
