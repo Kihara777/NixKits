@@ -19,6 +19,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70（rev 再ピン） |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T17:25:19+09:00
+
+**概要**: feat(dsh-gemini-api): 予算ガード（日次回数/推定費用/単価上限）
+
+- `budget.enabled` のとき呼び出し前に台帳（UTC 日界）を読み、`maxCallsPerDay` / `maxEstimatedUsdPerDay` / 既知の `maxEstimatedUsdPerCall` を確認。超過時は質問も送信もしない
+- 成功呼び出しは `estimatedCostUsd`（トークン単価または `perRequestUsd`）を記録。Gemini 4 三档と `lyria-4` を内蔵、生成モデルは設定可能。推定は請求額ではない
+- 予算有効で `usageLog: false` は fail-closed。単体テスト 55 件通過
+- 検証：デプロイ木 `36gld…`、実予算ブロックは次のルート呼び出しで確認予定
+
+| コミット | 説明 |
+|------|------|
+| `0f26ef0` | feat(packages): dsh-gemini-api を 4ee3cf2 に追従（予算ガード） |
+
 ## 2026-12-21T16:34:43+09:00
 
 **概要**: feat(dsh-gemini-api): ツール結果にトークン使用量の要約を表示

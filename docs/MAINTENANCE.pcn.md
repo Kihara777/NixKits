@@ -19,6 +19,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70（rev 再 pin） |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T17:25:19+09:00
+
+**摘要**: feat(dsh-gemini-api): 予算守衛（日次回数/推定費用/単価上限）
+
+- `budget.enabled` 時 呼出前 賬本（UTC 日界）読取、`maxCallsPerDay` / `maxEstimatedUsdPerDay` / 既知 `maxEstimatedUsdPerCall` 検査。超過時 質問 無 送信 無
+- 成功呼出 `estimatedCostUsd`（token 単価 又 `perRequestUsd`）記録。Gemini 4 三档 與 `lyria-4` 内蔵、生成 model 設定 可。推定 非 請求額
+- 予算有効 且 `usageLog: false` fail-closed；単体 test 55 件 通過
+- 判据：部署樹 `36gld…`；実予算 block 次回 根級呼出 検証待
+
+| 提交 | 説明 |
+|------|------|
+| `0f26ef0` | feat(packages): dsh-gemini-api 4ee3cf2 追従（予算守衛） |
+
 ## 2026-12-21T16:34:43+09:00
 
 **摘要**: feat(dsh-gemini-api): 工具結果 token 用量 摘要 表示

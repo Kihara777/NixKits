@@ -19,6 +19,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70（rev 重钉） |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T17:25:19+09:00
+
+**摘要**：feat(dsh-gemini-api): 预算守卫（每日次数/估算花费/单次单价）
+
+- `budget.enabled` 时调用前读账本（UTC 日界）检查 `maxCallsPerDay` / `maxEstimatedUsdPerDay` / 已知 `maxEstimatedUsdPerCall`；超限不提问、不发文件
+- 成功调用记 `estimatedCostUsd`（token 单价或 `perRequestUsd`）；内置 Gemini 4 三档与 `lyria-4`，生成模型可配置；估算非账单
+- 预算开启但 `usageLog: false` fail-closed；55 项单测通过
+- 判据：部署树 `36gld…`；真实预算拦截待下一次根级调用验证
+
+| 提交 | 说明 |
+|------|------|
+| `0f26ef0` | feat(packages): dsh-gemini-api 跟进 4ee3cf2（预算守卫） |
+
 ## 2026-12-21T16:34:43+09:00
 
 **摘要**：feat(dsh-gemini-api): 工具结果显示 token 用量摘要

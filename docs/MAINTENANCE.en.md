@@ -19,6 +19,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70 (rev re-pin) |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T17:25:19+09:00
+
+**Summary**: feat(dsh-gemini-api): budget guards (daily calls / estimated spend / per-call price)
+
+- When `budget.enabled`, pre-call checks read the ledger (UTC day) for `maxCallsPerDay` / `maxEstimatedUsdPerDay` / known `maxEstimatedUsdPerCall`; over-limit calls do not ask or send files
+- Successful calls record `estimatedCostUsd` (token rates or `perRequestUsd`); built-in Gemini 4 tiers and `lyria-4`, generation models configurable; estimates are not bills
+- Budget on with `usageLog: false` fails closed; 55 unit tests pass
+- Checks: deployed tree `36gld…`; a real budget block awaits the next root-level call
+
+| Commit | Description |
+|------|------|
+| `0f26ef0` | feat(packages): follow 4ee3cf2 for dsh-gemini-api (budget guards) |
+
 ## 2026-12-21T16:34:43+09:00
 
 **Summary**: feat(dsh-gemini-api): show a token usage summary in tool results
