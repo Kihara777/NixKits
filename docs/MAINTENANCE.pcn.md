@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T13:37:34+09:00
+
+**摘要**: fix(dsh-gemini-api): 子代理 確認免除 境界 収縮
+
+- `gemini_delegate` `childId` 事前割当、activation 生存中 該子代理 批准済登録
+- 他 subagent 之 `gemini_analyze` / `gemini_generate` 呼出 直接拒否、質問 無 送信 無
+- 判据：単体 test 36 件 通過、生産 dsh 普通 subagent 拒否文本 返却 実測
+
+| 提交 | 説明 |
+|------|------|
+| `12efeec` | feat(packages): dsh-gemini-api 4b8a6a2 追従（子代理 認可境界） |
+
 ## 2026-12-21T12:49:16+09:00
 
 **摘要**: fix(dsh-gemini-api): 同意 待機 與 自由回答 修正

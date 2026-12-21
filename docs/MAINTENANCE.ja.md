@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T13:37:34+09:00
+
+**概要**: fix(dsh-gemini-api): サブエージェントの確認免除境界を締める
+
+- `gemini_delegate` が `childId` を事前割り当てし、activation 生存中のみその子を承認済みとして登録
+- その他のサブエージェントが `gemini_analyze` / `gemini_generate` を呼ぶと、質問も送信もせず直接拒否
+- 検証：単体テスト 36 件通過、本番 dsh の通常サブエージェントが拒否文を返すことを実測
+
+| コミット | 説明 |
+|------|------|
+| `12efeec` | feat(packages): dsh-gemini-api を 4b8a6a2 に追従（サブエージェント認可境界） |
+
 ## 2026-12-21T12:49:16+09:00
 
 **概要**: fix(dsh-gemini-api): 同意待機と自由回答の修正

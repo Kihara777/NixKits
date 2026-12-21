@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T13:37:34+09:00
+
+**Summary**: fix(dsh-gemini-api): tighten the subagent no-consent boundary
+
+- `gemini_delegate` preallocates `childId` and registers the child as approved only while its activation is alive
+- Other subagents calling `gemini_analyze` / `gemini_generate` are refused directly, without asking or sending files
+- Checks: 36 unit tests pass; a real subagent in production dsh returned the refusal text
+
+| Commit | Description |
+|------|------|
+| `12efeec` | feat(packages): follow 4b8a6a2 for dsh-gemini-api (subagent authorization boundary) |
+
 ## 2026-12-21T12:49:16+09:00
 
 **Summary**: fix(dsh-gemini-api): consent wait and custom-answer handling

@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T13:37:34+09:00
+
+**摘要**：fix(dsh-gemini-api): 子代理免确认边界收紧
+
+- `gemini_delegate` 预分配 `childId`，只在 activation 存活期间把该子代理登记为已批准
+- 其它 subagent 调用 `gemini_analyze` / `gemini_generate` 直接拒绝，不提问、不发文件
+- 判据：36 项单测通过；生产 dsh 的普通子代理实测返回拒绝文本
+
+| 提交 | 说明 |
+|------|------|
+| `12efeec` | feat(packages): dsh-gemini-api 跟进 4b8a6a2（子代理授权边界） |
+
 ## 2026-12-21T12:49:16+09:00
 
 **摘要**：fix(dsh-gemini-api): 同意等待与自定义回答修复
