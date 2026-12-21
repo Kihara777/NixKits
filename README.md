@@ -43,6 +43,7 @@ DeepSeek Harness（DSH）组件与软件独立展示（挂载方式见 [docs/zh/
 |------|------|------|
 | dsh-nixos-shell | NixOS 场景能力整合（shell 执行、工具引导、sudo 守护路由、NixOS 诊断） | [docs/zh/dsh-nixos-shell.md](docs/zh/dsh-nixos-shell.md) |
 | dsh-api-balance | API 用量余额——webui 用量圆圈（发送按钮左侧）添加「用量 / 余额」标签切换，展示账户余额、当日 / 当月 / 30 日消耗与图表；平台令牌默认从本机浏览器登录态自动扫描获取（手动连接回退）。**已迁出为[独立仓库](https://github.com/Kihara777/dsh-api-balance)，本仓保留薄封装包以提供声明式安装** | [docs/zh/dsh-api-balance.md](docs/zh/dsh-api-balance.md) |
+| dsh-gemini-api | Gemini 多模态委派——经用户同意后把文本/图片/音频/视频/PDF 的理解与图像/视频/音乐生成、3D（Gemini 子代理 + Blender）交给 Google Gemini / AI Studio。**已迁出为[独立仓库](https://github.com/Kihara777/dsh-gemini-api)，本仓保留薄封装包以提供声明式安装** | [docs/zh/dsh-gemini-api.md](docs/zh/dsh-gemini-api.md) |
 
 ## 模式
 

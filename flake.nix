@@ -83,6 +83,7 @@
       # 二选一，不需要用户手写。
       dsh-nixos-shell-stable = pkgs.callPackage ./packages/dsh-nixos-shell-stable.nix { };
       dsh-api-balance      = pkgs.callPackage ./packages/dsh-api-balance.nix { };
+      dsh-gemini-api       = pkgs.callPackage ./packages/dsh-gemini-api.nix { };
       dsh-ajar-plugin     = pkgs.callPackage ./packages/dsh-ajar-plugin.nix { };
       dsh-webauthn-host    = pkgs.callPackage ./packages/dsh-webauthn-host.nix { };
       # 独立分发的 Agent 预设包（新闻三要素模式）：只装预设数据，模块把它

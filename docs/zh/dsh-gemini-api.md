@@ -1,0 +1,57 @@
+# dsh-gemini-api
+
+中文 | [English](../en/dsh-gemini-api.md) | [日本語](../ja/dsh-gemini-api.md) | [偽中国語](../pcn/dsh-gemini-api.md)
+
+Gemini 多模态委派插件（DeepSeek Harness）——经用户同意后，把多模态任务交给 Google Gemini / AI Studio。
+
+> **本项目已迁出为独立仓库**：<https://github.com/Kihara777/dsh-gemini-api>
+>
+> **完整文档（四语）在新仓库内**：<https://github.com/Kihara777/dsh-gemini-api>
+>
+> 本页只保留 NixKits 独有的一节——**声明式安装**。
+
+## 基本信息
+
+| 项目 | 值 |
+|------|-----|
+| 源码仓库 | <https://github.com/Kihara777/dsh-gemini-api> |
+| npm 名 | `@kihara777/dsh-gemini-api` |
+| 类型 | DSH 预设插件（工具 + 内置技能） |
+| 版本 | `0.1.0` |
+| 许可 | MIT |
+| NixKits 侧角色 | 薄封装包（提供声明式安装），不承载源码 |
+
+## 安装
+
+### 方式 A：`dsh plugin add`（DSH 原生）
+
+```bash
+dsh plugin --profile web add github:Kihara777/dsh-gemini-api
+```
+
+### 方式 B：声明式（NixOS 模块，本页独有）
+
+```nix
+{
+  nixkits.dsh.plugins.packages = [{
+    package = pkgs.dsh-gemini-api;
+    id = "gemini-api";
+    name = "@kihara777/dsh-gemini-api";
+    # config 可选：enabled / defaultModel / allowedModels / models / outputDir …
+  }];
+}
+```
+
+> ⚠️ 不要与方式 A 同时使用——两者注册同一 entry id 会重复。
+
+## 薄封装的更新方式
+
+`packages/dsh-gemini-api.nix` 固定新仓库的一个 `rev` 与一个 `hash`（源码树）。
+升级时同步更新两者，通用流程见 `nix-flake-update-check` 技能。
+
+## 功能概览
+
+- `gemini_analyze`：直连 Gemini API 理解文本 / 图片 / 音频 / 视频 / PDF
+- `gemini_generate`：生成图像 / 视频 / 音乐
+- `gemini_delegate`：用户同意后启动 Gemini 4 子代理（3D 走 Blender 脚本）
+- 内置 `gemini-multimodal` 技能：触发、确认与结果评估
