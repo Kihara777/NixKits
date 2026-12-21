@@ -3,6 +3,22 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T17:56:15+09:00
+
+**摘要**：dsh-api-balance 薄 wrapper re-pin —— 疑問 scroll 停用項 與 事件一覧 横向手勢（[子倉 log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1754540900)）
+
+- rev `962b9d7` → `0075fc0`；版本 仍 `0.1.70`
+- 判据：`nix build .#dsh-api-balance` 成功、生成 `client.js` 與本倉一致；`nix flake check --no-write-lock-file --impure` 全過（`NIXPKGS_ALLOW_UNFREE=1` 必要）
+
+| 提交 | 説明 |
+|------|------|
+| `2a71b6e` | chore(dsh-api-balance): 薄 wrapper rev 追従 0075fc0 |
+
+| package | 旧版本 | 新版本 |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70（rev 再 pin） |
+| 　 | src rev | `962b9d7` → `0075fc0` |
+
 ## 2026-12-21T17:27:08+09:00
 
 **摘要**：dsh-api-balance 薄 wrapper re-pin —— 面板與分頁幅 追従現内容自適応（[子倉 log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1555520900)）

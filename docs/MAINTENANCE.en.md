@@ -3,6 +3,22 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T17:56:15+09:00
+
+**Summary**: dsh-api-balance wrapper re-pin — retired question-scroll row and horizontal gestures on the events list ([child log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1754540900))
+
+- rev `962b9d7` → `0075fc0`; version stays `0.1.70`
+- criteria: `nix build .#dsh-api-balance` succeeds and the built `client.js` matches this repository; `nix flake check --no-write-lock-file --impure` passes (needs `NIXPKGS_ALLOW_UNFREE=1`)
+
+| Commit | Description |
+|------|------|
+| `2a71b6e` | chore(dsh-api-balance): wrapper rev bump to 0075fc0 |
+
+| Package | Old version | New version |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70 (rev re-pin) |
+| 　 | src rev | `962b9d7` → `0075fc0` |
+
 ## 2026-12-21T17:27:08+09:00
 
 **Summary**: dsh-api-balance wrapper re-pin — panel and pager widths adapt to current content ([child log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1555520900))

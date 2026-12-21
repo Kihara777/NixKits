@@ -3,6 +3,22 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T17:56:15+09:00
+
+**摘要**：dsh-api-balance 薄封装 re-pin —— 疑问滚动停用项与事件列表横向手势（[子仓日志](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1754540900)）
+
+- rev `962b9d7` → `0075fc0`；版本仍 `0.1.70`
+- 判据：`nix build .#dsh-api-balance` 成功，产物 `client.js` 与本仓一致；`nix flake check --no-write-lock-file --impure` 全过（需 `NIXPKGS_ALLOW_UNFREE=1`）
+
+| 提交 | 说明 |
+|------|------|
+| `2a71b6e` | chore(dsh-api-balance): 薄封装 rev 跟进 0075fc0 |
+
+| 软件名 | 旧版本 | 新版本 |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70（rev 重钉） |
+| 　 | src rev | `962b9d7` → `0075fc0` |
+
 ## 2026-12-21T17:27:08+09:00
 
 **摘要**：dsh-api-balance 薄封装 re-pin —— 面板与分页按当前内容自适应（[子仓日志](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1555520900)）
