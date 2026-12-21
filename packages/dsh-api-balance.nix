@@ -26,8 +26,8 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-api-balance";
-    rev = "962b9d7d608a76b6d17fc42754d4d61cabc2bfb1";
-    hash = "sha256-7v7KWSoh9uitVy2b9ITAFLcwBjAv0wzJqepRttfllI4=";
+    rev = "0075fc03c25a12368232b7b48e80fdc4ea2ec9a1";
+    hash = "sha256-EF+kS0eJY37XFhhRHXUMr14LdRJxcWASvagSQ9lqHBk=";
   };
 
   # dsh ecosystem packages declare peers against same-release prereleases;
