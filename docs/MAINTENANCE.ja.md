@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T16:34:43+09:00
+
+**概要**: feat(dsh-gemini-api): ツール結果にトークン使用量の要約を表示
+
+- `gemini_analyze` と `gemini_generate` は API が usage を返したとき、入力/出力/合計トークンを結果末尾に追記
+- 台帳には完全な usage を保持。usage の無い呼び出し（動画など）は行を出さない
+- 検証：単体テスト 50 件通過、デプロイ木 `b6n0…`
+
+| コミット | 説明 |
+|------|------|
+| `898bdf0` | feat(packages): dsh-gemini-api を 5ceed36 に追従（結果のトークン要約） |
+
 ## 2026-12-21T15:58:13+09:00
 
 **概要**: fix(dsh-gemini-api): エラー分類、有界リトライ、呼び出し台帳

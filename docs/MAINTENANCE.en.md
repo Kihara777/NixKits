@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T16:34:43+09:00
+
+**Summary**: feat(dsh-gemini-api): show a token usage summary in tool results
+
+- `gemini_analyze` and `gemini_generate` append input/output/total tokens when the API returns usage
+- The ledger keeps the complete usage; calls without usage (e.g. video) omit the line
+- Checks: 50 unit tests pass; deployed tree `b6n0…`
+
+| Commit | Description |
+|------|------|
+| `898bdf0` | feat(packages): follow 5ceed36 for dsh-gemini-api (token summary in results) |
+
 ## 2026-12-21T15:58:13+09:00
 
 **Summary**: fix(dsh-gemini-api): error taxonomy, bounded retries and usage ledger

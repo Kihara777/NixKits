@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T16:34:43+09:00
+
+**摘要**: feat(dsh-gemini-api): 工具結果 token 用量 摘要 表示
+
+- `gemini_analyze` 與 `gemini_generate` API usage 返却時、結果末尾 入力/出力/合計 token 追記
+- 賬本 完全 usage 記録；usage 無 呼出（video 等）該行 無
+- 判据：単体 test 50 件 通過；部署樹 `b6n0…`
+
+| 提交 | 説明 |
+|------|------|
+| `898bdf0` | feat(packages): dsh-gemini-api 5ceed36 追従（結果 token 摘要） |
+
 ## 2026-12-21T15:58:13+09:00
 
 **摘要**: fix(dsh-gemini-api): 錯誤分類、有界再試行 與 呼出賬本
