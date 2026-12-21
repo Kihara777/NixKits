@@ -3,6 +3,25 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T18:20:07+09:00
+
+**概要**：dsh-alpha 0.2.3-alpha.2 → 0.3.0-rc.4 — チャネルを npm `next` 追随に変更、pi-ai が 1.10.0 へ
+
+- 開発チャネルを npm `alpha` から `next` へ変更（`alpha` = 0.3.0-alpha.1 < `next` = `latest` = 0.3.0-rc.4）
+- lock 再生成（737 パッケージ）、`@earendil-works/pi-ai` 1.6.0 → 1.10.0：内蔵 openai カタログに `gpt-6.3-astra` が追加
+- 4 言語ドキュメント/README 同期；プラグイン一覧は alpha 実測 232 条（stable 202 条）
+- 判据：`nix build .#dsh-alpha` 成功、生成物の `dsh --version` は 0.3.0-rc.4、pi-ai カタログに `gpt-6.3-astra` あり
+
+| コミット | 説明 |
+|------|------|
+| `3019b00` | feat(dsh-alpha): 0.2.3-alpha.2 → 0.3.0-rc.4（lock 再生成 737 パッケージ；プラグイン一覧 232 条 alpha） |
+
+| パッケージ | 旧バージョン | 新バージョン |
+|--------|--------|--------|
+| dsh-alpha | 0.2.3-alpha.2 | 0.3.0-rc.4 |
+| 　 | hash | `sha256-mQB5Ogd/…` → `sha256-tPsdRBoi…` |
+| 　 | npmDepsHash | `sha256-iF+fMVzG…` → `sha256-HbPmQvA5…` |
+
 ## 2026-12-21T17:56:15+09:00
 
 **概要**：dsh-api-balance 薄ラッパー再ピン —— 疑問スクロールの停止行とイベント一覧の横スワイプ（[子リポジトリのログ](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1754540900)）

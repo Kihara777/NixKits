@@ -3,6 +3,25 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T18:20:07+09:00
+
+**Summary**: dsh-alpha 0.2.3-alpha.2 → 0.3.0-rc.4 — channel now follows npm `next`, pi-ai moves to 1.10.0
+
+- development channel switched from npm `alpha` to `next` (`alpha` = 0.3.0-alpha.1 < `next` = `latest` = 0.3.0-rc.4)
+- lock regenerated (737 packages), `@earendil-works/pi-ai` 1.6.0 → 1.10.0: the built-in openai catalogue gains `gpt-6.3-astra`
+- four-language docs/README synced; plugin inventory measured 232 entries on alpha (stable 202)
+- criteria: `nix build .#dsh-alpha` succeeds, the built `dsh --version` is 0.3.0-rc.4, the pi-ai catalogue contains `gpt-6.3-astra`
+
+| Commit | Description |
+|------|------|
+| `3019b00` | feat(dsh-alpha): 0.2.3-alpha.2 → 0.3.0-rc.4 (lock regenerated, 737 packages; plugin inventory 232 entries on alpha) |
+
+| Package | Old version | New version |
+|--------|--------|--------|
+| dsh-alpha | 0.2.3-alpha.2 | 0.3.0-rc.4 |
+| 　 | hash | `sha256-mQB5Ogd/…` → `sha256-tPsdRBoi…` |
+| 　 | npmDepsHash | `sha256-iF+fMVzG…` → `sha256-HbPmQvA5…` |
+
 ## 2026-12-21T17:56:15+09:00
 
 **Summary**: dsh-api-balance wrapper re-pin — retired question-scroll row and horizontal gestures on the events list ([child log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1754540900))

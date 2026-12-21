@@ -3,6 +3,25 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T18:20:07+09:00
+
+**摘要**：dsh-alpha 0.2.3-alpha.2 → 0.3.0-rc.4 — 通道 npm `next` 追随 変更、pi-ai 1.10.0 昇格
+
+- 開発通道 npm `alpha` → `next` 変更（`alpha` = 0.3.0-alpha.1 < `next` = `latest` = 0.3.0-rc.4）
+- lock 再生成（737 包）、`@earendil-works/pi-ai` 1.6.0 → 1.10.0：内蔵 openai 目録 新增 `gpt-6.3-astra`
+- 四語文書/README 同期；插件一覧 alpha 実測 232 条（stable 202 条）
+- 判据：`nix build .#dsh-alpha` 成功、生成物 `dsh --version` = 0.3.0-rc.4、pi-ai 目録 `gpt-6.3-astra` 含有
+
+| 提交 | 説明 |
+|------|------|
+| `3019b00` | feat(dsh-alpha): 0.2.3-alpha.2 → 0.3.0-rc.4（lock 再生成 737 包；插件一覧 232 条 alpha） |
+
+| 軟件名 | 舊版本 | 新版本 |
+|--------|--------|--------|
+| dsh-alpha | 0.2.3-alpha.2 | 0.3.0-rc.4 |
+| 　 | hash | `sha256-mQB5Ogd/…` → `sha256-tPsdRBoi…` |
+| 　 | npmDepsHash | `sha256-iF+fMVzG…` → `sha256-HbPmQvA5…` |
+
 ## 2026-12-21T17:56:15+09:00
 
 **摘要**：dsh-api-balance 薄 wrapper re-pin —— 疑問 scroll 停用項 與 事件一覧 横向手勢（[子倉 log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1754540900)）

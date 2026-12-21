@@ -3,6 +3,25 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T18:20:07+09:00
+
+**摘要**：dsh-alpha 0.2.3-alpha.2 → 0.3.0-rc.4 — 通道改跟 npm `next`，pi-ai 升到 1.10.0
+
+- 开发通道从 npm `alpha` 改跟 `next`（`alpha` = 0.3.0-alpha.1 < `next` = `latest` = 0.3.0-rc.4）
+- lock 重生（737 包），`@earendil-works/pi-ai` 1.6.0 → 1.10.0：openai 内置目录新增 `gpt-6.3-astra`
+- 四语文档/README 同步；插件清单 alpha 实测 232 条（stable 202 条）
+- 判据：`nix build .#dsh-alpha` 成功、产物 `dsh --version` = 0.3.0-rc.4、pi-ai 目录含 `gpt-6.3-astra`
+
+| 提交 | 说明 |
+|------|------|
+| `3019b00` | feat(dsh-alpha): 0.2.3-alpha.2 → 0.3.0-rc.4（lock 重生 737 包；插件清单 232 条 alpha） |
+
+| 软件名 | 旧版本 | 新版本 |
+|--------|--------|--------|
+| dsh-alpha | 0.2.3-alpha.2 | 0.3.0-rc.4 |
+| 　 | hash | `sha256-mQB5Ogd/…` → `sha256-tPsdRBoi…` |
+| 　 | npmDepsHash | `sha256-iF+fMVzG…` → `sha256-HbPmQvA5…` |
+
 ## 2026-12-21T17:56:15+09:00
 
 **摘要**：dsh-api-balance 薄封装 re-pin —— 疑问滚动停用项与事件列表横向手势（[子仓日志](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-21t1754540900)）
