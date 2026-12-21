@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T12:49:16+09:00
+
+**Summary**: fix(dsh-gemini-api): consent wait and custom-answer handling
+
+- Custom answers accept "同意", short model names and model ids; negatives still decline and unknown text stays fail-closed
+- Root calls now use `askTimed` (`exec.callId` + 120s); pending is not a refusal and no-front-end no longer throws `NO_PROVIDER`
+- Checks: 35 unit tests pass; real API verification (analysis/image/video/music/google subagent route) passed
+
+| Commit | Description |
+|------|------|
+| `006e5f3` | fix(packages): follow c9ede88 for dsh-gemini-api (custom-answer consent parsing) |
+| `04ecebd` | fix(packages): follow 5b37b1c for dsh-gemini-api (askTimed consent wait) |
+
 ## 2026-12-21T11:17:07+09:00
 
 **Summary**: fix(dsh-gemini-api): credentials service is now optional

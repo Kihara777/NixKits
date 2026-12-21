@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T12:49:16+09:00
+
+**摘要**：fix(dsh-gemini-api): 同意等待与自定义回答修复
+
+- 自定义回答支持「同意」、模型简称与模型 id；否定词仍拒绝，未识别文本 fail-closed
+- 根级调用改用 `askTimed`（`exec.callId` + 120s）；pending 不当拒绝，无前端时不抛 `NO_PROVIDER`
+- 判据：35 项单测全绿；真实 API 实测（理解/图像/视频/音乐/子代理 google 路由）通过
+
+| 提交 | 说明 |
+|------|------|
+| `006e5f3` | fix(packages): dsh-gemini-api 跟进 c9ede88（同意解析自定义回答） |
+| `04ecebd` | fix(packages): dsh-gemini-api 跟进 5b37b1c（askTimed 同意等待） |
+
 ## 2026-12-21T11:17:07+09:00
 
 **摘要**：fix(dsh-gemini-api): 凭据服务改为可选

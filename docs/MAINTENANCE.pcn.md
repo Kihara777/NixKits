@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-21T12:49:16+09:00
+
+**摘要**: fix(dsh-gemini-api): 同意 待機 與 自由回答 修正
+
+- 自由回答 「同意」、model 短名、model id 受理。否定語 拒否 継続、未認識 text fail-closed
+- root 呼出 `askTimed`（`exec.callId` + 120s）変更。pending 拒否扱 無、front 無 場合 `NO_PROVIDER` 投 無
+- 判据：単体 test 35 件 通過、実 API 検証（理解/image/video/music/google subagent 経路）通過
+
+| 提交 | 説明 |
+|------|------|
+| `006e5f3` | fix(packages): dsh-gemini-api c9ede88 追従（同意解析 自由回答 対応） |
+| `04ecebd` | fix(packages): dsh-gemini-api 5b37b1c 追従（askTimed 同意 待機） |
+
 ## 2026-12-21T11:17:07+09:00
 
 **摘要**: fix(dsh-gemini-api): 認証情報 service 任意化

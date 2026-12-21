@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-21T12:49:16+09:00
+
+**概要**: fix(dsh-gemini-api): 同意待機と自由回答の修正
+
+- 自由回答で「同意」、モデル短名、モデル id を受理。否定語は拒否のまま、未認識テキストは fail-closed
+- ルート呼び出しを `askTimed`（`exec.callId` + 120s）に変更。pending を拒否扱いせず、フロント無しでも `NO_PROVIDER` を投げない
+- 検証：単体テスト 35 件通過、実 API 検証（理解/画像/動画/音楽/google サブエージェント経路）通過
+
+| コミット | 説明 |
+|------|------|
+| `006e5f3` | fix(packages): dsh-gemini-api を c9ede88 に追従（同意解析の自由回答対応） |
+| `04ecebd` | fix(packages): dsh-gemini-api を 5b37b1c に追従（askTimed 同意待機） |
+
 ## 2026-12-21T11:17:07+09:00
 
 **概要**: fix(dsh-gemini-api): 認証情報サービスを任意化
