@@ -1,6 +1,6 @@
 ---
 name: nixos-specialisation-tuning
-description: 为 NixOS 设计 specialisation 分面（默认 headless + 可选桌面），并在统一内存（UMA）设备上调优 llama.cpp 本地推理。覆盖分面架构、引导菜单与默认面、分面切换后的运行级收敛与用户级 systemd 实例陈旧、模型服务参数、思考等级映射、电源档位与热管理（风扇曲线、过热关机排查）、上下文开销分析与静默故障诊断方法论。
+description: 为 NixOS 设计 specialisation 分面（默认面 + 可选面 + 多桌面面），并在统一内存（UMA）设备上调优 llama.cpp 本地推理。覆盖分面架构（含默认面翻转、inheritParentConfig、共用底座拆分）、引导菜单与默认面、原生 toface 热切换（nixos-rebuild test --store-path）、运行级收敛与用户级 systemd 实例陈旧、模型服务参数、思考等级映射、电源档位与热管理（风扇曲线、过热关机排查）、上下文开销分析与静默故障诊断方法论。
 ---
 
 # NixOS 分面设计与本地推理调优
@@ -14,6 +14,8 @@ description: 为 NixOS 设计 specialisation 分面（默认 headless + 可选�
 - 分面热切换后服务看似"切成功了"但功能不对（无桌面、D-Bus 服务无法激活）
 - 本地 llama.cpp 服务出现输出退化、加载失败、速度异常
 - 需要判断某项优化是否值得（要求给出成本/收益/代价，而非单一收益）
+- 添加第二/第三个桌面面（如 plasma + gnome），要求共用同一套 GUI 软件
+- 想把分面热切换做快、做稳（不重建、不改 boot 默认），不再手写激活脚本
 
 ## 分面架构
 
@@ -59,6 +61,79 @@ networking.wireless.iwd.enable = lib.mkForce true;
 
 > ⚠️ 实战案例：为给 mihomo 腾出 53 端口而设置的 `DNSStubListener=no`，起初写进了共用的 `base.nix`。这会让不使用 mihomo 的面也无谓地失去 DNS stub。
 > **判据：若某个面不启用该消费者，它就不该承受这个副作用。**
+
+### 翻转默认面与多面共用模块（2026-12）
+
+默认面可以整体翻转（如 core 默认 ↔ plasma 默认），**两面内容不变、只是谁当基础面**。
+做法与陷阱：
+
+```nix
+# flake.nix
+let
+  sharedModules = [ /* 两面共用的模块清单（nixkits 子系统、HM 平台、预设……） */ ];
+in {
+  nixosConfigurations.HOST.modules = sharedModules ++ [
+    ./spec/core.nix     # 底座
+    ./spec/plasma.nix   # 默认面 = 基础面：叠在 core.nix 上
+    {
+      specialisation.core = {
+        inheritParentConfig = false;            # 不继承默认面的桌面配置
+        configuration.imports = sharedModules ++ [ ./spec/core.nix ];
+      };
+      specialisation.gnome = {                  # 可再加多个桌面面
+        inheritParentConfig = false;
+        configuration.imports = sharedModules ++ [ ./spec/core.nix ./spec/gnome.nix ];
+      };
+    }
+  ];
+}
+```
+
+- **`inheritParentConfig = false` 不继承 flake 级 user modules**：父配置里的 `sharedModules`
+  （nixkits 模块、home-manager 平台、`kitsunome.*` 等）**不会**自动带入 specialisation，
+  必须显式 `imports = sharedModules ++ [...]`。忘了它，缺模块会以「某个选项不存在」或
+  更隐蔽的默认值出现。
+- **等价性验证不要只比 drvPath**：新增一个 specialisation 本身就会改基础面的
+  toplevel（多一条 `specialisation/<名>` 链接）；home 模块合并顺序也可能变。
+  改用**选项级求值**：开关（`displayManager`/`networkManager`/`networkd` 等）与
+  包列表差集（两面 `home.packages` 名称差集应为 0）。
+- **home 侧拆分**：`home/software/default.nix` 不要放某一个桌面的配置
+  （`plasma.nix` 之类）；每个面用
+  `home-manager.users.<user> = { imports = [ ../home ../home/software/<de>.nix ]; };`
+  叠加自己的 DE 配置；共用 GUI 应用单独放 `home/software/gui-apps.nix`。
+- **默认启动项不变**：见下节「引导菜单与默认面」——默认项仍指向最新代 `Default`（基础面）。
+
+### 多桌面面共用底座与 GUI 软件（plasma + gnome，2026-12）
+
+同一个 `core.nix` 底座上留两个桌面面（新面基于旧面）时，把非 DE 的部分抽成共用模块，
+每个面只留自己的桌面环境与显示管理器：
+
+| 共用块 | 内容 |
+|---|---|
+| `system/desktop-shared.nix` | 字体、locale/fcitx5、PipeWire、`services.displayManager.autoLogin`、`wait-for-gpu`、timezone |
+| `system/desktop-network.nix` | 桌面面共用的 NetworkManager + iwd 网络栈与 Wi-Fi 凭据装配 |
+| `home/software/gui-apps.nix` | 共用 GUI 应用（kcalc/kdenlive/kwave 等） |
+
+- `services.desktopManager.gnome.enable = true` **不会自动启用 gdm**（NixOS 只注入模板）；
+  还要 `services.displayManager.gdm.enable = true`。自动登录仍是共用
+  `services.displayManager.autoLogin`。
+- GNOME 无障碍默认项（写进 Home Manager `dconf.settings`；NixOS 侧 `programs.dconf.enable = true`，
+  gnome 模块的 core-os-services 会开）：
+  - 高对比度：`org/gnome/desktop/a11y/interface` → `high-contrast = true`（GNOME 47+ 原生开关）
+  - 放大镜：`org/gnome/desktop/a11y/applications` → `screen-magnifier-enabled = true`；
+    `org/gnome/desktop/a11y/magnifier` → `mag-factor = 1.0`（启动时不放大）
+  - 放大镜快捷键在 gsd 的 `org/gnome/settings-daemon/plugins/media-keys`：
+    `magnifier`、`magnifier-zoom-in`、`magnifier-zoom-out`——注意键类型是 `s`（单字符串），
+    不是数组（如 `"<Super>equal"`）。
+  - **屏幕反色没有原生 gsettings 键**（GNOME 51 的 `a11y.interface` 只有 high-contrast 等；
+    放大镜 schema 的 `invert-lightness` 属于 magnifier shader）：用 nixpkgs 的
+    `gnomeExtensions.invert-screen-colors`（支持 shell 51）提供整屏/当前窗口反色。
+    系统包进 `environment.systemPackages`，在 dconf 打开
+    `org/gnome/shell` 的 `enabled-extensions`，键在
+    `org/gnome/shell/extensions/invert-screen-colors`（`invert-fs-shortcut` /
+    `invert-wd-shortcut`，类型 `as`）。
+- 验证（构建后）：gnome 面 `sw/bin` 有 `gnome-shell`/`gnome-session`、有扩展目录、
+  无 `plasmashell`/`sddm`；默认面 display-manager 仍是 sddm；两面 `home.packages` 差集为 0。
 
 ### 引导菜单与默认面
 
@@ -113,6 +188,21 @@ limine enroll-config /boot/efi/limine/BOOTX64.EFI "$new_hash"
 > ⚠️ 重新固化的算法必须**逐字节对齐上游**。本机验证方式：直接读上游
 > `limine-install.py` 的哈希计算行，照抄其输入构造（含 `.strip()` 语义）。
 
+#### 默认项：上游现在写 `default_entry: 1`（2026-12 实测）
+
+新 nixpkgs 的 `limine-install.py` 不再硬编码「有 specialisation 就选第 3 项」，而是
+`default_entry: 1`，而条目 1 是顶层 `/NixOS` —— 内容是**本次安装的 toplevel**：
+普通 `nixos-rebuild switch` 时是基础面，`nixos-rebuild switch --specialisation X`
+时就是 X。**所以想让默认启动面固定为基础面，仍必须**用 `extraInstallCommands`
+把 `default_entry` 改写成最新代的 `Default` 条目路径（`<目录>/<最新代际>/Default`）。
+两个坑：
+
+- **守卫校验要容忍 `comment:` 行**：上游现在在 `Default` 与 `protocol:` 之间插一行
+  `comment:`；用 `grep -A1 -F "///$Default" | grep -q '^protocol:'` 会恒失败 →
+  `sed` 从不执行、default_entry 留在 1（2026-12-17 日志：`无法推导出可引导的默认条目`）。
+  用 `grep -A4`（或按块检查），并在 limine.conf 副本上跑一遍验证。
+- 改写后照旧要「干净副本 → enroll-config → sbctl sign」（顺序错会损坏 PE 结构，见上）。
+
 #### 安全机制的开关不是普通选项
 
 `enrollConfig` / `validateChecksums` / `panicOnChecksumMismatch` 这三项
@@ -136,15 +226,25 @@ systemd 单元集合，不改当前 active 的 target**。
 > ⚠️ **判据不能用 `systemctl is-active <target>`**：systemd 的 target 是**叠加**的
 > （`graphical.target` 本身 `Requires=multi-user.target`），两者会同时 active，
 > `is-active` **恒为真**，isolate 分支会变成死代码。
-> 应用 **`default.target` 的解析值**：
+> 也不要用 `readlink -f /etc/systemd/system/default.target`：实测它可能一路跟到
+> systemd 包自带的**示例文件**（`.../example/systemd/system/graphical.target`），
+> 截 basename 后「凑巧相等」、判定无需收敛 —— 而当时 graphical 与 display-manager 都
+> 没起来（桌面不出现）。
+>
+> **更稳的判据：用 `display-manager.service` 是否 active 作代理**（它不是 target，
+> 不受叠加语义影响；它就是桌面入口）。切换后集中在一个
+> `wantedBy = [ "multi-user.target" ]` 的 oneshot 收尾单元里做：
 >
 > ```bash
-> rt=$(readlink -f /etc/systemd/system/default.target); rt=${rt##*/}
-> [ "$rt" = "$want_target" ] || systemctl isolate "$want_target"
+> # target 面自带 display-manager.service 才需要收敛
+> if [ -e "$target/etc/systemd/system/display-manager.service" ] \
+>    && ! systemctl is-active --quiet display-manager.service; then
+>   systemctl isolate graphical.target
+> fi
 > ```
 >
-> ⚠️ 注意 `systemctl get-default` 返回的是 **`default.target` 这个名字本身**，
-> 不是它指向的目标 —— 必须先解析符号链接再比较。
+> **必须在目标依赖树里的单元里做**：`isolate` 会停掉不在目标 target 树里的瞬态单元
+> （2026-10-29 实测：调用者所在的 `systemd-run` 单元被 `TERM`，收尾一步都没跑）。
 
 ### 用户级 systemd 实例跨面陈旧
 
@@ -194,6 +294,45 @@ systemctl restart display-manager.service   # 重新自动登录
 > `comm` 上限截断（实为 `.kwin_wayland_w`、`.ksmserver-wrap`）。
 > 用 `pgrep -x kwin_wayland` **永远匹配不到**，会把"桌面正常"误判为失败。
 > 应改用 `pgrep -f`。
+
+### 用原生 `nixos-rebuild test --store-path` 做分面热切换（2026-12）
+
+分面热切换的"激活"一步可以交给 NixOS 自带机制，不要手写 detach 与
+`switch-to-configuration` 调用：
+
+```bash
+sys="$(readlink -f /nix/var/nix/profiles/system)"        # 基础面 toplevel
+nixos-rebuild test --store-path "$sys"                   # 切到基础面（默认面）
+nixos-rebuild test --store-path "$sys" --specialisation core  # 切到某个 specialisation
+```
+
+- **`--store-path`**：直接用已构建好的 toplevel（基础面 = `/nix/var/nix/profiles/system`，
+  specialisation = `<基础面>/specialisation/<名>`）；不求值、不构建（秒级）。
+  它不能与 `--flake`/`--file`/`--attr` 并用；`--specialisation` 只对 `switch`/`test` 有效。
+- **`test`**：激活但**不写 profile、不改 boot 默认**（`switch` 才会写 profile、装引导器）。
+  旧做法直接调 `switch-to-configuration switch` 其实会重装引导器、把 limine 顶层条目
+  改成当前面，与「纯激活」相违背。
+- **detach 是原生的**：nixos-rebuild-ng 自己用 `systemd-run --wait`（或 `--pipe`）
+  包住 `switch-to-configuration`，停 dsh/图形会话不会杀掉切换进程 —— 旧脚本为此手写
+  的 sudo + systemd-run detach 应删掉。
+- **退出码**：`switch-to-configuration` 把任意 unit 启动失败记为 4、nixos-rebuild
+  返回非 0；不要直接判失败——看 `/run/current-system` 是否已等于 target，是则按
+  「生效 + 个别 unit 失败」继续收尾。
+- **switch-face 脚本的其余职责**：面名解析（基础面名 vs specialisation）、把日志落盘
+  （`/var/log/switch-face-latest.log`，经 sudo tee；终端会被切断）、切换前写
+  `/run/switch-face/pending` 标记（`name`/`target`/`rollback_toplevel`/`net_timeout`）。
+- **原生 switch 不覆盖、必须自备的收尾**（放在 `wantedBy = [ "multi-user.target" ]` 的
+  oneshot 单元里，读标记才动手）：
+  1. 桌面 target 收敛（上一节）
+  2. 用户级 systemd 实例刷新 + display-manager 重启（下一节）
+  3. 网络闸门（等默认路由，最多 90s）+ 自动回滚
+  4. **回滚点记原 toplevel 的绝对路径**（`rollback_toplevel`），不要按面名去反查；
+     超时回滚直接调用 `"$rollback_toplevel/bin/switch-to-configuration" switch`。
+- **脚本外置**：shell 正文放 `scripts/<名>.sh`，用 `lib/render-script.nix` 的 `@KEY@`
+  占位符在求值期替换（键拼错/残留当场 throw），`.nix` 里只留一行 `render "名" { ... }`；
+  不要把几百行脚本塞在 `.nix` 的多行字符串里。
+- 边界：改版后先跑一次真实的切面测试（`toface core` → `toface plasma`），
+  只验过 `--list` 不算验证。
 
 ## llama.cpp 统一内存调优
 
@@ -450,8 +589,20 @@ nix eval .#nixosConfigurations.HOST.config.system.build.toplevel.drvPath
 # 分面同样求值
 nix eval .#nixosConfigurations.HOST.config.specialisation.NAME.configuration.system.build.toplevel.drvPath
 
-# 构建
+# 构建（会自动包含 specialisation/<名>，所以也验证了各可选面）
 nix build .#nixosConfigurations.HOST.config.system.build.toplevel --no-link --print-out-paths
+```
+
+面内容变化的验证用**选项级**核对（drvPath 会因多一个 specialisation 或模块合并顺序而变，
+不等于语义变了）：
+
+```bash
+# 两面同名包/服务差集 + 关键开关
+nix eval --impure --json --expr '
+let c = (builtins.getFlake "/etc/nixos").nixosConfigurations.HOST.config;
+    g = c.specialisation.gnome.configuration; in
+{ gnome = g.services.desktopManager.gnome.enable;
+  plasma6 = g.services.desktopManager.plasma6.enable; }'
 ```
 
 服务类改动的额外核对：
