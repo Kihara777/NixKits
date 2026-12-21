@@ -35,6 +35,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70 (rev re-pin) |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T18:06:34+09:00
+
+**Summary**: feat(dsh-gemini-api): generation options (aspect / resolution / duration)
+
+- `gemini_generate` adds image `aspect_ratio`/`image_size`/`background` and video `aspect_ratio`/`resolution`/`duration`; mismatched or out-of-range values fail before asking or billing
+- Image generation now uses the Interactions API (`response_format`); token stats accept both `promptTokenCount` and `total_input_tokens`
+- Real verification: `16:9`/`2K` image 2720×1530; `9:16`/`720p`/`4s` video 720×1280, 4.03s; 58 unit tests pass
+- Checks: deployment waits for the concurrent check-flake-locks run to release `/etc/nixos/flake.lock`
+
+| Commit | Description |
+|------|------|
+| `ec314ab` | feat(packages): follow cff53a2 for dsh-gemini-api (generation options) |
+
 ## 2026-12-21T17:25:19+09:00
 
 **Summary**: feat(dsh-gemini-api): budget guards (daily calls / estimated spend / per-call price)

@@ -35,6 +35,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70（rev 再 pin） |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T18:06:34+09:00
+
+**摘要**: feat(dsh-gemini-api): 生成 parameter（比率/解像度/長）
+
+- `gemini_generate` 画像 `aspect_ratio`/`image_size`/`background` 與 動画 `aspect_ratio`/`resolution`/`duration` 追加。不整合/範囲外 質問・課金前 error
+- 画像生成 Interactions API（`response_format`）移行。token 集計 `promptTokenCount` 與 `total_input_tokens` 両対応
+- 実検証：`16:9`/`2K` 画像 2720×1530、`9:16`/`720p`/`4s` 動画 720×1280・4.03s、単体 test 58 件 通過
+- 判据：並行 check-flake-locks `/etc/nixos/flake.lock` 解放待、部署未了
+
+| 提交 | 説明 |
+|------|------|
+| `ec314ab` | feat(packages): dsh-gemini-api cff53a2 追従（生成 parameter） |
+
 ## 2026-12-21T17:25:19+09:00
 
 **摘要**: feat(dsh-gemini-api): 予算守衛（日次回数/推定費用/単価上限）

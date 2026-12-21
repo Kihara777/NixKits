@@ -35,6 +35,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70（rev 重钉） |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T18:06:34+09:00
+
+**摘要**：feat(dsh-gemini-api): 生成参数（比例/分辨率/时长）
+
+- `gemini_generate` 新增图像 `aspect_ratio`/`image_size`/`background` 与视频 `aspect_ratio`/`resolution`/`duration`；非法值在提问与计费前报错
+- 图像生成走 Interactions API；token 统计兼容两种 shape
+- 真实验证：`16:9`/`2K` 图像 2720×1530；`9:16`/`720p`/`4s` 视频 720×1280、4.03s；58 项单测通过
+- 判据：`/etc/nixos` 的 `flake.lock` 被并发检查占用，部署待释放后更新
+
+| 提交 | 说明 |
+|------|------|
+| `ec314ab` | feat(packages): dsh-gemini-api 跟进 cff53a2（生成参数） |
+
 ## 2026-12-21T17:25:19+09:00
 
 **摘要**：feat(dsh-gemini-api): 预算守卫（每日次数/估算花费/单次单价）
