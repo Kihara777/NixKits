@@ -54,6 +54,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70 (rev re-pin) |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T19:13:40+09:00
+
+**Summary**: docs(dsh-gemini-api): sync four-language pages with productization and npm decision; preset-check follows dsh 0.3.0-rc.4
+
+- Four-language pages: note npm is unpublished; add Files API, generation options, authorization boundary, retries, usage ledger and budget config
+- `check-preset-derivation` snapshot updated for 0.3.0-rc.4: `tool-office` → `tool-document`, exemption table synced
+- Checks: doc-counts/links/versions and preset-derivation pass; NixKits selftests pass before push
+
+| Commit | Description |
+|------|------|
+| `85e6db9` | docs(dsh-gemini-api): sync four-language pages with productization and npm decision |
+| `89b1f39` | chore(preset-check): follow dsh 0.3.0-rc.4 — tool-office → tool-document |
+
 ## 2026-12-21T18:06:34+09:00
 
 **Summary**: feat(dsh-gemini-api): generation options (aspect / resolution / duration)

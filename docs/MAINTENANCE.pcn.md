@@ -54,6 +54,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70（rev 再 pin） |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T19:13:40+09:00
+
+**摘要**: docs(dsh-gemini-api): 四語 page 製品化 與 npm 渠道 決定 同期；preset-check dsh 0.3.0-rc.4 追従
+
+- 四語 page：package 名 npm 未公開 明記；Files API、生成 parameter、認可境界、retry、使用賬本、予算設定 追加
+- `check-preset-derivation` snapshot 0.3.0-rc.4 更新：`tool-office` → `tool-document`、免除表 同期
+- 判据：doc-counts/links/versions、preset-derivation 通過；NixKits selftest 全通過後 push 済
+
+| 提交 | 説明 |
+|------|------|
+| `85e6db9` | docs(dsh-gemini-api): 四語 page 製品化 與 npm 渠道 決定 同期 |
+| `89b1f39` | chore(preset-check): dsh 0.3.0-rc.4 追従 — tool-office → tool-document |
+
 ## 2026-12-21T18:06:34+09:00
 
 **摘要**: feat(dsh-gemini-api): 生成 parameter（比率/解像度/長）

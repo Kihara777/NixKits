@@ -54,6 +54,19 @@
 | dsh-api-balance | 0.1.70 | 0.1.70（rev 重钉） |
 | 　 | src rev | `106ffc8` → `962b9d7` |
 
+## 2026-12-21T19:13:40+09:00
+
+**摘要**：docs(dsh-gemini-api): 四语页同步产品化能力与 npm 渠道决定；preset-check 跟随 dsh 0.3.0-rc.4
+
+- 四语页：包名标注未发布 npm；补 Files API、生成参数、授权边界、重试、用量账本与预算配置
+- `check-preset-derivation` 快照随 0.3.0-rc.4 更新：`tool-office` → `tool-document`，豁免表同步
+- 判据：doc-counts/links/versions、preset-derivation 通过；NixKits selftest 全过后已推
+
+| 提交 | 说明 |
+|------|------|
+| `85e6db9` | docs(dsh-gemini-api): 四语页同步产品化能力与 npm 渠道决定 |
+| `89b1f39` | chore(preset-check): 跟随 dsh 0.3.0-rc.4 —— tool-office → tool-document |
+
 ## 2026-12-21T18:06:34+09:00
 
 **摘要**：feat(dsh-gemini-api): 生成参数（比例/分辨率/时长）
