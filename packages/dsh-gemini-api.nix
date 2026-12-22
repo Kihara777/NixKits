@@ -14,7 +14,7 @@
 # dsh-skill）在运行时从宿主 dsh 树解析，因此不需要 npm 依赖树或 lockfile。
 stdenv.mkDerivation (finalAttrs: {
   pname = "dsh-gemini-api";
-  version = "0.1.0";
+  version = "1.0.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -22,8 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-gemini-api";
-    rev = "d0bf16af9433481e4d21b733506970e08e80c551";
-    hash = "sha256-yexZSsZeCYcAQxhxJnduuwduHa31iwYglexoLexjL+0=";
+    rev = "31718fcfec7525fc9620d6e8a9db1fdb2cd9357e";
+    hash = "sha256-qbQLFgP+Py+/99yHU1eM70N/5Ij9HRb8Jxlrjx35LR4=";
   };
 
   dontBuild = true;

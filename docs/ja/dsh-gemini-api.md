@@ -17,7 +17,7 @@ Gemini マルチモーダル委譲プラグイン（DeepSeek Harness）——ユ
 | ソースリポジトリ | <https://github.com/Kihara777/dsh-gemini-api> |
 | パッケージ名 | `@kihara777/dsh-gemini-api`（npm 未公開。配布は GitHub ソース + NixKits） |
 | 種別 | DSH プリセットプラグイン（ツール + 内蔵スキル） |
-| バージョン | `0.1.0` |
+| バージョン | `1.0.0` |
 | ライセンス | MIT |
 | NixKits 側の役割 | 薄いラッパーパッケージ（宣言的インストール用）、ソースは持たない |
 

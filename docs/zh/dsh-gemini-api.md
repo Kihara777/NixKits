@@ -17,7 +17,7 @@ Gemini 多模态委派插件（DeepSeek Harness）——经用户同意后，把
 | 源码仓库 | <https://github.com/Kihara777/dsh-gemini-api> |
 | 包名 | `@kihara777/dsh-gemini-api`（暂不发布 npm；渠道为 GitHub 源码 + NixKits） |
 | 类型 | DSH 预设插件（工具 + 内置技能） |
-| 版本 | `0.1.0` |
+| 版本 | `1.0.0` |
 | 许可 | MIT |
 | NixKits 侧角色 | 薄封装包（提供声明式安装），不承载源码 |
 

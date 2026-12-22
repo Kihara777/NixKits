@@ -17,7 +17,7 @@ Gemini multimodal delegation plugin for DeepSeek Harness — sends multimodal ta
 | Source repository | <https://github.com/Kihara777/dsh-gemini-api> |
 | Package name | `@kihara777/dsh-gemini-api` (not published to npm; channels are GitHub source + NixKits) |
 | Type | DSH preset plugin (tools + embedded skill) |
-| Version | `0.1.0` |
+| Version | `1.0.0` |
 | License | MIT |
 | Role in NixKits | Thin wrapper package for declarative installation; does not host source |
 
