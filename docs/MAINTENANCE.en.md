@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T05:00:00+09:00
+
+**Summary**: add NixKits DSH plugin index and gh-pages publishing
+
+- `site/index.json`: format 1, lists `dsh-api-balance` (npm 0.3.0-rc.4) and `dsh-gemini-api` (git `31718fc`); only `dsh.bundle` bundles.
+- `.github/workflows/publish-plugin-index.yml`: main push publishes gh-pages root `index.json`; four-language READMEs and `docs/*/dsh.md` document usage.
+- Criteria: `parseMarketIndex` passes, icons 200, `nix flake check` passes, live URL readable.
+| Commit | Description |
+|------|------|
+| `9fd0dcf` | feat(dsh): add NixKits DSH plugin index and gh-pages publish workflow |
+
 ## 2026-12-23T04:50:00+09:00
 
 **Summary**: dsh-voice declaratively generates the dsh-api-balance user config; unstable tracks 057ebb5

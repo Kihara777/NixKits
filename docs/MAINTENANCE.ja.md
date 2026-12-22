@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T05:00:00+09:00
+
+**概要**：NixKits DSH プラグイン索引と gh-pages 公開を追加
+
+- `site/index.json`：format 1、`dsh-api-balance`（npm 0.3.0-rc.4）と `dsh-gemini-api`（git `31718fc`）を収録。`dsh.bundle` bundle のみ。
+- `.github/workflows/publish-plugin-index.yml`：main push で gh-pages ルート `index.json` を公開。四言語 README と `docs/*/dsh.md` に使い方を追記。
+- 判据：`parseMarketIndex` 検証通過、アイコン 200、`nix flake check` 全通過、線上 URL 読取可能。| コミット | 説明 |
+|------|------|
+| `9fd0dcf` | feat(dsh): NixKits DSH プラグイン索引と gh-pages 公開 workflow 追加 |
+
 ## 2026-12-23T04:50:00+09:00
 
 **概要**：dsh-voice が dsh-api-balance ユーザー設定を宣言生成；unstable を 057ebb5 へ
