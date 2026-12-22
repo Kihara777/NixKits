@@ -211,6 +211,7 @@
         # 整个包目录进 store：测试用相对 import（../lib/maintenance-skills.js），
         # 只投单个 .mjs 文件会让它解析到 store 根下的 /nix/lib（不存在）。
         node ${./packages/dsh-nixos-shell}/tests/maintenance-skills.test.mjs
+        node ${./packages/dsh-nixos-shell}/tests/tool-skills.test.mjs
         touch $out
       '';
 

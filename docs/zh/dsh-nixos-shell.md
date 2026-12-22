@@ -41,6 +41,18 @@ NixOS 场景能力的 DeepSeek Harness（DSH）插件——**单一插件整合*
 
 变更性维护（`nix store gc`、`nix store optimise`、rebuild）经 `nixos_shell` 的 `sudo: true` 执行——提权始终携带显式 justification。
 
+## 内嵌工具技能（tool-skills）
+
+插件包为**每个自有工具**提供一份内嵌的「工具适配层」技能（包内 `packages/dsh-nixos-shell/tool-skills/`，由 `lib/tool-skills.js` / `@kihara777/dsh-nixos-shell/tool-skills` 在 apply 时注册；挂在 nixos-mode，可被 fuli-mode/掌灯模式继承）。泛用技能本体（`skills/` 树）**照常分发**，适配层只讲工具怎么驱动、边界与反例，并指明该加载哪个泛用技能：
+
+| 工具 | 内嵌适配技能 | 对应泛用核心技能 |
+|------|--------------|------------------|
+| `nixos_shell` | `nixos-shell` | `nixos-modern-cli`、`nixos-garbage-cleanup`、`nixos-specialisation-tuning`、`recover-nixos-config` |
+| `nixos_cli` | `nixos-cli` | `nixos-modern-cli`、`nixos-garbage-cleanup`、`nixos-specialisation-tuning` |
+| `nixos_apply` | `nixos-apply` | `nixos-modern-cli`、`nixos-specialisation-tuning`、`recover-nixos-config` |
+
+缺少任一工具技能的 `SKILL.md`、frontmatter `name` 不匹配、或出现未登记的技能目录时，apply 直接抛错（不静默降级）。
+
 ## 架构
 
 ```

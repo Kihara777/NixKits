@@ -41,6 +41,18 @@ Behavior: prefers the PATH-resolvable `bash`, falls back to a Nix store shell pa
 
 Mutating maintenance (`nix store gc`, `nix store optimise`, rebuild) goes through `nixos_shell` with `sudo: true` — escalation always carries an explicit justification.
 
+## Embedded tool skills (tool-skills)
+
+The plugin package ships one embedded **tool-adapter** skill for every tool it owns (`packages/dsh-nixos-shell/tool-skills/`, registered at apply time by `lib/tool-skills.js` / `@kihara777/dsh-nixos-shell/tool-skills`; mounted in nixos-mode and inherited by fuli-mode / lampkeeper mode). The generic skill core (`skills/`) is still distributed as before; the adapters only explain how to drive the tool, its boundaries and anti-patterns, and which generic skill to load:
+
+| Tool | Embedded adapter skill | Generic core skill(s) |
+|------|------------------------|-----------------------|
+| `nixos_shell` | `nixos-shell` | `nixos-modern-cli`, `nixos-garbage-cleanup`, `nixos-specialisation-tuning`, `recover-nixos-config` |
+| `nixos_cli` | `nixos-cli` | `nixos-modern-cli`, `nixos-garbage-cleanup`, `nixos-specialisation-tuning` |
+| `nixos_apply` | `nixos-apply` | `nixos-modern-cli`, `nixos-specialisation-tuning`, `recover-nixos-config` |
+
+Missing any tool's `SKILL.md`, a mismatched frontmatter `name`, or an unregistered skill directory makes apply throw (no silent degradation).
+
 ## Architecture
 
 ```

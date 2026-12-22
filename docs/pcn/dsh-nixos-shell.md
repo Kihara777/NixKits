@@ -62,6 +62,18 @@ sudo 守護 = systemd 套接字活性化 root 実行器（`nixkits-sudo-exec.js`
 
 sudo 套接字**呼出時**検証非 apply 時：rebuild 活性化中 socket 暫時消失、該窓起動 session 不永久失 `sudo` 參數——socket 復後即可用。
 
+## 内嵌工具技能（tool-skills）
+
+插件包为**各自有工具**提供内嵌「工具適応層」技能（包内 `packages/dsh-nixos-shell/tool-skills/`、`lib/tool-skills.js` / `@kihara777/dsh-nixos-shell/tool-skills` 在 apply 時登録；搭載于 nixos-mode、可被 fuli-mode / 掌灯模式継承）。汎用技能本体（`skills/` 樹）**照常配布**，適応層只講工具駆動、境界与反例，並指明該読哪个汎用技能：
+
+| 工具 | 内嵌適応技能 | 対応汎用中核技能 |
+|------|--------------|------------------|
+| `nixos_shell` | `nixos-shell` | `nixos-modern-cli`、`nixos-garbage-cleanup`、`nixos-specialisation-tuning`、`recover-nixos-config` |
+| `nixos_cli` | `nixos-cli` | `nixos-modern-cli`、`nixos-garbage-cleanup`、`nixos-specialisation-tuning` |
+| `nixos_apply` | `nixos-apply` | `nixos-modern-cli`、`nixos-specialisation-tuning`、`recover-nixos-config` |
+
+缺任一工具 `SKILL.md`、frontmatter `name` 不合、或出現未登録技能目録時，apply 直接抛錯（不静黙降級）。
+
 ## 使用
 
 `nixkits.dsh` 模組宣言式安裝推奨（node_modules 注入 + 組合行生成）：

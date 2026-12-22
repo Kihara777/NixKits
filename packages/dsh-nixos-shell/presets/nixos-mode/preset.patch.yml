@@ -344,3 +344,9 @@
 
           - id: nixos-shell
             name: '@kihara777/dsh-nixos-shell'
+
+          # 工具适配层内嵌技能：为 nixos_shell / nixos_cli / nixos_apply 各注册一份
+          # 内嵌技能（包内 tool-skills/，编译期随包发布），只讲「怎么驱动工具」与
+          # 反例；泛用技能本体（skills/）仍照常分发。缺少任一工具技能会在 apply 时抛错。
+          - id: nixos-tool-skills
+            name: '@kihara777/dsh-nixos-shell/tool-skills'

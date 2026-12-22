@@ -41,6 +41,18 @@ NixOS シナリオ能力のための DeepSeek Harness（DSH）プラグイン �
 
 変更を伴うメンテナンス（`nix store gc`、`nix store optimise`、rebuild）は `nixos_shell` の `sudo: true` で実行 — 昇格には常に明示的な justification が付く。
 
+## 組み込みツール技能（tool-skills）
+
+このプラグインパッケージは**自前の各ツール**のために内蔵の「ツール適応層」技能を同梱する（`packages/dsh-nixos-shell/tool-skills/`、適用時に `lib/tool-skills.js` / `@kihara777/dsh-nixos-shell/tool-skills` が登録。nixos-mode に搭載され fuli-mode / 掌灯模式へ継承）。汎用技能の本体（`skills/` ツリー）は**従来どおり配布**され、適応層はツールの駆動方法・境界・反例と、どの汎用技能を読むべきかだけを示す：
+
+| ツール | 内蔵適応技能 | 対応する汎用中核技能 |
+|--------|--------------|----------------------|
+| `nixos_shell` | `nixos-shell` | `nixos-modern-cli`、`nixos-garbage-cleanup`、`nixos-specialisation-tuning`、`recover-nixos-config` |
+| `nixos_cli` | `nixos-cli` | `nixos-modern-cli`、`nixos-garbage-cleanup`、`nixos-specialisation-tuning` |
+| `nixos_apply` | `nixos-apply` | `nixos-modern-cli`、`nixos-specialisation-tuning`、`recover-nixos-config` |
+
+いずれかのツールの `SKILL.md` 欠落、frontmatter の `name` 不一致、未登録の技能ディレクトリがあると apply は即座にエラーを投げる（黙って降格しない）。
+
 ## アーキテクチャ
 
 ```

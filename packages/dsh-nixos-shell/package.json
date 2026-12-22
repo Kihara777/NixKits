@@ -22,6 +22,9 @@
     },
     "./rea-mcp": {
       "default": "./lib/rea-mcp.js"
+    },
+    "./tool-skills": {
+      "default": "./lib/tool-skills.js"
     }
   },
   "bin": {
@@ -32,9 +35,11 @@
     "lib/nixos-gate.js",
     "lib/maintenance-skills.js",
     "lib/rea-mcp.js",
+    "lib/tool-skills.js",
     "bin/nixkits-sudo-exec.js",
     "presets",
-    "skills-embedded"
+    "skills-embedded",
+    "tool-skills"
   ],
   "publishConfig": {
     "access": "public"

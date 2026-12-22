@@ -49,7 +49,8 @@ done
 if command -v node >/dev/null 2>&1; then
   for pair in \
     "news-mode-tests:packages/dsh-preset-news-three-elements/tests/mode.test.mjs" \
-    "maintenance-skills-tests:packages/dsh-nixos-shell/tests/maintenance-skills.test.mjs"
+    "maintenance-skills-tests:packages/dsh-nixos-shell/tests/maintenance-skills.test.mjs" \
+    "tool-skills-tests:packages/dsh-nixos-shell/tests/tool-skills.test.mjs"
   do
     label="${pair%%:*}"
     file="${pair#*:}"
