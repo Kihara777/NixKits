@@ -3,6 +3,41 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:40:14+09:00
+
+**概要**: fix(dsh-gemini-api): delegate のキャンセル修正（signal 中断で即 ABORTED）
+
+- `gemini_delegate` は呼び出し signal の中断時にサブエージェント結果と race し、即 `dispose` して `ABORTED` を返す
+- 隔離 dsh の 4 秒キャンセル実測：elapsed 4014ms、台帳 error/ABORTED。単体テスト 68 件通過
+- 検証：デプロイ木 `p3k6…`（システム c48）
+
+| コミット | 説明 |
+|------|------|
+| `31d413c` | fix(packages): dsh-gemini-api を d0bf16a に追従（delegate キャンセル修正） |
+
+## 2026-12-22T15:47:22+09:00
+
+**概要**: feat(dsh-gemini-api): 同意カードに「エージェント自身に任せる」を追加
+
+- モデル選択肢・不呼び出しと並列。選択時は呼び出し側のモデル/既定値を引き継ぐ。「エージェントが決める」等の自由回答も認識
+- 単体テスト 67 件通過。プラグイン `da658e4`、デプロイ木 `c29v7…`
+
+| コミット | 説明 |
+|------|------|
+| `e66aa5c` | feat(packages): dsh-gemini-api を da658e4 に追従（エージェント任せの選択肢） |
+
+## 2026-12-21T19:16:40+09:00
+
+**概要**: fix(dsh-gemini-api): キー秘匿、mock テスト、ドキュメントと CI
+
+- HTTP/ネットワークエラー文言に含まれる API key を `[REDACTED]` に秘匿（エラー文言のみ）。資格情報はリクエストごとに解決、台帳に key なし
+- ローカル mock HTTP 契約テストと手動実 API スモーク。リリース文書と GitHub Actions CI
+- 単体テスト 63 件通過。プラグイン `b45a4b2`、デプロイ木 `911dm…`
+
+| コミット | 説明 |
+|------|------|
+| `8ed918e` | fix(packages): dsh-gemini-api を b45a4b2 に追従（秘匿、mock テスト、文書と CI） |
+
 ## 2026-12-22T18:58:00+09:00
 
 **概要**：dsh-api-balance 0.1.71 追従（監査 P1 修正・依存をホストに整合・npm test/CI）
@@ -6832,4 +6867,3 @@
 
 |--------|--------|--------|
 | rcc-fix | 跟随 nixpkgs（overlay + patch） |
-

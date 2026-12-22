@@ -3,6 +3,41 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T18:40:14+09:00
+
+**摘要**: fix(dsh-gemini-api): delegate cancel 修正（signal 中断 即 ABORTED）
+
+- `gemini_delegate` 呼出 signal 中断時 子代理結果 與 race、即 `dispose` 且 `ABORTED` 返却
+- 隔離 dsh 4 秒 cancel 実測：elapsed 4014ms、賬本 error/ABORTED；単体 test 68 件 通過
+- 判据：部署樹 `p3k6…`（系統 c48）
+
+| 提交 | 説明 |
+|------|------|
+| `31d413c` | fix(packages): dsh-gemini-api d0bf16a 追従（delegate cancel 修正） |
+
+## 2026-12-22T15:47:22+09:00
+
+**摘要**: feat(dsh-gemini-api): 同意 card 「由智能体自行选择」追加
+
+- model 選択肢/不呼出 並列。選択時 呼出側 model/既定値 継承；「智能体自行決定」等 自由回答 認識
+- 単体 test 67 件 通過；plugin `da658e4`；部署樹 `c29v7…`
+
+| 提交 | 説明 |
+|------|------|
+| `e66aa5c` | feat(packages): dsh-gemini-api da658e4 追従（智能体自行選択 option） |
+
+## 2026-12-21T19:16:40+09:00
+
+**摘要**: fix(dsh-gemini-api): key 秘匿、mock test、document 與 CI
+
+- HTTP/network error 文言 内 API key `[REDACTED]` 秘匿（error 文言 限）；credential 毎 request 解決、賬本 key 無
+- 本地 mock HTTP 契約 test 與 手動実 API smoke；release 文書 與 GitHub Actions CI
+- 単体 test 63 件 通過；plugin `b45a4b2`；部署樹 `911dm…`
+
+| 提交 | 説明 |
+|------|------|
+| `8ed918e` | fix(packages): dsh-gemini-api b45a4b2 追従（秘匿、mock test、文書 與 CI） |
+
 ## 2026-12-22T18:58:00+09:00
 
 **摘要**：dsh-api-balance 0.1.71 追従（監査 P1 修復、依存 host 整合、npm test/CI）
@@ -6834,4 +6869,3 @@
 
 |--------|--------|--------|
 | rcc-fix | 追従 nixpkgs（上乗 + 修正） |
-

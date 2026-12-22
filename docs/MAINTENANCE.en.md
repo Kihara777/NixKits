@@ -3,6 +3,41 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:40:14+09:00
+
+**Summary**: fix(dsh-gemini-api): delegate cancellation (signal abort returns ABORTED immediately)
+
+- `gemini_delegate` races the subagent result against the call signal, immediately disposes and returns `ABORTED` instead of waiting for the child
+- Isolated dsh 4s cancellation: elapsed 4014ms, ledger error/ABORTED; 68 unit tests pass
+- Checks: deployed tree `p3k6…` (system c48)
+
+| Commit | Description |
+|------|------|
+| `31d413c` | fix(packages): follow d0bf16a for dsh-gemini-api (delegate cancellation) |
+
+## 2026-12-22T15:47:22+09:00
+
+**Summary**: feat(dsh-gemini-api): add "let the agent choose" to the consent card
+
+- Sits beside the model options and decline; keeps the calling agent's model/default; custom answers like "agent decides" are accepted
+- 67 unit tests pass; plugin `da658e4`; deployed tree `c29v7…`
+
+| Commit | Description |
+|------|------|
+| `e66aa5c` | feat(packages): follow da658e4 for dsh-gemini-api (agent-choice option) |
+
+## 2026-12-21T19:16:40+09:00
+
+**Summary**: fix(dsh-gemini-api): key redaction, mock tests, docs and CI
+
+- API keys echoed in HTTP/network error text are redacted to `[REDACTED]` (error text only); credentials resolve per request; the ledger never holds keys
+- Local mock HTTP contract tests and a manual real-API smoke script; release documentation and GitHub Actions CI
+- 63 unit tests pass; plugin `b45a4b2`; deployed tree `911dm…`
+
+| Commit | Description |
+|------|------|
+| `8ed918e` | fix(packages): follow b45a4b2 for dsh-gemini-api (redaction, mock tests, docs and CI) |
+
 ## 2026-12-22T18:58:00+09:00
 
 **Summary**: dsh-api-balance 0.1.71 follow-up (audit P1 fixes, host-aligned dependency, npm test/CI)
@@ -6851,4 +6886,3 @@ Verified: 13-case functional suite passes; system prebuild passes.
 | Package | Old | New |
 |--------|--------|--------|
 | rcc-fix | 跟随 nixpkgs（overlay + patch） |
-

@@ -3,6 +3,41 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:40:14+09:00
+
+**摘要**：fix(dsh-gemini-api): delegate 取消修复（signal 中止立即 ABORTED）
+
+- `gemini_delegate` 在调用 signal 中止时 race 子代理结果，立即 `dispose` 并返回 `ABORTED`（不再等子代理跑完）
+- 隔离 dsh 4s 取消实测：elapsed 4014ms、账本 error/ABORTED；68 项单测通过
+- 判据：部署树 `p3k6…`（系统 c48）
+
+| 提交 | 说明 |
+|------|------|
+| `31d413c` | fix(packages): dsh-gemini-api 跟进 d0bf16a（delegate 取消修复） |
+
+## 2026-12-22T15:47:22+09:00
+
+**摘要**：feat(dsh-gemini-api): 同意卡新增「由智能体自行选择」
+
+- 与模型选项/不调用并列；选择后沿用发起调用的模型或默认配置；自定义「智能体自行决定」等也识别
+- 67 项单测通过；插件 `da658e4`；部署树 `c29v7…`
+
+| 提交 | 说明 |
+|------|------|
+| `e66aa5c` | feat(packages): dsh-gemini-api 跟进 da658e4（由智能体自行选择选项） |
+
+## 2026-12-21T19:16:40+09:00
+
+**摘要**：fix(dsh-gemini-api): 密钥脱敏、mock 测试与文档/CI
+
+- HTTP/网络错误回显中的 API key 脱敏为 `[REDACTED]`（只处理错误文案）；凭据逐请求解析；账本不含 key
+- 本地 mock HTTP 契约测试与手动真实冒烟脚本；发布基础文档与 CI（GitHub Actions 绿灯）
+- 63 项单测通过；插件 `b45a4b2`；部署树 `911dm…`
+
+| 提交 | 说明 |
+|------|------|
+| `8ed918e` | fix(packages): dsh-gemini-api 跟进 b45a4b2（密钥脱敏、mock 测试、文档与 CI） |
+
 ## 2026-12-22T18:58:00+09:00
 
 **摘要**：dsh-api-balance 0.1.71 跟进（审计 P1 修复、依赖对齐宿主、npm test/CI）
@@ -6858,4 +6893,3 @@
 | 软件名 | 旧版本 | 新版本 |
 |--------|--------|--------|
 | rcc-fix | 跟随 nixpkgs（overlay + patch） |
-
