@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:37:27+09:00
+
+**摘要**：dsh-gemini-api 1.1.0 — DSH 原生插件设置页
+
+- Host 新增 Config schema：apiKeyEnv/apiBase/provider/defaultModel/models/outputDir/budget 为 volatile，apply 实时读取
+- Client lib/client.js 注册 settings.section 页（仅 profile 级 gemini-api 命名空间存在时）；密钥走 credentials，配置经 configForms 保存
+- 预设挂载不变（无设置页）；pin 到 a8e46e5，索引 1.1.0
+- 判据：nix build .#dsh-gemini-api、70 项单测通过；Web 页保存模型与密钥后临时 DSH_HOME 状态反映
+| 提交 | 说明 |
+|------|------|
+| `cbeeba9` | chore(dsh-gemini-api): 1.1.0 — DSH 原生设置页（a8e46e5） |
+| `22088aa` | docs(site): dsh-gemini-api 1.1.0（a8e46e5） |
+
 ## 2026-12-23T07:20:00+09:00
 
 **摘要**：dsh-api-balance WCAG 2.2 AA 自审通过

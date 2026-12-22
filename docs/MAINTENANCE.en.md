@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:37:27+09:00
+
+**Summary**: dsh-gemini-api 1.1.0 — DSH-native plugin settings page (volatile Config + Web form + credential key)
+
+- Host gains schemastery `Config`: `provider`/`apiKeyEnv`/`apiBase`/`defaultModel`/`models`/`outputDir`/`budget` are `.volatile()`, read live by `apply`; a changed `apiBase` rebuilds the inner client
+- the browser half `lib/client.js` registers a `settings.section` page (only when the profile-level `gemini-api` namespace exists); the API key goes through `credentials.set/unset`, config saves atomically via `configForms`
+- preset-scoped mounts unchanged (no settings page); thin-wrapper rev/hash tracked to `a8e46e5`, index version 1.1.0
+- Criteria: `nix build .#dsh-gemini-api` passes; in a temporary DSH_HOME the Web plugin page saved model and key with settings/credentials state reflected; 70 unit tests pass
+
+| Commit | Description |
+|------|------|
+| `cbeeba9` | chore(dsh-gemini-api): 1.1.0 — DSH-native settings page (a8e46e5) |
+| `22088aa` | docs(site): dsh-gemini-api 1.1.0 (a8e46e5) |
+
 ## 2026-12-23T07:20:00+09:00
 
 **Summary**: dsh-api-balance WCAG 2.2 AA self-audit passes (95 states, 0 violations)

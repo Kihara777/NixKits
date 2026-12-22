@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T07:37:27+09:00
+
+**摘要**：dsh-gemini-api 1.1.0 — DSH native 插件設定 page（volatile Config + Web form + 密鑰）
+
+- Host 追加 schemastery `Config`：`provider`/`apiKeyEnv`/`apiBase`/`defaultModel`/`models`/`outputDir`/`budget` 為 `.volatile()`、`apply` 即時読取；`apiBase` 変更要 内部 client 再構築
+- browser 半部 `lib/client.js` `settings.section` 設定 page 登録（profile 級 `gemini-api` 命名空間 存在時 唯）；API 密鑰 `credentials.set/unset`、設定 `configForms` 原子保存
+- 預設級掛載 従前 不変（設定 page 非表示）；薄 wrapper rev/hash `a8e46e5` 追従、索引版 1.1.0
+- 判据：`nix build .#dsh-gemini-api` 通過；一時 DSH_HOME Web 插件 page 保存 model 與 密鑰 後 settings/credentials 反映確認；単体 test 70 項 通過
+
+| 提交 | 説明 |
+|------|------|
+| `cbeeba9` | chore(dsh-gemini-api): 1.1.0 — DSH native 設定 page（a8e46e5） |
+| `22088aa` | docs(site): dsh-gemini-api 1.1.0（a8e46e5） |
+
 ## 2026-12-23T07:20:00+09:00
 
 **摘要**：dsh-api-balance WCAG 2.2 AA 自審 通過（95 状態 0 違反）

@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:37:27+09:00
+
+**概要**：dsh-gemini-api 1.1.0 — DSH ネイティブなプラグイン設定ページ（volatile Config + Web フォーム + 認証情報キー）
+
+- Host に schemastery `Config` を追加：`provider`/`apiKeyEnv`/`apiBase`/`defaultModel`/`models`/`outputDir`/`budget` を `.volatile()` にし、`apply` は実行時に読む；`apiBase` 変更時は内部 client を再構築
+- ブラウザ側 `lib/client.js` が `settings.section` 設定ページを登録（profile 級 `gemini-api` 名前空間がある場合のみ）；API キーは `credentials.set/unset`、設定は `configForms` で原子的に保存
+- プリセット級マウントは従来通り（設定ページ非表示）；薄ラッパー rev/hash を `a8e46e5` へ、索引版 1.1.0
+- 判据：`nix build .#dsh-gemini-api` 通過；一時 DSH_HOME の Web プラグインページでモデルとキーを保存し settings/credentials に反映を確認；単体テスト 70 項通過
+
+| コミット | 説明 |
+|------|------|
+| `cbeeba9` | chore(dsh-gemini-api): 1.1.0 — DSH ネイティブ設定ページ（a8e46e5） |
+| `22088aa` | docs(site): dsh-gemini-api 1.1.0（a8e46e5） |
+
 ## 2026-12-23T07:20:00+09:00
 
 **概要**：dsh-api-balance WCAG 2.2 AA 自審通過（95 状態 0 違反）
