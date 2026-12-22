@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:16:36+09:00
+
+**Summary**: dsh-preset-news-three-elements 0.3.0 — adds an installable DSH bundle and lists it in the NixKits plugin index
+
+- the package directory gains `package.json`, `cordis.patch.yml`, `locale/*.json`, `icon.svg` and `README.md`; the five internal plugin rows use package subpath exports so the DSH plugin manager can install it as a bundle
+- `develop/check-preset-derivation.py` gains bundle checks: bodies differ from `preset.patch.yml` only in plugin names, and manifest/exports are complete
+- `site/index.json` lists `@kihara777/dsh-preset-news-three-elements` (commit-pinned GitHub source, path to the package directory)
+- four-language docs (dsh.md, modes/news-three-elements.md, README) gain the plugin-index install route
+
+| Commit | Description |
+|------|------|
+| `4dbd8af` | feat(dsh-preset-news-three-elements): installable DSH bundle (plugin index) |
+| `d54c257` | docs(site): list @kihara777/dsh-preset-news-three-elements in the plugin index |
+
 ## 2026-12-23T06:45:00+09:00
 
 **Summary**: dsh-api-balance author set to 狐莉和小爪 with accessibility statement; index author updated

@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:16:36+09:00
+
+**摘要**：dsh-preset-news-three-elements 0.3.0 — 可安装 DSH bundle，收录进 NixKits 插件索引
+
+- 包目录新增 `package.json` / `cordis.patch.yml` / `locale` / `icon.svg` / `README.md`：5 个自带插件行改包内子路径导出名，可作 bundle 安装
+- `check-preset-derivation.py` 新增 bundle 判据：与 `preset.patch.yml` 只差插件名、manifest/导出齐备
+- `site/index.json` 收录该包（GitHub commit 钉住，path 包目录）
+- 四语文档补插件索引安装路线
+| 提交 | 说明 |
+|------|------|
+| `4dbd8af` | feat(dsh-preset-news-three-elements): 可安装 DSH bundle（插件索引） |
+| `d54c257` | docs(site): 插件索引收录 @kihara777/dsh-preset-news-three-elements |
+
 ## 2026-12-23T06:45:00+09:00
 
 **摘要**：dsh-api-balance 作者改狐莉和小爪、补无障碍声明；索引作者更新

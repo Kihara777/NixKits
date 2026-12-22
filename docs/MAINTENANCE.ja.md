@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:16:36+09:00
+
+**概要**：dsh-preset-news-three-elements 0.3.0 — インストール可能な DSH bundle を追加し、NixKits プラグイン索引へ収録
+
+- パッケージディレクトリに `package.json` / `cordis.patch.yml` / `locale/*.json` / `icon.svg` / `README.md` を追加；内蔵 5 プラグイン行をパッケージのサブパス export 名にし、DSH プラグインマネージャーから bundle としてインストール可能に
+- `develop/check-preset-derivation.py` に bundle 判定を追加：`preset.patch.yml` との本文差がプラグイン名のみ、manifest と export の完備を検査
+- `site/index.json` に `@kihara777/dsh-preset-news-three-elements` を収録（GitHub commit 固定、path はパッケージディレクトリ）
+- 四言語 docs（dsh.md / modes/news-three-elements.md / README）にプラグイン索引からのインストール経路を追記
+
+| コミット | 説明 |
+|------|------|
+| `4dbd8af` | feat(dsh-preset-news-three-elements): インストール可能な DSH bundle（プラグイン索引） |
+| `d54c257` | docs(site): プラグイン索引へ @kihara777/dsh-preset-news-three-elements を収録 |
+
 ## 2026-12-23T06:45:00+09:00
 
 **概要**：dsh-api-balance の作者を狐莉和小爪に変更、アクセシビリティ声明を追加；索引の作者も更新
