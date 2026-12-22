@@ -36,6 +36,30 @@ let
   # **这不是设计偏好，是当时的约束。** 等 sudo 修好后可以改回 /var/lib。
   home = "/home/kix";
   dataDir = "${home}/.local/share/breeze-tts";
+  extraModelPaths = map (version:
+    let
+      pkg = pkgs.callPackage ../packages/breeze-tts-model.nix { modelVersion = version; };
+    in {
+      inherit version;
+      path = "${pkg}/share/breeze-tts/${pkg.passthru.modelFile}";
+    }) cfg.breeze.extraModelVersions;
+  breezeRunner = pkgs.writeShellScript "breeze-tts-run" ''
+    set -eu
+    state=${lib.escapeShellArg "${dataDir}/selected-model"}
+    model=${lib.escapeShellArg cfg.breeze.model}
+    if [ -r "$state" ]; then
+      selected="$(head -n 1 "$state" || true)"
+      if [ -n "$selected" ] && [ -f "$selected" ]; then
+        model="$selected"
+      fi
+    fi
+    exec ${cfg.breeze.package}/bin/breeze-server "$model" \
+      --host 127.0.0.1 --port ${toString cfg.breeze.port} \
+      --parallel ${toString cfg.breeze.parallel} \
+      --split-chars ${toString cfg.breeze.splitChars} \
+      ${lib.optionalString cfg.breeze.webUi.enable "--webui"} \
+      --voices-dir ${lib.escapeShellArg "${dataDir}/voices"}
+  '';
 in
 {
   options.services.dsh-voice = {
@@ -111,6 +135,18 @@ in
           注意：包内**只给 `q8_0` 钉了 hash**，其余档构建时会停在 mismatch
           并打印真值——那是故意的，抄来的 hash 错了也能构建成功，
           而错的内容只会表现为「音色有点怪」，只有听的人能发现。
+        '';
+      };
+      extraModelVersions = lib.mkOption {
+        type = lib.types.listOf (lib.types.enum [
+          "f16" "q8_0" "q8_0-dd2" "q8_0-dd4" "q6_k" "q4_k" "q4_k-dd2"
+        ]);
+        default = [ ];
+        description = ''
+          除默认 `modelVersion` 外，额外安装并允许在 dsh-api-balance 设置里切换的
+          量化档。默认空——每多一项都会把对应 GGUF 拉进系统闭包（数 GB）。
+          插件通过 `DSH_VOICE_MODELS` 读到这些选项，切换时写状态文件并重启
+          `breeze-tts`；也可在插件里填自定义 `.gguf` 路径。
         '';
       };
       model = lib.mkOption {
@@ -273,11 +309,10 @@ in
         #     No such file or directory
         # 它说的是「解释器/文件不存在」，而真实原因是**路径少了一层**——
         # `ls` 那个目录能看见 bin/，所以很容易以为包构建坏了。
-        ExecStart = "${cfg.breeze.package}/bin/breeze-server ${cfg.breeze.model} "
-          + "--host 127.0.0.1 --port ${toString cfg.breeze.port} "
-          + "--parallel ${toString cfg.breeze.parallel} --split-chars ${toString cfg.breeze.splitChars} "
-          + lib.optionalString cfg.breeze.webUi.enable "--webui "
-          + "--voices-dir ${dataDir}/voices";
+        # ExecStart 走 wrapper：它从状态文件读运行时选中的模型，读不到/无效时
+        # 回退声明式 `cfg.breeze.model`。dsh-api-balance 设置里切换模型时写状态
+        # 文件并 `systemctl --user restart breeze-tts`。
+        ExecStart = "${breezeRunner}";
         Restart = "on-failure";
         RestartSec = "5s";
         # 3.4 GB 模型 + Vulkan 上下文；给足但不无限
@@ -293,6 +328,15 @@ in
     environment.sessionVariables = {
       DSH_VOICE_ENDPOINT = "http://127.0.0.1:${toString cfg.breeze.port}";
       DSH_VOICE_AUTO = if cfg.autoSpeak then "1" else "0";
+      DSH_VOICE_ID = cfg.voiceId;
+      DSH_VOICE_SERVICE = "breeze-tts";
+      DSH_VOICE_DEFAULT_MODEL = cfg.breeze.model;
+      DSH_VOICE_MODEL_STATE = "${dataDir}/selected-model";
+      DSH_VOICE_MODEL_DIRS = "${dataDir}/models";
+      DSH_VOICE_MODELS = builtins.toJSON (
+        [ { id = "default"; label = "NixOS 声明（${cfg.breeze.modelVersion}）"; path = cfg.breeze.model; } ]
+        ++ map (entry: { id = entry.version; label = entry.version; path = entry.path; }) extraModelPaths
+      );
     };
 
     # ── Breeze web UI 的局域网入口（2026-11-27 她要求的「前端服务代理」）──
