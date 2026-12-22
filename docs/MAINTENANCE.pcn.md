@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T17:34:44+09:00
+
+**摘要**：dsh-voice Breeze model 切替 対応；dsh-api-balance 27aa869 追従（model/克隆音色 與 朗読修復）
+
+- `extraModelVersions` 追加（default 空）；`breeze-tts` wrapper 読 `selected-model` 切替、欠落時 宣言 model fallback；`DSH_VOICE_ID` 等 環境変数 追加
+- [子倉 log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1733060900)；判据：`nix flake check` 全過、`nix build` 成功
+
+| 提交 | 説明 |
+|------|------|
+| `e8a9a87` | feat(dsh-voice): Breeze model 切替 與 default 音色/model 環境変数 |
+| `1d374d7` | chore(dsh-api-balance): 薄 wrapper rev 追従 27aa869 |
+
 ## 2026-12-22T17:10:00+09:00
 
 **摘要**：`nixos-garbage-cleanup` 技能 新規 —— 交互式塵掃除 与 `dey-run` 只読取予演

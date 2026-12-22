@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:34:44+09:00
+
+**摘要**：dsh-voice 支持运行时切换 Breeze 模型；dsh-api-balance 跟进 27aa869（模型/克隆音色与朗读修复）
+
+- 新增 `extraModelVersions`（默认空）；`breeze-tts` wrapper 读 `selected-model` 切换，缺失回退声明式模型；补 `DSH_VOICE_ID` 等环境变量
+- [子仓日志](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1733060900)；判据：`nix flake check` 全过、`nix build` 成功
+
+| 提交 | 说明 |
+|------|------|
+| `e8a9a87` | feat(dsh-voice): Breeze 模型运行时切换与默认音色/模型环境变量 |
+| `1d374d7` | chore(dsh-api-balance): 薄封装 rev 跟进 27aa869 |
+
 ## 2026-12-22T17:10:00+09:00
 
 **摘要**：新增 `nixos-garbage-cleanup` 技能 —— 交互式清理与 `dey-run` 只读预演

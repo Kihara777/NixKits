@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:34:44+09:00
+
+**Summary**: dsh-voice gains runtime Breeze model switching; dsh-api-balance follows 27aa869 (model/cloned voice and read-aloud fixes)
+
+- Adds `extraModelVersions` (empty by default); the `breeze-tts` wrapper reads `selected-model` and falls back to the declared model when missing; adds `DSH_VOICE_ID` and related env vars
+- [Child log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1733060900); criteria: `nix flake check` passes and `nix build` succeeds
+
+| Commit | Description |
+|------|------|
+| `e8a9a87` | feat(dsh-voice): Breeze model runtime switching and default voice/model env |
+| `1d374d7` | chore(dsh-api-balance): wrapper rev bump to 27aa869 |
+
 ## 2026-12-22T17:10:00+09:00
 
 **Summary**: New `nixos-garbage-cleanup` skill — interactive garbage cleanup and `dey-run` read-only preview
