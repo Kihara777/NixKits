@@ -1550,6 +1550,13 @@ in
           "X-Forwarded-For" => "%{remote-addr}e",
           "X-Forwarded-Proto" => "http"
         )
+        # **IPv6 也要挂 autoAuth magnet**（2026-12-22 实测）：此前这句只写在 v4 块里，
+        # 于是手机经 IPv6 访问 `harukax.lan:8625` 时首页直接 401「Connect to this Host」，
+        # 而 IPv4 访问却 302 无感通过——lighttpd 日志里手机来源正是 240e:… 的 v6 地址。
+        # 两个 socket 块是各自独立的配置作用域，漏一边 = 那一族地址退回要登录。
+        ${lib.optionalString cfg.reverseProxy.autoAuth ''
+          magnet.attract-raw-url-to = ( "${dshAutoAuthScript}" )
+        ''}
       }
 
       ${lib.optionalString (cfg.passkeyProxy.port != null) ''
