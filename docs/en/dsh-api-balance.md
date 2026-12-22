@@ -22,7 +22,7 @@ API usage and balance plugin "Usage ring" for DeepSeek Harness — shows account
 | Author | 狐莉和小爪 |
 | Role in NixKits | Thin wrappers: stable pins the npm tarball; unstable builds from GitHub `main` |
 
-Accessibility statement: see the [plugin README](https://github.com/Kihara777/dsh-api-balance#accessibility-statement).
+Author: 狐莉和小爪. Developed by Kitsunori with accessibility assistance from Kitsunome (accessible development statement); the product UI completed a WCAG 2.2 AA self-audit (47 of 56 A/AA criteria pass, 9 not applicable), see the [plugin README](https://github.com/Kihara777/dsh-api-balance#accessibility-statement) and [audit report](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/accessibility-audit.md).
 
 ## Install
 

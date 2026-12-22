@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:20:00+09:00
+
+**Summary**: dsh-api-balance WCAG 2.2 AA self-audit passes (95 states, 0 violations)
+
+- Plugin completed a WCAG 2.2 AA self-audit: 47 of 56 A/AA criteria pass, 9 not applicable; axe on 95 zh/en/ja light/dark states has 0 violations and 0 target-size failures; added `npm run audit:wcag` and `test/wcag.test.mjs` (report hash/criteria/static guards).
+- Plugin fixes contrast, dl structure, input labels, modal focus, pager keyboard/24px targets, scrollable regions, chart/status-strip alternatives; About becomes "Accessible development statement"; README/four-language docs gain WCAG 2.2 AA badge and audit report link; unstable tracks e1188ef. Criteria: `nix flake check`, `nix build .#dsh-api-balance-unstable`, `npm test` 100 pass.
+
+| Commit | Description |
+|------|------|
+| `4bc7a7a` | chore(dsh-api-balance): unstable tracks b72ffc0 |
+| `a57d7a2` | chore(dsh-api-balance): unstable tracks fbfc5fa |
+| `3c5c77d` | chore(dsh-api-balance): unstable tracks e1188ef |
+| next commit | docs(dsh-api-balance): WCAG 2.2 AA and development statements |
+
 ## 2026-12-23T07:16:36+09:00
 
 **Summary**: dsh-preset-news-three-elements 0.3.0 — adds an installable DSH bundle and lists it in the NixKits plugin index

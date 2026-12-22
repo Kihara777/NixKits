@@ -22,7 +22,7 @@ DeepSeek Harness の API 使用量・残高プラグイン「使用量リング�
 | 作者 | 狐莉和小爪 |
 | NixKits 側の役割 | 薄いラッパー：安定版は npm tarball を固定、unstable は GitHub `main` からビルド |
 
-アクセシビリティ声明は[プラグイン README](https://github.com/Kihara777/dsh-api-balance#アクセシビリティ声明)を参照。
+作者：狐莉和小爪。本プラグインは狐莉が小爪のアクセシビリティ支援のもとで開発しました（アクセシビリティ支援による開発声明）。製品界面は WCAG 2.2 AA 自審を完了（A/AA 56 項目中 47 通過・9 該当なし）。[プラグイン README](https://github.com/Kihara777/dsh-api-balance#アクセシビリティ声明) と [監査報告](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/accessibility-audit.md) を参照。
 
 ## インストール
 

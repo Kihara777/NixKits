@@ -3,6 +3,20 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:20:00+09:00
+
+**摘要**：dsh-api-balance WCAG 2.2 AA 自审通过（95 状态 0 违规）
+
+- 插件完成 WCAG 2.2 AA 自审：56 条 A/AA 准则 47 通过、9 不适用；axe 95 个 zh/en/ja 明暗主题状态 0 违规、目标尺寸 0 失败；新增 `npm run audit:wcag` 与 `test/wcag.test.mjs`（校验报告哈希/准则/静态护栏）。
+- 插件修复对比度、dl 结构、输入标签、弹窗焦点、分页键盘与 24px 目标、可滚动区、图表/状态条替代文本；关于页改为「无障碍开发声明」，README/四语文档加 WCAG 2.2 AA 徽章与审计报告链接；unstable 跟进 e1188ef。判据：`nix flake check`、`nix build .#dsh-api-balance-unstable`、`npm test` 100 项通过。
+
+| 提交 | 说明 |
+|------|------|
+| `4bc7a7a` | chore(dsh-api-balance): unstable 跟进 b72ffc0 |
+| `a57d7a2` | chore(dsh-api-balance): unstable 跟进 fbfc5fa |
+| `3c5c77d` | chore(dsh-api-balance): unstable 跟进 e1188ef |
+| 下一提交 | docs(dsh-api-balance): WCAG 2.2 AA 声明与开发声明 |
+
 ## 2026-12-23T07:16:36+09:00
 
 **摘要**：dsh-preset-news-three-elements 0.3.0 — 可安装 DSH bundle，收录进 NixKits 插件索引

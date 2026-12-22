@@ -22,7 +22,7 @@ DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量
 | 作者 | 狐莉和小爪 |
 | NixKits 侧角色 | 薄封装：稳定包锁 npm tarball；unstable 包从 GitHub `main` 构建 |
 
-无障碍声明见 [插件仓库 README](https://github.com/Kihara777/dsh-api-balance#无障碍声明)。
+作者：狐莉和小爪。本插件由狐莉在小爪的无障碍辅助下开发（无障碍开发声明）；产品界面已完成 WCAG 2.2 AA 自审（56 条 A/AA 准则 47 通过、9 不适用），详见 [插件仓库 README](https://github.com/Kihara777/dsh-api-balance#无障碍声明) 与 [审计报告](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/accessibility-audit.md)。
 
 ## 安装
 

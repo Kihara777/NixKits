@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T07:20:00+09:00
+
+**概要**：dsh-api-balance WCAG 2.2 AA 自審通過（95 状態 0 違反）
+
+- プラグインは WCAG 2.2 AA 自審を完了：A/AA 56 項目中 47 通過・9 該当なし；axe 95 zh/en/ja 明暗状態 0 違反、ターゲットサイズ 0 失敗；`npm run audit:wcag` と `test/wcag.test.mjs`（報告ハッシュ/基準/静的ガード）を追加。
+- コントラスト、dl 構造、入力ラベル、モーダル フォーカス、ページャ キーボード/24px、スクロール領域、チャート/状態バー代替テキストを修正；概要は「アクセシビリティ支援による開発声明」へ、README/四言語 docs に WCAG 2.2 AA バッジと監査報告リンク；unstable は e1188ef。判据：`nix flake check`・`nix build .#dsh-api-balance-unstable`・`npm test` 100 項通過。
+
+| コミット | 説明 |
+|------|------|
+| `4bc7a7a` | chore(dsh-api-balance): unstable b72ffc0 追従 |
+| `a57d7a2` | chore(dsh-api-balance): unstable fbfc5fa 追従 |
+| `3c5c77d` | chore(dsh-api-balance): unstable e1188ef 追従 |
+| 次コミット | docs(dsh-api-balance): WCAG 2.2 AA と開発声明 |
+
 ## 2026-12-23T07:16:36+09:00
 
 **概要**：dsh-preset-news-three-elements 0.3.0 — インストール可能な DSH bundle を追加し、NixKits プラグイン索引へ収録
