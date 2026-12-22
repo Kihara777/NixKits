@@ -55,6 +55,8 @@ NixKits 二 wrapper package 提供：
 
 > ⚠️ **方式 A 併用 不**——同一 entry id 重複登録。
 
+`services.dsh-voice` 環境変数 注入 以外、DSH 起動時 `~/.config/dsh-api-balance/config.json`（`source: "nixos"`、権限 0600）宣言的 生成、plugin 音声 設定 使用。通常 Linux user 同 schema 手写 可。NixOS 外部 service mode plugin 音声状態・朗読・clone 音色 只 表示、model 既定 `services.dsh-voice.breeze.model` 決定。
+
 ## wrapper 更新
 
 - `packages/dsh-api-balance.nix`：安定版 wrapper。npm tarball 的 `version`・URL・`hash`（現在 `0.3.0-rc.4`）固定。更新時 三者 同時 変更。

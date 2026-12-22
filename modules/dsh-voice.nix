@@ -53,6 +53,20 @@ let
       ${lib.optionalString cfg.breeze.webUi.enable "--webui"} \
       --voices-dir ${lib.escapeShellArg "${dataDir}/voices"}
   '';
+  # 用量环（dsh-api-balance）的用户配置文件。NixOS 声明式配置实际生成这份
+  # 用户目录文件；普通 Linux 用户也可以手写同一份 schema（env 仍兼容且优先）。
+  pluginConfig = {
+    source = "nixos";
+    voice = {
+      endpoint = "http://127.0.0.1:${toString cfg.breeze.port}";
+      id = cfg.voiceId;
+      service = "breeze-tts";
+      modelState = "${dataDir}/selected-model";
+      defaultModel = cfg.breeze.model;
+      modelDirs = "${dataDir}/models";
+    };
+  };
+  pluginConfigFile = pkgs.writeText "dsh-api-balance-config.json" (builtins.toJSON pluginConfig);
 in
 {
   options.services.dsh-voice = {
@@ -329,6 +343,12 @@ in
       DSH_VOICE_MODEL_STATE = "${dataDir}/selected-model";
       DSH_VOICE_MODEL_DIRS = "${dataDir}/models";
     };
+    # 声明式配置同时落到用户配置目录（权限 600）。preStart 以 dsh 服务用户
+    # 运行，HOME 已由 nixkits.dsh 指向真实用户家目录。
+    systemd.services.dsh.preStart = lib.mkIf (cfg.breeze.enable && (config.nixkits.dsh.enable or false)) ''
+      install -d -m 700 "$HOME/.config/dsh-api-balance"
+      install -m 600 ${pluginConfigFile} "$HOME/.config/dsh-api-balance/config.json"
+    '';
 
     # ── Breeze web UI 的局域网入口（2026-11-27 她要求的「前端服务代理」）──
     #
