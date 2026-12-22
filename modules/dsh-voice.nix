@@ -341,7 +341,9 @@ in
     # **插件读的是 DSH 服务的进程环境，不是登录 shell 的 sessionVariables**：
     # 2026-12-22 实测 dsh.service 的 environ 里原本没有 DSH_VOICE_ENDPOINT
     # （插件只是靠默认值 8605 碰巧正确），所以这里必须显式注入 dsh 服务。
-    nixkits.dsh.environment = lib.mkIf (cfg.breeze.enable && (config.nixkits.dsh.enable or false)) {
+    # 用通用的 systemd 服务 environment 选项挂到 dsh.service 上：本模块可以
+    # 单独在 module-eval fixture 里求值，不依赖 dsh 模块也出现在该配置中。
+    systemd.services.dsh.environment = lib.mkIf (cfg.breeze.enable && (config.nixkits.dsh.enable or false)) {
       DSH_VOICE_ENDPOINT = "http://127.0.0.1:${toString cfg.breeze.port}";
       DSH_VOICE_AUTO = if cfg.autoSpeak then "1" else "0";
       DSH_VOICE_ID = cfg.voiceId;
