@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:41:00+09:00
+
+**概要**：nixos_apply 重启後の再開（セッション自動再開プラグインを置換）
+
+- `dsh-nixos-shell`：`nixos_apply stage=switch` の引渡し成功時に通常セッションへ `$DSH_HOME/nixos-shell/apply-resume/<session>.json` マーカーを書き、Host 起動時に読む。最後のターンが中断なら `resolveAgent` + `followup`（source `nixos-apply-resume`）+ `sessions.flush` で継続メッセージを注入（先に `op=apply-status` / `op=generations`）；正常完了・新しいターン・失敗引渡し・subagent は再開しない。`applyResume` / `applyResumeDelayMs` 設定あり
+- 判据：apply-resume 13 件・nixos-apply 8 件のテスト通過、precheck 全通過；本機デプロイ後 profile から `@deepseek-ai/dsh-session-auto-resume` を外して dsh 再起動、`nixos-apply-resume` の継続メッセージを受信し旧プラグインは発火せず
+
+| コミット | 説明 |
+|------|------|
+| `87aa93b` | feat(dsh-nixos-shell): nixos_apply 再起動後の再開（apply-resume マーカー + Host 起動時復元） |
+| 本項目 | docs(MAINTENANCE): nixos_apply 再起動後の再開を記録 |
+
 ## 2026-12-23T08:35:00+09:00
 
 **概要**：dsh-api-balance、DSH 0.3 の朗読ボタン消失を修正

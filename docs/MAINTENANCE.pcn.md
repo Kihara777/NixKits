@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T08:41:00+09:00
+
+**摘要**：nixos_apply 再起動後 続行（session 自動続行 插件 置換）
+
+- `dsh-nixos-shell`：`nixos_apply stage=switch` 引渡成功時、通常 session 対 `$DSH_HOME/nixos-shell/apply-resume/<session>.json` 標記 書込、Host 起動時 読取。最後回合 中断 場合 `resolveAgent` + `followup`（source `nixos-apply-resume`）+ `sessions.flush` 継続 message 注入（先 `op=apply-status` / `op=generations`）；正常完了・新回合・失敗引渡・subagent 続行 不。`applyResume` / `applyResumeDelayMs` 設定 可
+- 判据：apply-resume 13 件・nixos-apply 8 件 test 通過、precheck 全通過；本機適用後 profile `@deepseek-ai/dsh-session-auto-resume` 削除、dsh 再起動、`nixos-apply-resume` 継続 message 受信、旧插件 発火 無
+
+| 提交 | 説明 |
+|------|------|
+| `87aa93b` | feat(dsh-nixos-shell): nixos_apply 再起動後 続行（apply-resume 標記 + Host 起動時 復元） |
+| 本条 | docs(MAINTENANCE): nixos_apply 再起動後 続行 記録 |
+
 ## 2026-12-23T08:35:00+09:00
 
 **摘要**：dsh-api-balance DSH 0.3 朗読 button 消失 修正

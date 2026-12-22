@@ -3,6 +3,17 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:41:00+09:00
+
+**摘要**：nixos_apply 重启后续跑（替代会话续跑插件）
+
+- dsh-nixos-shell：`nixos_apply stage=switch` 成功后为普通会话写 apply-resume 标记；Host 启动读标记，末回合被打断时经 `resolveAgent`+`followup`（source `nixos-apply-resume`）注入继续消息并要求先查 apply-status/generations；正常结束/新回合/失败交接/subagent 不续跑
+- 判据：apply-resume 13 项与 nixos-apply 8 项测试过；本机移除 `dsh-session-auto-resume` 后重启 dsh 收到新续跑消息，旧插件未触发
+| 提交 | 说明 |
+|------|------|
+| `87aa93b` | feat(dsh-nixos-shell): nixos_apply 重启后续跑（apply-resume 标记 + Host 启动恢复） |
+| 本条目 | docs(MAINTENANCE): 记录 nixos_apply 重启后续跑 |
+
 ## 2026-12-23T08:35:00+09:00
 
 **摘要**：dsh-api-balance 修复 DSH 0.3 播报按钮消失

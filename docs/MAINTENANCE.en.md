@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:41:00+09:00
+
+**Summary**: nixos_apply resumes the session after a restart (replaces session-auto-resume)
+
+- `dsh-nixos-shell`: a successful `nixos_apply stage=switch` handoff writes a marker at `$DSH_HOME/nixos-shell/apply-resume/<session>.json` for an ordinary session; on Host start the marker is read and, when the latest turn was interrupted, `resolveAgent` + `followup` (source `nixos-apply-resume`) + `sessions.flush` inject a continuation message (read `op=apply-status` / `op=generations` first); completed turns, newer turns, failed handoffs and subagent sessions are not resumed; configurable via `applyResume` / `applyResumeDelayMs`
+- Criteria: 13 apply-resume tests and 8 nixos-apply tests pass, precheck green; deployed locally, removed `@deepseek-ai/dsh-session-auto-resume` from the profile, restarted dsh and received the `nixos-apply-resume` continuation while the old plugin did not fire
+
+| Commit | Description |
+|------|------|
+| `87aa93b` | feat(dsh-nixos-shell): nixos_apply resumes after a restart (apply-resume marker + Host startup restore) |
+| this entry | docs(MAINTENANCE): record nixos_apply resume-after-restart |
+
 ## 2026-12-23T08:35:00+09:00
 
 **Summary**: dsh-api-balance fixes disappearing read-aloud button on DSH 0.3
