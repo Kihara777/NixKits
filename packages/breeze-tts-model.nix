@@ -46,18 +46,17 @@
 # | `q6_k` | 3.07 GB | 省显存一档，质量略降 |
 # | `q4_k` | 2.54 GB | 最省，质量明显下降 |
 #
-# 后三档的 sha256 没有实测过（没下载过），所以这里**只给 q8_0 钉 hash**，
-# 其余档位在构建时会因 hash 不匹配而失败并报出真值——那是**故意的**：
-# 我不想把没量过的 hash 写进来假装它能用。
+# 各档 sha256 于 2026-12-22 从官方仓库的 tree API（lfs.oid）取得；其中 q8_0
+# 与早先本机文件实测值一致。这样每个量化档都能独立构建，不再停在 fakeHash。
 let
   files = {
-    f16      = { file = "breeze-tts-2-f16.gguf";      sha256 = null; };
+    f16      = { file = "breeze-tts-2-f16.gguf";      sha256 = "sha256-23QM1GTXXyY1qJFYbwg8W0Zv1jVCvr2Vf+eJAySwTDU="; };
     q8_0     = { file = "breeze-tts-2-q8_0.gguf";     sha256 = "sha256-oCvMS2mwYBAycn+AQMSUIUmxtzqg9pAi/lqqao8O+Hk="; };
-    q8_0-dd2 = { file = "breeze-tts-2-q8_0-dd2.gguf"; sha256 = null; };
-    q8_0-dd4 = { file = "breeze-tts-2-q8_0-dd4.gguf"; sha256 = null; };
-    q6_k     = { file = "breeze-tts-2-q6_k.gguf";     sha256 = null; };
-    q4_k     = { file = "breeze-tts-2-q4_k.gguf";     sha256 = null; };
-    q4_k-dd2 = { file = "breeze-tts-2-q4_k-dd2.gguf"; sha256 = null; };
+    q8_0-dd2 = { file = "breeze-tts-2-q8_0-dd2.gguf"; sha256 = "sha256-xDFV/deD5Fn4THi4j2zZHoM8+LVGSfKJ3nglE57i0ck="; };
+    q8_0-dd4 = { file = "breeze-tts-2-q8_0-dd4.gguf"; sha256 = "sha256-UkjzSDiMt/2QSovePmU4Og+8Vi0v5I18N1zxc3LTdRs="; };
+    q6_k     = { file = "breeze-tts-2-q6_k.gguf";     sha256 = "sha256-DrUd5svM1UscQIGYeXJUrEazy9VcoRdMYw6qxtAQZNM="; };
+    q4_k     = { file = "breeze-tts-2-q4_k.gguf";     sha256 = "sha256-SDQY+7tDj18cCNvisBfkLbDx0SZ2XNP3cthiKjCkkVw="; };
+    q4_k-dd2 = { file = "breeze-tts-2-q4_k-dd2.gguf"; sha256 = "sha256-bWdfjBzkO902hInpyfUqcl6e3iPju/M47FycMdgWnPA="; };
   };
   chosen =
     files.${modelVersion}
