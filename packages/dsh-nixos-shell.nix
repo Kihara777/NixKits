@@ -43,6 +43,9 @@ let
     "nixos-modern-cli"
     "recover-nixos-config"
     "nixos-specialisation-tuning"
+    # 磁盘/垃圾清理（交互式多选 + dey-run 只读预演）；随 nixos-mode 的
+    # skills-nixos/ 一同带入 NixOS模式、维护模式与狐莉模式（派生预设共用该根）。
+    "nixos-garbage-cleanup"
     # 五个自我维护机制（日记闸门 / 开局对账 / 事实核查 / 自我观察 / 自检收据）。
     # 它讲的是「agent 怎么不让自己的记忆烂掉」，与 NixOS 无关，但 NixOS 模式同样是
     # 长期会话——2026-10-21 决定加：此前只有维护模式与逆向模式有它。

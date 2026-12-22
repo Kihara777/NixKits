@@ -110,6 +110,7 @@ nix registry add nixkits github:Kihara777/NixKits
 | write-maintenance-log | 按 NixKits 规范撰写维护日志（软件更新 + 错误修复） | [docs/zh/skills/write-maintenance-log.md](docs/zh/skills/write-maintenance-log.md) |
 | write-project-docs | 按 NixKits 风格为任意项目编写多语言文档系统 | [docs/zh/skills/write-project-docs.md](docs/zh/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | 设计 NixOS specialisation 分面并在统一内存设备上调优 llama.cpp | [docs/zh/skills/nixos-specialisation-tuning.md](docs/zh/skills/nixos-specialisation-tuning.md) |
+| nixos-garbage-cleanup | NixOS 垃圾清理：默认关键词交互式盘点/多选/确认/详尽报告；`dey-run` 关键词只读预演 | [docs/zh/skills/nixos-garbage-cleanup.md](docs/zh/skills/nixos-garbage-cleanup.md) |
 
 ## 已废弃
 
