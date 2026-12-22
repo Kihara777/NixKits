@@ -162,7 +162,7 @@ dsh 的插件通过 `cordis.patch.yml` 运行时热加载（无需重启）。`n
 
 插件包通过**稳定挂载点**加载：activation script 在每次 switch/boot 把 `/run/dsh/current`（dsh 含插件树）与 `/run/dsh/nixos-shell`（sudo 守护脚本）符号链接翻到当前代的 store 路径（GC 安全：目标始终处于当前 toplevel 闭包内，回滚自动翻回旧代路径）。`dsh.service` 与 `nixkits-sudo@.service` 的单元定义只引用这些稳定路径，因此**插件包更新不再改变 unit 内容**——switch-to-configuration 既不重启 dsh、也不 stop/start sudo socket，激活阶段对在途工具调用零中断。
 
-代价与配套：dsh 是长驻进程，插件／预设包更新后需显式重启才生效——**先 `systemctl daemon-reload`，再 `systemctl restart dsh`**（`nixos_shell` 会把后者自动分离到瞬态单元，调用先于重启返回）。只 restart 有时仍执行上一代的 pre-start 脚本，而它正是把 `cordis.patch.yml` 拷进 `$DSH_HOME` 的那一步（预设根写在那份文件里），症状是「服务确实重启了、预设还是旧的」；重启后核对 `$DSH_HOME/profiles/<profile>/cordis.patch.yml` 里的 store 路径已翻新。sudo 守护按连接生成，新连接自动使用新脚本，无需任何重启。
+代价与配套：dsh 是长驻进程，插件／预设包更新后需显式重启才生效——**先 `systemctl daemon-reload`，再 `systemctl restart dsh`**（`nixos_shell` 会把后者自动分离到瞬态单元，调用先于重启返回）。只 restart 有时仍执行上一代的 pre-start 脚本，而它正是把 `cordis.patch.yml` 拷进 `$DSH_HOME` 的那一步（预设根写在那份文件里），症状是「服务确实重启了、预设还是旧的」；重启后核对**单元引用**：`systemctl show dsh.service -p ExecStartPre` 的 pre-start 脚本引用的 store 路径应与当前配置生成的一致（不要比对 `$DSH_HOME/profiles/<profile>/cordis.patch.yml` 的内容——dsh 启动时会重写它，照内容比对只会得到假阴性）。sudo 守护按连接生成，新连接自动使用新脚本，无需任何重启。
 
 ## NixKits 插件
 
@@ -180,7 +180,7 @@ dsh 的插件通过 `cordis.patch.yml` 运行时热加载（无需重启）。`n
 | 模式 | id | 说明 | 分发方式 | 文档 |
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | 初始化校验 NixOS 宿主（非 NixOS 拒绝一切执行）；加载 `nixos_shell` / `nixos_cli` 与开发提示词 | dsh-nixos-shell 包内，**profile patch 行** | [modes/nixos.md](modes/nixos.md) |
-| 狐莉模式 | `fuli` | 派生自 NixOS模式，再追加**维护块**（`write-project-docs` / `write-maintenance-log` / `nix-flake-update-check` / `nixkits-check-updates` / `translate-*` 技能与分层维护工作流）与**逆向块**（`rea-mcp` 在本会话内桥接 REA 的 MCP 服务，全量约 207 个 `mcp__rea__*` 工具，只对本会话可见） | dsh-nixos-shell 包内，**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
+| 狐莉模式 | `fuli` | 派生自 NixOS模式，再追加**维护块**（`maintenance-skills` 按排除表默认注册的维护/文档/更新检查技能与 `translate-*`、分层维护工作流）与**逆向块**（`rea-mcp` 在本会话内桥接 REA 的 MCP 服务，全量约 207 个 `mcp__rea__*` 工具，只对本会话可见） | dsh-nixos-shell 包内，**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
 | 新闻三要素模式 | `news-three-elements` | 派生自极简模式的只读创作模式：「新闻三要素」= 三位必须到齐的主角；素材优先（接不回来才拒）、素材共创先检索再改写（无检索即退稿）、在线技能包、开场问答、非简体中文一律拒绝 | **独立包** `dsh-preset-news-three-elements`，**profile patch 行 + 内容目录** | [modes/news-three-elements.md](modes/news-three-elements.md) |
 
 ```nix
@@ -226,8 +226,8 @@ dsh 0.2.0 重构了 Agent 预设的承载方式，**目录式预设通道被删�
 
 **仓库 HEAD 只维护新格式**：0.1.x 的 `agent.cordis.yml` 已从三个预设处删除，两套格式不并存于
 HEAD，只在「取用点」分叉——stable 通道的预设内容取自
-`packages/dsh-nixos-shell-stable.nix` 钉住的 commit（`0175f85`，**两套格式并存的最后一个提交**，
-0.1.x 的使用者按 rev 取用），alpha 通道跟 HEAD。冻结的意义不是「stable 不更新」，而是**更新时机
+`packages/dsh-nixos-shell-stable.nix` 钉住的 commit（当前 `1e85409`，新格式；
+0.1.x 的两套格式并存旧版在历史 rev `0175f85`，需要旧格式时按该 rev 自行取用），alpha 通道跟 HEAD。冻结的意义不是「stable 不更新」，而是**更新时机
 可判**：HEAD 上改预设先经 alpha 通道实跑，确认无碍后把 `pinnedRev` 往前挪一格即可，是一次显式的
 单行编辑，而不是随 HEAD 悄悄漂进稳定通道。
 

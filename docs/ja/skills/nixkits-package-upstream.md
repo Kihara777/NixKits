@@ -2,7 +2,7 @@
 
 [中文](../../zh/skills/nixkits-package-upstream.md) | [English](../../en/skills/nixkits-package-upstream.md) | 日本語 | [偽中国語](../../pcn/skills/nixkits-package-upstream.md)
 
-> NixKits の nixpkgs 上流貢献 適配層：13 包の実現可能性台帳、許諾の根拠の確定、四言語同期、自検の登録。
+> NixKits の nixpkgs 上流貢献 適配層（読取専用監査）：実現可能性台帳、許諾の根拠の確定、四言語同期、自検の登録。書込み動作は本層に含めない。
 
 ## 基本情報
 
@@ -14,10 +14,9 @@
 
 ## 機能
 
-- **fork での予行**：上流へ提出する前に `Kihara777/nixpkgs` で全経路を一度走る——上流には触れずに、模板の合規・diff の清潔さ・CI・bot の標簽を測れる。fork への push は `Kihara777`、終わったら `GrG41` へ戻す
-- **実現可能性台帳**：13 包それぞれ「提出可能か、何故か」の現状（証拠の基線は nixpkgs master `78f093ad1`）
+- **実現可能性台帳**：各上流候補包の「提出可能か、何故か」の現状（証拠の基線は nixpkgs master `78f093ad1`、`dsh`/`obs-bilibili-stream` は 2026-12-22 更新）
 - **最も踏み易い三点**：`mcp-searxng` は既に nixpkgs に在る、`dsh` は nixpkgs では
-  `deepseek-harness` と呼ばれ在途 PR が既に 3 本、`kitsfmt` の上流倉庫は 404
+  `deepseek-harness` と呼ばれ収録済み（2026-12-22 確認）、`kitsfmt` の上流倉庫は 404
 - **陳腐化した自述の更正**：本倉は「nixpkgs は ruyi 包を既に提供しない」と書いたが、実際は一度も無い
 - **許諾の根拠**：**実際に取得する産物の中**で、源ファイルの SPDX 頭と清単の許諾欄を先に探す。「LICENSE ファイルが無い」は「許諾が無い」を意味しない
 - **dry-run の落点**：`upstream/<包名>/`、`/tmp` ではない

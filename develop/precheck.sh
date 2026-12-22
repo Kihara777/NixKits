@@ -62,10 +62,12 @@ if command -v node >/dev/null 2>&1; then
     fi
   done
 else
-  echo "  news-mode-tests / maintenance-skills-tests 跳过（node 不在 PATH）"
+  echo "  news-mode-tests / maintenance-skills-tests / tool-skills-tests 跳过（node 不在 PATH）"
 fi
 
-# `module-eval` 是 13 项里唯一不在 python/node 里的：它走 Nix 求值（不构建，约十秒）。
+# `module-eval` 是 13 项 self-checks 里唯一不在 python/node 里的：它走 Nix 求值（不构建，约十秒）。
+# 注意：flake 的 `maintenance-skills-tests` 一个 check 内跑 maintenance-skills 与 tool-skills 两份测试，
+# 而 precheck 为了单独定位把它们拆成两个 label——因此是 13 项 checks、14 跑。
 # 漏掉它的话「这棵树全过」就不成立——本脚本此前只跑 11/13，与 `checks` 不同步。
 if command -v nix >/dev/null 2>&1; then
   printf '  %-34s' "module-eval"

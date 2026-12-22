@@ -2,7 +2,7 @@
 
 中文 | [English](../../en/skills/upstream-audit.md) | [日本語](../../ja/skills/upstream-audit.md)  | [偽中国語](../../pcn/skills/upstream-audit.md)
 
-> 把一个自建软件包提交到上游 nixpkgs 的通用流程：评估 → 审计 → dry-run → 实操。
+> 把一个自建软件包提交到上游 nixpkgs 的只读流程：评估 → 审计 → dry-run（提交动作属于另一授权层）。
 
 ## 基本信息
 
@@ -16,7 +16,7 @@
 
 - **评估可行性**：六问逐条取证——是否已在 master、是否被删过、有无在途 PR、
   许可能否在**取源的那个 tag 里**指认、有无维护意愿、依赖会不会与 nixpkgs 共用包集冲突
-- **审计要求**：by-name 结构与 `nixpkgs-vet` 的 12 条检查、3 条棘轮、meta 必填项、
+- **审计要求**：by-name 结构与 `nixpkgs-vet` 的 9 条有效性检查、5 条棘轮、meta 必填项、
   nixfmt 格式、commit 前缀驱动 CI、不需要 DCO、不需要先开 issue
 - **包该放哪的三种去向**：by-name、类别目录，以及**具名集合**（`obs-studio-plugins`
   这类）——后者无入口可加，发现机制**只能靠求值确认**（`pkgs.<集合> ? <名字>`）；
@@ -53,7 +53,7 @@
 
 - `pkgs/README.md`（新包规则、命名、meta、取源）
 - `pkgs/by-name/README.md`（结构、限制）
-- `nixpkgs-vet` 的 `README.md`（12 条检查与 3 条棘轮）
+- `nixpkgs-vet` 的 `README.md`（9 条有效性检查与 5 条棘轮）
 - `CONTRIBUTING.md`（commit 约定、AI 政策、评审流程）
 - `.github/workflows/lint.yml` 与 `.github/PULL_REQUEST_TEMPLATE.md`
 

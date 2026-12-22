@@ -9,7 +9,7 @@
 | Item | Value |
 |------|-------|
 | Mode id | `fuli` |
-| Distribution | `presets/fuli-mode/preset.patch.yml` inside the dsh-nixos-shell package, as one `@deepseek-ai/dsh-agent-preset` patch row |
+| Distribution | Derived at build time from `presets/nixos-mode/preset.patch.yml` + `presets/fuli-mode/overlay.yml` inside the dsh-nixos-shell package (`presetsDerived` / `lib/apply-overlay.py`), as one `@deepseek-ai/dsh-agent-preset` patch row; the generated file is not committed |
 | Enable with | `nixkits.dsh.presets.fuliMode = true` |
 | Derives from | [NixOS模式](nixos.md) (body + two fixed blocks: **maintenance**, **reverse**) |
 | Package | `nixkits.dsh.presets.reaPackage` (default `pkgs.rea`) |
@@ -31,7 +31,7 @@ Two blocks are appended on top of everything NixOS模式 provides.
 
 ### Maintenance block
 
-- **Runtime skills**: `maintenance-skills` registers `write-project-docs`, `write-maintenance-log`, `nix-flake-update-check`, `nixkits-check-updates`, `upstream-audit`, `nixkits-package-upstream`, `agent-self-maintenance` from the build-time embedded `skills/` tree, plus every auto-discovered `translate-*` language extension.
+- **Runtime skills**: `maintenance-skills` registers by default every skill in the build-time embedded `skills/` tree **not listed in the `EXCLUDED` set** (currently 10: `write-project-docs`, `write-maintenance-log`, `nix-flake-update-check`, `nixkits-check-updates`, `upstream-audit`, `nixkits-package-upstream`, `agent-self-maintenance`, `nix-packaging`, `nixos-garbage-cleanup`, plus auto-discovered `translate-*` extensions); it also inherits NixOS模式's `skills-nixos/` (5 generic skills) and the three embedded tool-adapter skills (`nixos-shell`, `nixos-cli`, `nixos-apply`).
 - **Two-layer maintenance prompts**: `maintenance-workflow` (generic, order 901) and `maintenance-workflow-repo` (this repository's conventions, order 902). The single criterion: **does this rule still hold in another repository?** Yes → generic layer; no → adapter layer.
 
 ### Reverse block
@@ -45,7 +45,7 @@ One bundled plugin `@kihara777/dsh-nixos-shell/rea-mcp`:
 | Executable | `$REA_BIN_PATH` (exported by the module as `pkgs.rea`'s `bin/rea`) |
 | Tool naming | `mcp__rea__<raw name>`, registered on **that agent's scope** |
 
-All 207 REA tools (measured via `tools/list` at 6.8.0) are registered with `inputSchema` handed over **unchanged** — no "JSON Schema → dsh shorthand spec" converter, because such a converter silently rejects legitimate calls when it is wrong.
+All REA tools (`mcp__rea__*`; 207 measured via `tools/list` at 6.8.0 in 2026-10, current count follows the installed version's `tools/list`) are registered with `inputSchema` handed over **unchanged** — no "JSON Schema → dsh shorthand spec" converter, because such a converter silently rejects legitimate calls when it is wrong.
 
 **Why not `@deepseek-ai/dsh-mcp-client`**: that was the first version. The 2026-10-20 deployment measured eager activation (the `rea mcp` process spawned 4 seconds after dsh started, before any session existed) and tools landing on the root scope — so **a 掌灯模式 session** carried 207 `mcp__rea__*` tools too (31 + 207 = **238** in its request header). "Mode" means only the session that selected it gets those tools.
 
@@ -82,10 +82,6 @@ With `presets.fuliMode = true` the module exports `REA_BIN_PATH` into the dsh se
 
 ## Derivation
 
-The composition file = the `plugins:` body of NixOS模式 + **two fixed appended blocks** (maintenance, reverse), comments included; nothing else may differ. `develop/check-preset-derivation.py` checks it byte-for-byte in `nix flake check`:
-
-```python
-PATCH_FOXLI_DELTA = PATCH_MAINTENANCE_DELTA + PATCH_REA_DELTA
-```
+The composition file is **derived at build time**: the `plugins:` body of `nixos-mode/preset.patch.yml` + the **two blocks** appended by `fuli-mode/overlay.yml` (maintenance, reverse); no generated `fuli-mode/preset.patch.yml` is committed—`lib/apply-overlay.py` produces it. `develop/check-preset-derivation.py` runs in `nix flake check` to check `nixos-mode` / `news-three-elements` metadata and orders, that `nixos-mode` bundles no `skills/` copy, and upstream standard plugin-id drift; the Fuli body itself is build-derived and has no committed counterpart to diff byte-for-byte. To change an appended block, edit `fuli-mode/overlay.yml` only (no script constant to sync).
 
 **掌灯模式's derivation is not here**: it lives in Kitsunome, reading this body at build time and appending its private delta; that repository's checker owns it.

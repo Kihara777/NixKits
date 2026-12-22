@@ -172,7 +172,8 @@ grep -oP '^\s*version\s*[?=]\s*"\K[^"]+' "$f"
 
 ```nix
 # packages/dsh.nix —— 主定义，通道包装靠传参覆盖它
-{ version ? "0.1.5-rc.2", hash ? "sha256-...", ... }:
+{ version ? "0.2.2-rc.5", hash ? "sha256-...", ... }:
+# packages/dsh-alpha.nix 以参数覆盖跟 alpha 通道（当前 0.3.0-rc.4）
 ```
 
 `version\s*=` **匹配不到** `version ? "..."`：该包会被当成"没有版本"而**从检查
@@ -338,8 +339,7 @@ nix eval --impure --raw "github:NixOS/nixpkgs/<你锁的 rev>#python3Packages.mc
 > | `fetchurl`（预编译二进制） | 逐个 URL 取 hash，可能需多次构建 |
 > | `fetchzip` / `fetchFromGitea` | 自托管 forge：**取源路径可能整体 403**，见下 |
 >
-> 同文件还包含 `flake.lock` 的三路处置（已 gitignore → 跳过；有动态版本 →
-> 必须排除；其他 → 随 hash 一并提交）。
+> 同文件还包含 `flake.lock` 的同步规则（**2026-10-22 已更正**：动态输入应隔离到独立分支/仓库，不要把 lock 加进 `.gitignore`；lock 已提交的仓库要把新 lock 随 hash 一并提交）——详见 `builders.md` 的「flake.lock 同步」。
 
 **通用 hash 注意**（无论包型）：SRI 用标准 base64、`fetchFromGitHub` 的
 hash 不能从 archive tarball 预算、`npmDepsHash` 用 `lib.fakeHash` 占位。
@@ -429,10 +429,11 @@ sed -n '/依赖\|Dependencies/,/^## /p' docs/zh/<pkg>.md   # 文档所写
 > 交给文档技能处理，或至少按上表逐项核对——**不要**在这一步临时发明
 > 一套文档风格。
 
-**来源实例**（取自一个实际仓库，可用上面两条命令在该仓复现）：`packages/godot-ai.nix`
-列出 **9** 个运行时依赖，而 `docs/zh/godot-ai.md` 的依赖表只列 **6** 个、且版本
-要求全部写成 `≥` 范围；4.0 起上游改为 fail-closed 精确锁后，该表已成事实
-错误——**它正是本节要防的那类漏改：版本号升了，表述却没跟着变语义**。
+**历史实例（2026-10 在 `godot-ai` 上踩过；现已对齐为 14 vs 14）**：当时
+`packages/godot-ai.nix` 列出 **9** 个运行时依赖，而 `docs/zh/godot-ai.md` 的依赖表只列
+**6** 个、且版本要求全部写成 `≥` 范围；4.0 起上游改为 fail-closed 精确锁后，该表已成
+事实错误——**它正是本节要防的那类漏改：版本号升了，表述却没跟着变语义**。
+用上面两条命令核对**当前**的包与文档；别把历史数字当成现状。
 
 ## 第 6 步：检查本地安装版本
 
@@ -457,7 +458,7 @@ which <binary> 2>/dev/null && <binary> --version 2>/dev/null
 | 3 | **取源方式还有效吗？** 对 `fetchFromGitea` 等非 GitHub 源，逐 tag 探测 `archive` 与 `api` 两条路径 | 上游改了路径 → 缓存掩盖问题，**干净环境才失败**（实测发生） |
 | 4 | **真的运行过产物吗？** `nix build` 成功只说明能构建 | 上游 fail-closed 校验会在**运行时**拒绝启动（实测发生） |
 | 5 | **版本号之外的文档表述还成立吗？** 见「何时必须重写文档……」的触发判据 | 版本号升了、描述没跟着变语义 → 文档成为事实错误（实测发生） |
-| 6 | **`flake.lock` 该不该提交？** 按本文档「flake.lock 同步」的前置检测 | 该提交而未提交 → 复现不一致；不该提交而提交 → 锁死浮动输入（见该节） |
+| 6 | **`flake.lock` 该不该提交？** 按 `builders.md` 的「flake.lock 同步」检测 | 该提交而未提交 → 复现不一致；不该提交而提交 → 锁死浮动输入（见该节） |
 | 7 | **取数链路真的通吗？** 本轮**没有任何 `UPDATE:`** 时，先怀疑是取数失败而非"全都最新"（见第 3 步的 `gh api` 纪律） | 匿名 `curl` 静默返回空 → 报告虚假的"全部最新"，**漏掉全部真实更新**（实测发生） |
 | 8 | **`.github/workflows/` 里固定 SHA 的 action 查过了吗？** 见第 2 步末节与 `traps.md` | 固定 SHA 后收不到通知，**这类更新彻底无人过问**（来源仓库实测：3 个 action 共 6 处从未被检查） |
 | 9 | **「验过了」验的是失败会发生的那一层吗？判据自己能失败吗？** | 验证点比失败点高一层 → 判据全绿而实际已坏；且**从不报警的判据**无法区分「没问题」与「没量到」（实测发生：插件改名让预设挂不起来，而验证停在构建期） |

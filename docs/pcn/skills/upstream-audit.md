@@ -2,7 +2,7 @@
 
 [中文](../../zh/skills/upstream-audit.md) | [English](../../en/skills/upstream-audit.md) | [日本語](../../ja/skills/upstream-audit.md)  | 偽中国語
 
-> 自前梱包軟体 上流 nixpkgs 提出 汎用手順：評価 → 監査 → dry-run → 実施。
+> 自前梱包軟体 上流 nixpkgs 提出 汎用手順：評価 → 監査 → dry-run（只読取、提出 別 授権層）。
 
 ## 基本情報
 
@@ -16,7 +16,7 @@
 
 - **実現可能性評価**：六問 各一件 証拠付確認——既 master 内在、過去削除有無、
   在途 PR 有無、許諾 **取得 tag 内部** 指認可否、維持意思有無、依存 nixpkgs 共通包集合衝突有無
-- **要求監査**：by-name 構造 `nixpkgs-vet` 12 検査 3 棘輪、必須 `meta`、
+- **要求監査**：by-name 構造 `nixpkgs-vet` 9 有効性検査 5 棘輪、必須 `meta`、
   nixfmt 格式、commit 接頭辞 CI 駆動、DCO 不要、issue 先開 不要
 - **先 分流**：初回貢献 再度貢献 × 新規追加 版更新——維護者条目 **一回限**、再度貢献 名簿 触 不。update 評価 與「置場」二節 飛
 - **AI 貢献政策**：`Assisted-by:` trailer 強制披露形式、`Co-authored-by:` 形式不満。
@@ -52,7 +52,7 @@ AI 助手「此包 nixpkgs 提出」「上流貢献」依頼時起動。
 
 - `pkgs/README.md`（新規包規則、命名、meta、取得元）
 - `pkgs/by-name/README.md`（構造、制限）
-- `nixpkgs-vet` `README.md`（12 検査 3 棘輪）
+- `nixpkgs-vet` `README.md`（9 有効性検査 5 棘輪）
 - `CONTRIBUTING.md`（commit 約定、AI 政策、評審手順）
 - `.github/workflows/lint.yml` `.github/PULL_REQUEST_TEMPLATE.md`
 

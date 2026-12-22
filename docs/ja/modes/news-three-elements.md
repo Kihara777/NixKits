@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |------|-----|
 | モード id | `news-three-elements` |
-| 配布方式 | **独立パッケージ** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`）。モジュールが `$out/share/dsh-agent-presets` を roster の追加プリセットルートとして登録 |
+| 配布方式 | **独立パッケージ** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`）。`@deepseek-ai/dsh-agent-preset` patch 行（`preset.patch.yml`）1 本として profile へ併合し、preStart がパッケージ内 `share/dsh-agent-presets/news-three-elements` を `$DSH_HOME/.agent-presets/news-three-elements/` へ整体組立 |
 | 有効化オプション | `nixkits.dsh.presets.newsThreeElements = true` |
 | パッケージ上書き（任意） | `nixkits.dsh.presets.newsThreeElementsPackage`（既定 `pkgs.dsh-preset-news-three-elements`） |
 | 派生元 | 極簡模式（dsh 同梱の `minimal` プリセット） |
@@ -36,7 +36,7 @@
 | `tool-fs` / `tool-fs-search` / `tool-web` / `tool-skill` / `tool-ask-user` | dsh 内蔵 | 読取専用サーフェス |
 | `news-skill` / `news-opening` / `news-language` / `news-material` / `readonly-gate` | 本パッケージ `plugins/*.js` | オンライン取得、開始時問答、言語ゲート、取材ゲート（検索が無ければ発稿不可）、読取専用ガード |
 
-パッケージ内プラグインは**相対行名**（`./plugins/*.js`）でマウントする——コンポジションの `baseUrl` はプリセットディレクトリ自身であり、プラグインは Node 組み込みモジュールのみに依存するため、ディレクトリごと store に置いても解決でき、node_modules は不要。
+パッケージ内プラグインは profile からの相対経路（`../../.agent-presets/news-three-elements/plugins/*.js`）でマウントする——dsh 0.2.0 の `baseUrl` はプロファイルディレクトリ（プリセットディレクトリではない）；プラグインは Node 組み込みモジュールのみに依存するため、組み立てたディレクトリで解決でき、node_modules は不要。
 
 ## インストール
 
@@ -54,6 +54,6 @@
 
 ## 注意
 
-- **コピーも書込みもしない**：プリセットはパッケージの store パスから直接読む（`trust: system`）。`$DSH_HOME/.agent-presets` 配下に**その副本は存在しない**——更新すれば即座に新しくなり、再シードは不要。設定ルートはユーザールートより先に走査されるため、同名 id は本パッケージのものが優先される。
-- **変更したい場合**：roster の `copy()`（または手動でのディレクトリ複製）で別 id のユーザープリセットとして保存し、その副本を編集する；同名ディレクトリをユーザールートへ直接置いても有効にならない。
+- **整体再構築で seed-once ではない**：preStart がパッケージ内の内容ディレクトリを `$DSH_HOME/.agent-presets/news-three-elements/` へ組み立てる（rm -rf 後にコピー、パッケージが唯一の出所）。更新/活性化で上書きされ、手編集も上書きされる。
+- **変更したい場合**：パッケージ内 `preset.patch.yml` と `share/dsh-agent-presets/news-three-elements/` の源を変更するか、別 id のユーザープリセットとして保存する；`$DSH_HOME/.agent-presets/news-three-elements/` を直接編集すると次の活性化で上書きされる。
 - パッケージ内プラグイン `news-skill` は取得した技能パッケージを `$DSH_HOME/.cache/news-three-elements/` へ書き込む——これが唯一の書込み操作である。

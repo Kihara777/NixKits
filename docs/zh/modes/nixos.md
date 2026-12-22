@@ -2,7 +2,7 @@
 
 中文 | [English](../../en/modes/nixos.md) | [日本語](../../ja/modes/nixos.md)  | [偽中国語](../../pcn/modes/nixos.md)
 
-> 基于创造模式的 NixOS 专用代理：会话初始化校验宿主系统（非 NixOS 拒绝一切执行），加载 `nixos_shell` / `nixos_cli` 与 NixOS 高效开发提示词。
+> 基于创造模式的 NixOS 专用代理：会话初始化校验宿主系统（非 NixOS 拒绝一切执行），加载 `nixos_shell` / `nixos_cli` / `nixos_apply`、内嵌工具适配技能与 NixOS 高效开发提示词。
 
 ## 基本信息
 
@@ -17,10 +17,10 @@
 ## 行为
 
 - **宿主校验**：`nixos-gate` 在 apply 时读 `/etc/NIXOS` 与 `/etc/os-release`；非 NixOS 则注册工具守卫拒绝一切执行，并注入拒绝提示词（要求切回其他模式），本机不装 NixOS 也能安全挂载。
-- **工具**：`nixos_shell`（PATH 注入 / `nix shell` 工具引导 / sudo 守护路由）与 `nixos_cli`（只读诊断：capabilities / system-status / generations / journal / audit-store-paths）。
+- **工具**：`nixos_shell`（PATH 注入 / `nix shell` 工具引导 / sudo 守护路由）、`nixos_cli`（只读诊断：capabilities / system-status / generations / journal / audit-store-paths / apply-status）与 `nixos_apply`（两阶段系统配置应用：`stage=build` 同步验证，`stage=switch` 在瞬态单元 detach 激活）。
 - **提示词**：NixOS 高效开发指南（声明式系统本质、包管理、路径陷阱）。
-- **技能**（6 个）：`cordis-plugin-development`、`editing-cordis-compositions` 由上游随 `@deepseek-ai/dsh-agent-preset` 分发（预设**直接挂上游那份**，不自带副本），加上从仓库 `skills/` 树经构建期子集 `skills-nixos/` 注册的 `nixos-modern-cli`、`recover-nixos-config`、`nixos-specialisation-tuning`、`agent-self-maintenance`。
-- **组合**：创造模式的完整工具面 + `persona` 行（仅设 `prefix`，**未设** `complete`，故仍会拼接运行时上下文）+ `nixos-gate` + `nixos-shell` 两行。
+- **技能**（10 个）：上游随 `@deepseek-ai/dsh-agent-preset` 分发的 `cordis-plugin-development`、`editing-cordis-compositions`（预设**直接挂上游那份**，不自带副本）；从仓库 `skills/` 树经构建期子集 `skills-nixos/` 注册的 5 个泛用技能 `nixos-modern-cli`、`recover-nixos-config`、`nixos-specialisation-tuning`、`nixos-garbage-cleanup`、`agent-self-maintenance`；以及插件包为三个自有工具内嵌的适配层技能 `nixos-shell`、`nixos-cli`、`nixos-apply`（由 `nixos-tool-skills` 行注册）。
+- **组合**：创造模式的完整工具面 + `persona` 行（仅设 `prefix`，**未设** `complete`，故仍会拼接运行时上下文）+ `nixos-gate` + `nixos-shell` + `nixos-tool-skills` 三行。
 
 ## persona 行（预设身份）
 

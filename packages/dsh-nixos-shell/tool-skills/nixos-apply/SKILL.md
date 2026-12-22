@@ -24,7 +24,7 @@ description: "nixos_apply 工具适配层（两阶段系统配置应用）：sta
 
 1. 加载泛用技能，改好 `/etc/nixos`（需要时更新 flake.lock；不要手写 `/nix/store/` 绝对路径）。
 2. `nixos_apply(stage="build", flakeDir="/etc/nixos")` → 读到退出码 0 才继续；失败按 `stderrTail` 修配置后重试。
-3. `nixos_apply(stage="switch", flakeDir="/etc/nixos", justification="…")` → 记下 `detachedUnit` 与状态文件。
+3. `nixos_apply(stage="switch", flakeDir="/etc/nixos", justification="…")` → 记下 `unit` 与状态文件。
 4. `nixos_cli(op="apply-status", …)` 直到不是 `running`；`exit=0` 后再 `nixos_cli(op="generations")`、`op="system-status"`；失败读 `journal` 或回滚。
 5. 若激活失败导致会话/服务中断：重启后先 `nixos_cli(op="generations")` + `op="apply-status"` + `journal` 看真实结局，再决定重试或回到上一代。
 
@@ -33,6 +33,6 @@ description: "nixos_apply 工具适配层（两阶段系统配置应用）：sta
 - 直接用 `nixos_shell(sudo=true)` 跑裸 `nixos-rebuild switch` 替代 `nixos_apply`（虽然会被自动分离，但没有「build 失败不许 switch」的保证；系统配置应用优先 `nixos_apply`）。
 - build 失败仍然 switch，或换一个 `flakeDir` 绕过最近 build 的检查。
 - 把 `stage=switch` 的立即返回当成功，不读 `apply-status` / `generations`。
-- 等 `detachedUnit` 的进程退出再判成败：激活重启 dsh 时进程/连接会断，结果只能读状态文件。
+- 等 `unit` 的进程退出再判成败：激活重启 dsh 时进程/连接会断，结果只能读状态文件。
 - 用 `nixos_apply` 做 `nixos-rebuild test --store-path` 的分面热切换：那不是 build+switch 契约，按 `nixos-specialisation-tuning` 的流程走。
 - 忘记 `justification` 或写空话：它是给用户的理由，不是形式字段。

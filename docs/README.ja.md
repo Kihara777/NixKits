@@ -37,7 +37,7 @@ DeepSeek Harness（DSH）コンポーネントはソフトウェアと分けて�
 
 | プラグイン | 説明 | ドキュメント |
 |------------|------|--------------|
-| dsh-nixos-shell | NixOS 操作統合（シェル実行、ツールブートストラップ、sudo デーモンルーティング、NixOS 診断） | [docs/ja/dsh-nixos-shell.md](ja/dsh-nixos-shell.md) |
+| dsh-nixos-shell | NixOS 操作統合（`nixos_shell` 実行器 / ツールブートストラップ / sudo デーモンルーティング、`nixos_cli` 読取専用診断、`nixos_apply` 二段階設定適用、加えて 3 ツール向け内蔵ツール適応技能） | [docs/ja/dsh-nixos-shell.md](ja/dsh-nixos-shell.md) |
 | dsh-api-balance | API 使用量残高——webui の使用量リング（送信ボタン左）に「用量 / 残高」タブ切替を追加。残高・当日 / 当月 / 30 日消費とチャートを表示。プラットフォームトークンはデフォルトで本機ブラウザのログイン状態から自動スキャン取得（手動接続はフォールバック）。**独立[リポジトリ](https://github.com/Kihara777/dsh-api-balance)へ移転済み。本リポジトリは宣言的インストール用の薄いラッパーパッケージを保持** | [docs/ja/dsh-api-balance.md](ja/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini マルチモーダル委譲——ユーザー同意後にテキスト/画像/音声/動画/PDF の理解、画像/動画/音楽生成、3D（Gemini サブエージェント + Blender）を Google Gemini / AI Studio へ委譲。**独立[リポジトリ](https://github.com/Kihara777/dsh-gemini-api)へ移転済み。本リポジトリは宣言的インストール用の薄いラッパーパッケージを保持** | [docs/ja/dsh-gemini-api.md](ja/dsh-gemini-api.md) |
 
@@ -47,7 +47,7 @@ Agent プリセット（セッション形態）はプラグインと同級で�
 
 | モード | id | 説明 | 配布方式 | ドキュメント |
 |------|-----|------|---------|------|
-| NixOS模式 | `nixos` | 初期化時に NixOS ホストを検証（非 NixOS は全リクエスト拒否）；`nixos_shell`/`nixos_cli` と NixOS 開発プロンプトを読み込む | dsh-nixos-shell パッケージ内、patch 行 | [docs/ja/modes/nixos.md](ja/modes/nixos.md) |
+| NixOS模式 | `nixos` | 初期化時に NixOS ホストを検証（非 NixOS は全リクエスト拒否）；`nixos_shell`/`nixos_cli`/`nixos_apply`、3 個の内蔵ツール適応技能、NixOS 開発プロンプトを読み込む | dsh-nixos-shell パッケージ内、patch 行 | [docs/ja/modes/nixos.md](ja/modes/nixos.md) |
 | 狐莉模式 | `fuli` | NixOS模式から派生；**コミュニティへ下放する能力の境界**——保守／文書／更新確認／上流貢献／自己保守の各技能と二層の保守プロンプトを注入し、`rea-mcp` で REA の MCP サーバーを本セッションへ接続する（約 207 個の `mcp__rea__*`、本セッションのみ可視） | dsh-nixos-shell パッケージ内、patch 行 | [docs/ja/modes/fuli.md](ja/modes/fuli.md) |
 | 新聞三要素模式 | `news-three-elements` | 極簡模式から派生した**読取専用**の創作モード：「新聞三要素」は必ず揃う三人の主人公、素材優先（接続できないときだけ拒否）、素材共創は検索してから書き直す（検索が無ければ退稿）、技能パッケージをオンライン取得、開始時問答は三択、簡体中文以外は一律拒否 | **独立パッケージ** `dsh-preset-news-three-elements` | [docs/ja/modes/news-three-elements.md](ja/modes/news-three-elements.md) |
 
@@ -97,17 +97,18 @@ AI コーディングアシスタント向け：
 | news-three-elements | 本物の通信社報道形式でロシア風速報を捏造——「報道三要素」とは必ず揃う三人の主人公、バランニコフ・ユディンツェフ・ブヤノフを指す（遊技機構ネタ + 素材優先の拒否サービス） | [docs/ja/skills/news-three-elements.md](ja/skills/news-three-elements.md) |
 | nix-flake-update-check | **汎用**：任意の nix flake リポジトリの上流更新をチェックして自動更新（ビルダー別 hash フロー / flake.lock / パッチ内蔵版 / nixpkgs ドリフトの罠） | [docs/ja/skills/nix-flake-update-check.md](ja/skills/nix-flake-update-check.md) |
 | nixkits-check-updates | NixKits 更新アダプタ層：四言語ドキュメント、プラグイン一覧、メンテナンスログ、過去の事故教訓（nix-flake-update-check に依存） | [docs/ja/skills/nixkits-check-updates.md](ja/skills/nixkits-check-updates.md) |
-| nixkits-package-upstream | NixKits 上流貢献アダプタ層：13 包の実現可能性台帳、許諾缺口の処置、四言語同期（upstream-audit に依存） | [docs/ja/skills/nixkits-package-upstream.md](ja/skills/nixkits-package-upstream.md) |
+| nixkits-package-upstream | NixKits 上流貢献アダプタ層（読取専用）：実現可能性台帳、許諾缺口の処置、四言語同期（upstream-audit に依存） | [docs/ja/skills/nixkits-package-upstream.md](ja/skills/nixkits-package-upstream.md) |
 | nixkits-skills | NixKits スキルインストーラー（ローカル/オンライン） | [docs/ja/skills/nixkits-skills.md](ja/skills/nixkits-skills.md) |
 | upstream-audit | **汎用**：自前で梱包したソフトウェアを上流 nixpkgs へ提出（評価 → 監査 → dry-run → 実施。AI 貢献政策と by-name 要求を含む） | [docs/ja/skills/upstream-audit.md](ja/skills/upstream-audit.md) |
 | nixos-modern-cli | NixOS モダン CLI ガイド（AI モデル向け） | [docs/ja/skills/nixos-modern-cli.md](ja/skills/nixos-modern-cli.md) |
-| agent-self-maintenance | エージェント自己保守の五つの仕組み：日記ゲート、開始時の照合、事実検査、自己観察、自己検査受領書 | [docs/ja/skills/agent-self-maintenance.md](ja/skills/agent-self-maintenance.md) |
+| agent-self-maintenance | エージェント自己保守の六つの仕組み：日記ゲート、開始時の照合、事実検査、自己観察、自己検査受領書、長タスクの結末（stay-or-not） | [docs/ja/skills/agent-self-maintenance.md](ja/skills/agent-self-maintenance.md) |
 | nix-packaging | ゼロからのパッケージ化：四層の受入、来源別の分岐、hash の二段階、本リポジトリの約束と罠 | [docs/ja/skills/nix-packaging.md](ja/skills/nix-packaging.md) |
 | recover-nixos-config | 削除された /etc/nixos 設定を Nix store から復元 | [docs/ja/skills/recover-nixos-config.md](ja/skills/recover-nixos-config.md) |
 | translate-pseudocn | 偽中国語翻訳（日本語→仮名除去＋語順変換） | [docs/ja/skills/translate-pseudocn.md](ja/skills/translate-pseudocn.md) |
 | write-maintenance-log | NixKits 仕様に沿った MAINTENANCE.md エントリの作成（ソフトウェア更新 + バグ修正） | [docs/ja/skills/write-maintenance-log.md](ja/skills/write-maintenance-log.md) |
 | write-project-docs | 任意のプロジェクトに NixKits スタイルの多言語ドキュメントを作成 | [docs/ja/skills/write-project-docs.md](ja/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | NixOS の specialisation 面を設計し、ユニファイドメモリ機器で llama.cpp を最適化 | [docs/ja/skills/nixos-specialisation-tuning.md](ja/skills/nixos-specialisation-tuning.md) |
+| nixos-garbage-cleanup | NixOS ディスク整理：既定キーワードは対話的棚卸し・多選・確認・詳細レポート、既定キーワード前に 模拟/只读/测试 を付けるか `dey-run` で読取専用予演 | [docs/ja/skills/nixos-garbage-cleanup.md](ja/skills/nixos-garbage-cleanup.md) |
 
 ## 廃止済み
 

@@ -2,7 +2,7 @@
 
 [中文](../../zh/modes/nixos.md) | English | [日本語](../../ja/modes/nixos.md)  | [偽中国語](../../pcn/modes/nixos.md)
 
-> A NixOS-specific agent based on creation mode: at session initialization it validates the host system (a non-NixOS host denies all execution) and loads `nixos_shell` / `nixos_cli` plus the NixOS efficient-development prompts.
+> A NixOS-specific agent based on creation mode: at session initialization it validates the host system (a non-NixOS host denies all execution) and loads `nixos_shell` / `nixos_cli` / `nixos_apply`, the embedded tool-adapter skills and the NixOS efficient-development prompts.
 
 ## Basic Info
 
@@ -17,10 +17,10 @@
 ## Behavior
 
 - **Host validation**: `nixos-gate` reads `/etc/NIXOS` and `/etc/os-release` at apply time; on a non-NixOS host it registers a tool guard denying all execution and injects the refusal prompt (telling the user to switch back to another mode), so it mounts safely on a machine without NixOS.
-- **Tools**: `nixos_shell` (PATH injection / `nix shell` tool bootstrap / sudo-daemon routing) and `nixos_cli` (read-only diagnostics: capabilities / system-status / generations / journal / audit-store-paths).
+- **Tools**: `nixos_shell` (PATH injection / `nix shell` tool bootstrap / sudo-daemon routing), `nixos_cli` (read-only diagnostics: capabilities / system-status / generations / journal / audit-store-paths / apply-status) and `nixos_apply` (two-stage config apply: `stage=build` validates synchronously, `stage=switch` activates detached in a transient unit).
 - **Prompts**: the NixOS efficient-development guide (declarative immutable system, package management, path pitfalls).
-- **Skills** (6): `cordis-plugin-development` and `editing-cordis-compositions`, shipped upstream with `@deepseek-ai/dsh-agent-preset` (the preset mounts upstream's copy directly rather than bundling its own), plus `nixos-modern-cli`, `recover-nixos-config`, `nixos-specialisation-tuning` and `agent-self-maintenance`, registered from the repository `skills/` tree through the build-time subset `skills-nixos/`.
-- **Composition**: creation mode's full tool surface + the `persona` row (it sets only `prefix` and **does not** set `complete`, so runtime context is still appended) + the `nixos-gate` and `nixos-shell` rows.
+- **Skills** (10): `cordis-plugin-development` and `editing-cordis-compositions`, shipped upstream with `@deepseek-ai/dsh-agent-preset` (the preset mounts upstream's copy directly rather than bundling its own); five generic skills registered from the repository `skills/` tree through the build-time subset `skills-nixos/` (`nixos-modern-cli`, `recover-nixos-config`, `nixos-specialisation-tuning`, `nixos-garbage-cleanup`, `agent-self-maintenance`); and three embedded tool-adapter skills (`nixos-shell`, `nixos-cli`, `nixos-apply`) registered by the `nixos-tool-skills` row.
+- **Composition**: creation mode's full tool surface + the `persona` row (it sets only `prefix` and **does not** set `complete`, so runtime context is still appended) + the `nixos-gate`, `nixos-shell` and `nixos-tool-skills` rows.
 
 ## The persona row (preset identity)
 

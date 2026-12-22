@@ -27,7 +27,7 @@
 - hash の二段階取得（`lib.fakeHash` → `got:` を読む → 埋める → **再ビルドで受入**）
 - vendored lock の生成（npm、`--legacy-peer-deps` は罠）
 - wrapper が必要なとき
-- 本リポジトリの約束（`__structuredAttrs` とクロスコンパイルの衝突）と実測の罠六件
+- 本リポジトリの約束（`__structuredAttrs` とクロスコンパイル/autoPatchelfHook の例外）と実測の罠七件
 
 ## 扱わない範囲
 

@@ -2,7 +2,7 @@
 
 [中文](../../zh/modes/nixos.md) | [English](../../en/modes/nixos.md) | 日本語  | [偽中国語](../../pcn/modes/nixos.md)
 
-> 創造モードを基盤とする NixOS 専用エージェント：セッション初期化時にホストを検証し（非 NixOS は全実行を拒否）、`nixos_shell` / `nixos_cli` と NixOS 効率開発プロンプトを読み込む。
+> 創造モードを基盤とする NixOS 専用エージェント：セッション初期化時にホストを検証し（非 NixOS は全実行を拒否）、`nixos_shell` / `nixos_cli` / `nixos_apply`、内蔵ツール適応技能、NixOS 効率開発プロンプトを読み込む。
 
 ## 基本情報
 
@@ -17,10 +17,10 @@
 ## 動作
 
 - **ホスト検証**：`nixos-gate` は apply 時に `/etc/NIXOS` と `/etc/os-release` を読む；非 NixOS なら全実行を拒否するツールガードを登録し、拒否プロンプト節（他モードへの切替を要求）を注入する——NixOS を入れていないマシンでも安全にマウントできる。
-- **ツール**：`nixos_shell`（PATH 注入 / `nix shell` ツールブートストラップ / sudo デーモンルーティング）と `nixos_cli`（読み取り専用診断：capabilities / system-status / generations / journal / audit-store-paths）。
+- **ツール**：`nixos_shell`（PATH 注入 / `nix shell` ツールブートストラップ / sudo デーモンルーティング）、`nixos_cli`（読み取り専用診断：capabilities / system-status / generations / journal / audit-store-paths / apply-status）、`nixos_apply`（2 段階設定適用：`stage=build` で同期検証、`stage=switch` で一時ユニット内 detach 活性化）。
 - **プロンプト**：NixOS 効率開発ガイド（宣言的システムの本質、パッケージ管理、パスの落とし穴）。
-- **スキル**（6 個）：`cordis-plugin-development`、`editing-cordis-compositions` は上流が `@deepseek-ai/dsh-agent-preset` とともに配布するもの（プリセットは上流のそれを直接マウントし、自前の副本を持たない）。加えて、リポジトリの `skills/` ツリーからビルド期のサブセット `skills-nixos/` 経由で登録される `nixos-modern-cli`、`recover-nixos-config`、`nixos-specialisation-tuning`、`agent-self-maintenance`。
-- **コンポジション**：創造モードの完全なツール面 + `persona` 行（`prefix` のみを設定し `complete` は**未設定**。ゆえにランタイムコンテキストは引き続き付加される）+ `nixos-gate` + `nixos-shell` の 2 行。
+- **スキル**（10 個）：上流が `@deepseek-ai/dsh-agent-preset` とともに配布する `cordis-plugin-development`、`editing-cordis-compositions`（プリセットは上流のそれを直接マウントし、自前の副本を持たない）；リポジトリの `skills/` ツリーからビルド期サブセット `skills-nixos/` 経由で登録される 5 個の汎用技能 `nixos-modern-cli`、`recover-nixos-config`、`nixos-specialisation-tuning`、`nixos-garbage-cleanup`、`agent-self-maintenance`；および 3 個の内蔵ツール適応技能 `nixos-shell`、`nixos-cli`、`nixos-apply`（`nixos-tool-skills` 行が登録）。
+- **コンポジション**：創造モードの完全なツール面 + `persona` 行（`prefix` のみを設定し `complete` は**未設定**。ゆえにランタイムコンテキストは引き続き付加される）+ `nixos-gate` + `nixos-shell` + `nixos-tool-skills` の 3 行。
 
 ## persona 行（プリセットのアイデンティティ）
 

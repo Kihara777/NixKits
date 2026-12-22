@@ -37,7 +37,7 @@ DeepSeek Harness（DSH）組件與軟体分開掲載（掛載方式 [docs/pcn/ds
 
 | 插件 | 説明 | 文書 |
 |------|------|------|
-| dsh-nixos-shell | NixOS 操作統合（shell 実行、工具引導、sudo 守護路由、NixOS 診断） | [docs/pcn/dsh-nixos-shell.md](pcn/dsh-nixos-shell.md) |
+| dsh-nixos-shell | NixOS 操作統合（`nixos_shell` 実行器 / 工具引導 / sudo 守護路由、`nixos_cli` 只読取診断、`nixos_apply` 二段階設定適用、加 3 工具向 内嵌工具適応技能） | [docs/pcn/dsh-nixos-shell.md](pcn/dsh-nixos-shell.md) |
 | dsh-api-balance | API 用量残高——webui 用量圓環（送信按鈕左）添加「用量 / 残高」標籤切替、残高・当日 / 当月 / 30 日消耗與図表表示。platform token 預設本機瀏覽器登録状態自動掃描取得（手動連接回退）。**独立[repo](https://github.com/Kihara777/dsh-api-balance) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持** | [docs/pcn/dsh-api-balance.md](pcn/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini multi-modal 委譲——利用者 同意後、text / image / audio / video / PDF 理解 與 image / video / music 生成、3D（Gemini subagent + Blender）Google Gemini / AI Studio 委譲。**独立[repo](https://github.com/Kihara777/dsh-gemini-api) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持** | [docs/pcn/dsh-gemini-api.md](pcn/dsh-gemini-api.md) |
 
@@ -47,7 +47,7 @@ Agent 預設（session 形態）插件同等級、各自独立文書持：
 
 | 模式 | id | 説明 | 配布方式 | 文書 |
 |------|-----|------|---------|------|
-| NixOS模式 | `nixos` | 初期化時 NixOS 宿主検証（非 NixOS 全請求拒否）；`nixos_shell`/`nixos_cli` 與 NixOS 開発 prompt 読込 | dsh-nixos-shell 包内、patch 行 | [docs/pcn/modes/nixos.md](pcn/modes/nixos.md) |
+| NixOS模式 | `nixos` | 初期化時 NixOS 宿主検証（非 NixOS 全請求拒否）；`nixos_shell`/`nixos_cli`/`nixos_apply`、3 個内嵌工具適応技能 與 NixOS 開発 prompt 読込 | dsh-nixos-shell 包内、patch 行 | [docs/pcn/modes/nixos.md](pcn/modes/nixos.md) |
 | 狐莉模式 | `fuli` | NixOS模式 派生；**共同体 下放 能力 之 境界**——保守／文書／更新確認／上流貢献／自己保守 各技能 與 二層 保守 prompt 注入、`rea-mcp` 経由 REA 之 MCP 服務器 本会話 接続（約 207 個 `mcp__rea__*`、本会話 只 可視） | dsh-nixos-shell 包内、patch 行 | [docs/pcn/modes/fuli.md](pcn/modes/fuli.md) |
 | 新聞三要素模式 | `news-three-elements` | 極簡模式派生之**読取専用**創作模式：「新聞三要素」必到三人主人公、素材優先（接続不能時 唯拒否）、素材共創 検索後 書直（検索無 退稿）、技能包 online 取得、開始時問答三択、簡体中文以外一律拒否 | **独立包** `dsh-preset-news-three-elements` | [docs/pcn/modes/news-three-elements.md](pcn/modes/news-three-elements.md) |
 
@@ -97,17 +97,18 @@ AI 符号化代理向：
 | news-three-elements | 本物通信社報道形式 露風速報捏造——「報道三要素」必到三人主人公 巴蘭尼科夫・尤丁采夫・布亜諾夫 指（遊技機構要素 + 素材優先拒否服務） | [docs/pcn/skills/news-three-elements.md](pcn/skills/news-three-elements.md) |
 | nix-flake-update-check | **汎用**：任意 nix flake 倉庫 的 上流更新確認 自動更新（builder 別 hash flow / flake.lock / 修正内蔵版 / nixpkgs 漂移 罠） | [docs/pcn/skills/nix-flake-update-check.md](pcn/skills/nix-flake-update-check.md) |
 | nixkits-check-updates | NixKits 更新適配層：四言語文書、插件一覧、保守記録、過去 事故教訓（nix-flake-update-check 依存） | [docs/pcn/skills/nixkits-check-updates.md](pcn/skills/nixkits-check-updates.md) |
-| nixkits-package-upstream | NixKits 上流貢献適配層：13 包 実現可能性台帳、許諾缺口処置、四言語同期（upstream-audit 依存） | [docs/pcn/skills/nixkits-package-upstream.md](pcn/skills/nixkits-package-upstream.md) |
+| nixkits-package-upstream | NixKits 上流貢献適配層（只読取）：実現可能性台帳、許諾缺口処置、四言語同期（upstream-audit 依存） | [docs/pcn/skills/nixkits-package-upstream.md](pcn/skills/nixkits-package-upstream.md) |
 | nixkits-skills | NixKits 技能導入器（局所/線上） | [docs/pcn/skills/nixkits-skills.md](pcn/skills/nixkits-skills.md) |
 | upstream-audit | **汎用**：自前梱包軟体 上流 nixpkgs 提出（評価 → 監査 → dry-run → 実施。AI 貢献政策 by-name 要求 含） | [docs/pcn/skills/upstream-audit.md](pcn/skills/upstream-audit.md) |
 | nixos-modern-cli | NixOS 現代 CLI 手引（AI 模型向） | [docs/pcn/skills/nixos-modern-cli.md](pcn/skills/nixos-modern-cli.md) |
-| agent-self-maintenance | Agent 自己保守 五 仕組：日記 gate、開始時 照合、事実検査、自己観察、自己検査受領書 | [docs/pcn/skills/agent-self-maintenance.md](pcn/skills/agent-self-maintenance.md) |
+| agent-self-maintenance | Agent 自己保守 六 仕組：日記 gate、開始時 照合、事実検査、自己観察、自己検査受領書、長任務 結末（stay-or-not） | [docs/pcn/skills/agent-self-maintenance.md](pcn/skills/agent-self-maintenance.md) |
 | nix-packaging | 零 從 package 化：四層 受入、来源別 分岐、hash 二段階、本 repo 約束 與 罠 | [docs/pcn/skills/nix-packaging.md](pcn/skills/nix-packaging.md) |
 | recover-nixos-config | 削除済 /etc/nixos 設定 Nix store 自復元 | [docs/pcn/skills/recover-nixos-config.md](pcn/skills/recover-nixos-config.md) |
 | translate-pseudocn | 偽中国語翻訳（日本語→仮名除去＋語順変換） | [docs/pcn/skills/translate-pseudocn.md](pcn/skills/translate-pseudocn.md) |
 | write-maintenance-log | NixKits 仕様沿 MAINTENANCE.md 条目作成（軟体更新 + 誤修正） | [docs/pcn/skills/write-maintenance-log.md](pcn/skills/write-maintenance-log.md) |
 | write-project-docs | 任意計画 NixKits 式多言語文書作成 | [docs/pcn/skills/write-project-docs.md](pcn/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | NixOS specialisation 面設計、統一記憶域機器 llama.cpp 最適化 | [docs/pcn/skills/nixos-specialisation-tuning.md](pcn/skills/nixos-specialisation-tuning.md) |
+| nixos-garbage-cleanup | NixOS 磁盘整理：既定关键词 交互式棚卸・多選・確認・詳細報告；既定关键词前 模拟/只读/测试 或 `dey-run` 只読取予演 | [docs/pcn/skills/nixos-garbage-cleanup.md](pcn/skills/nixos-garbage-cleanup.md) |
 
 ## 已廃棄
 

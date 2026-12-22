@@ -151,7 +151,7 @@ dsh 插件 `cordis.patch.yml` runtime hot reload（再起動不要）。`nixkits
 
 插件包経**安定掛載点**読込：activation script 毎回 switch/boot `/run/dsh/current`（dsh 本体與插件樹）與 `/run/dsh/nixos-shell`（sudo 実行脚本）符号連結翻當前世代 store 路（GC 安全：目標常當前 toplevel 閉包内、復帰自翻旧代路）。`dsh.service` 與 `nixkits-sudo@.service` 単元定義僅参照該安定路、故**插件包更新不変単元内容**——switch-to-configuration 不再起 dsh、不 stop/start sudo socket、活性化零中断在途工具呼出。
 
-代価與配套：dsh 長駐進程、插件／預設包更新反映需明示再起——**先 `systemctl daemon-reload`、次 `systemctl restart dsh`**（`nixos_shell` 後者自動分離瞬時単元、呼出先於再起返）。restart 単独 時 前世代 pre-start 脚本 実行 有、其 工程 正 `cordis.patch.yml` `$DSH_HOME` 複製 段（預設根 該文件 記載）、症状「服務確 再起、預設 仍旧」。再起後 `$DSH_HOME/profiles/<profile>/cordis.patch.yml` store 路 翻新 確認。sudo 実行器接続毎生成、新連接自動新脚本、無需再起。
+代価與配套：dsh 長駐進程、插件／預設包更新反映需明示再起——**先 `systemctl daemon-reload`、次 `systemctl restart dsh`**（`nixos_shell` 後者自動分離瞬時単元、呼出先於再起返）。restart 単独 時 前世代 pre-start 脚本 実行 有、其 工程 正 `cordis.patch.yml` `$DSH_HOME` 複製 段（預設根 該文件 記載）、症状「服務確 再起、預設 仍旧」。再起後 **単元参照** 確認：`systemctl show dsh.service -p ExecStartPre` 之 pre-start 脚本 参照 store 路 現設定生成物 一致 事（`$DSH_HOME/profiles/<profile>/cordis.patch.yml` 内容 比 不可——dsh 起動時 書換故、内容比較 偽陰性 只）。sudo 実行器接続毎生成、新連接自動新脚本、無需再起。
 
 ## NixKits 插件
 
@@ -169,7 +169,7 @@ dsh 插件 `cordis.patch.yml` runtime hot reload（再起動不要）。`nixkits
 | 模式 | id | 説明 | 配布方式 | 文書 |
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | 初期化時 NixOS 宿主検証（非 NixOS 全実行拒否）；`nixos_shell` / `nixos_cli` 與開発 prompt 読込 | dsh-nixos-shell 包内、**profile patch 行** | [modes/nixos.md](modes/nixos.md) |
-| 狐莉模式 | `fuli` | NixOS模式派生、更 **維護塊**（`write-project-docs` / `write-maintenance-log` / `nix-flake-update-check` / `nixkits-check-updates` / `translate-*` 技能與階層維護工作流）及 **逆向塊**（`rea-mcp` 本 session 内 REA 之 MCP 服務 橋渡、約 207 個 `mcp__rea__*` 工具 本 session 限定 公開）追加 | dsh-nixos-shell 包内、**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
+| 狐莉模式 | `fuli` | NixOS模式派生、更 **維護塊**（`maintenance-skills` 排除表以外 既定登録 保守・文書・更新確認技能 與 `translate-*`、階層維護工作流）及 **逆向塊**（`rea-mcp` 本 session 内 REA 之 MCP 服務 橋渡、約 207 個 `mcp__rea__*` 工具 本 session 限定 公開）追加 | dsh-nixos-shell 包内、**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
 | 新聞三要素模式 | `news-three-elements` | 極簡模式派生之読取専用創作模式：「新聞三要素」必到三人主人公、素材優先（接続不能時 唯拒否）、素材共創 検索後 書直（検索無 退稿）、online 技能包、開始時問答、簡体中文以外一律拒否 | **独立包** `dsh-preset-news-three-elements`、**profile patch 行 + 内容目録** | [modes/news-three-elements.md](modes/news-three-elements.md) |
 
 ```nix
@@ -202,7 +202,7 @@ dsh 0.2.0 Agent 預設 保持方式 再構築、**目録型預設経路 削除**
 | roster 並順 | 無 | `config.order`（内蔵 1–4 占有、預設間 一意必須） |
 | 宿主要行 | `agent-presets`（複数形）與其 `roots` 表 | `agent-preset-registry`；`default` 該行 **必須 config**、settings 側 `selectedDefault` 唯 残 |
 
-**repo HEAD 新格式 唯 維護**：0.1.x `agent.cordis.yml` 三預設 全部 削除済、両格式 HEAD 併存 不——分岐 唯「取用点」。stable 通道 預設内容 `packages/dsh-nixos-shell-stable.nix` 指定 commit（`0175f85`、**両格式 併存 最後 commit**。0.1.x 利用者 rev 以 取）従 取、alpha 通道 HEAD 追随。凍結 意味「stable 更新 不」非、**更新時点 判定可能**：HEAD 上 預設変更 先 alpha 通道 実走、確認後 `pinnedRev` 一行 明示前進——HEAD 共 stable 通道 静 流込 無。
+**repo HEAD 新格式 唯 維護**：0.1.x `agent.cordis.yml` 三預設 全部 削除済、両格式 HEAD 併存 不——分岐 唯「取用点」。stable 通道 預設内容 `packages/dsh-nixos-shell-stable.nix` 指定 commit（現在 `1e85409`、新格式。両格式 併存 旧 rev 乃 `0175f85`、0.1.x 利用者 必要 時 該 rev 以 取）従 取、alpha 通道 HEAD 追随。凍結 意味「stable 更新 不」非、**更新時点 判定可能**：HEAD 上 預設変更 先 alpha 通道 実走、確認後 `pinnedRev` 一行 明示前進——HEAD 共 stable 通道 静 流込 無。
 
 模組側（`modules/dsh.nix`）接線：
 

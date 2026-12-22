@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |------|-----|
 | 模式 id | `fuli` |
-| 配布方法 | dsh-nixos-shell 包内 `presets/fuli-mode/preset.patch.yml`、`@deepseek-ai/dsh-agent-preset` 之 patch 行 一 |
+| 配布方法 | dsh-nixos-shell 包内 `presets/nixos-mode/preset.patch.yml` + `presets/fuli-mode/overlay.yml` 建構期 派生（`presetsDerived` / `lib/apply-overlay.py`）、`@deepseek-ai/dsh-agent-preset` 之 patch 行 一。生成物 git 置 不 |
 | 有効化 選択肢 | `nixkits.dsh.presets.fuliMode = true` |
 | 派生元 | [NixOS模式](nixos.md)（本文 + 固定 二 塊：**保守**・**逆工程**） |
 | 依存包 | `nixkits.dsh.presets.reaPackage`（既定 `pkgs.rea`） |
@@ -31,7 +31,7 @@ NixOS模式 全能力 上 **二 塊** 追加。
 
 ### 保守 塊
 
-- **実行時 技能**：`maintenance-skills` 建構期 埋込 `skills/` 樹 自 `write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`agent-self-maintenance` 登録、`translate-*` 自動発見。
+- **実行時 技能**：`maintenance-skills` 建構期 埋込 `skills/` 樹 内 **`EXCLUDED` 排除表 無 全技能** 既定 登録（現在 10 個：`write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`agent-self-maintenance`、`nix-packaging`、`nixos-garbage-cleanup`、及 自動発見 `translate-*`）。更 NixOS模式 之 `skills-nixos/`（5 個汎用技能）与 3 個内嵌工具適応技能（`nixos-shell`、`nixos-cli`、`nixos-apply`）継承。
 - **二層 保守 prompt**：`maintenance-workflow`（汎用、901）與 `maintenance-workflow-repo`（本 repo 約束、902）。判定 一言：**該規約 他 repo 亦 成立 可否？**
 
 ### 逆工程 塊
@@ -45,7 +45,7 @@ NixOS模式 全能力 上 **二 塊** 追加。
 | 実行 文件 | `$REA_BIN_PATH`（模組 `pkgs.rea` 之 `bin/rea` 輸出） |
 | 工具名 | `mcp__rea__<原名>`、**該 agent 之 scope** 登録 |
 
-REA 之 207 個（6.8.0 之 `tools/list` 実測）全部 登録、`inputSchema` **原様** 渡 —— 「JSON Schema → dsh 簡略 spec」変換 無（壊 時 正当 呼出 静 拒否 為）。
+REA 之 工具（`mcp__rea__*`；2026-10 6.8.0 之 `tools/list` 実測 207 個、現在 数 導入版 `tools/list` 従）全部 登録、`inputSchema` **原様** 渡 —— 「JSON Schema → dsh 簡略 spec」変換 無（壊 時 正当 呼出 静 拒否 為）。
 
 **為何 `@deepseek-ai/dsh-mcp-client` 不用**：初版 該 方式。2026-10-20 実 deployment 実測：預設 **eager activation**（dsh 起動 4 秒後 `rea mcp` spawn、其時 会話 一 無）、工具 登録 root scope 落（**掌灯模式 会話** 亦 207 個 背負、請求 header 31 + 207 = **238**）。「模式」 意味 乃「選択 会話 只 持」、故 本層 自前 書。
 
@@ -82,10 +82,6 @@ REA 之 207 個（6.8.0 之 `tools/list` 実測）全部 登録、`inputSchema` 
 
 ## 派生関係
 
-組合 文件 = NixOS模式 之 `plugins:` 本文 + **固定 二 塊**（保守・逆工程、注釈 含）。其 以外 差異 許 無。`develop/check-preset-derivation.py` 字節 単位 照合、`nix flake check` 組込：
-
-```python
-PATCH_FOXLI_DELTA = PATCH_MAINTENANCE_DELTA + PATCH_REA_DELTA
-```
+組合 文件 **建構期 派生**：`nixos-mode/preset.patch.yml` 之 `plugins:` 本文 + `fuli-mode/overlay.yml` 追加 **二 塊**（保守・逆工程）。`fuli-mode/preset.patch.yml` 生成物 git 置 不、`lib/apply-overlay.py` 合成。`develop/check-preset-derivation.py` `nix flake check` 内 `nixos-mode` / `news-three-elements` metadata 与 order、`nixos-mode` 内 `skills/` 副本 無 事、上流 standard plugin id drift 確認。狐莉本文 建構派生故 倉庫 逐字比較 成品 無。追加塊 変 時 `fuli-mode/overlay.yml` 只 修正（script 定数 同期 不要）。
 
 **掌灯模式 之 派生 此 非**：Kitsunome 側 在、建構期 本頁 本文 読 私有 差分 追加。其 検査 向 側 repo 持。

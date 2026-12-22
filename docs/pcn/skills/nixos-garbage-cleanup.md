@@ -16,9 +16,9 @@
 
 ## 機能
 
-- **先読取専用棚卸**：`df`/`du`、journal 用量、Nix store closure 与世代、`nix-collect-garbage --dry-run`、回収箱、cache、download、生成物
+- **先読取専用棚卸**：`df`/`du`、journal 用量、Nix store closure 与世代、回収箱、cache、download、生成物
 - **重要操作前必交互式質問**：`ask_user_question` 多選清掃範囲（路・推定解放量・risk），次列実路/命令再確認；未選一律不動
-- **dey-run 予演模式**：只棚卸・選択肢・推定解放量，不実行削除、vacuum、GC 或任何変更
+- **dey-run 予演模式**：只棚卸・選択肢・推定解放量，不実行削除、vacuum、GC 或任何変更（`nix-collect-garbage --dry-run` 亦 厳密 只読取 非、予演 禁止）
 - **安全境界**：予期根目録内的路検証、不追 symlink、不削除 source/材料/未選；明記 Nix 罠（`nix store optimise` 只重複排除；`nixos generation delete --all -y` 失 rollback 点、要 root、不 GC 不解放空間）
 - **詳細報告**：前後 `df`/inode、逐項清理前/解放/結果/検証、保留与未選、risk 与失敗、命令与 exit code、後続建議
 

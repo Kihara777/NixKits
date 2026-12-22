@@ -27,7 +27,7 @@
 - The two-stage hash ( `lib.fakeHash` → read `got:` → backfill → **build again to accept** )
 - Generating a vendored lock (npm; `--legacy-peer-deps` is the trap)
 - When a wrapper is needed
-- This repository's conventions (`__structuredAttrs` conflicts with cross-compilation) and six measured traps
+- This repository's conventions (`__structuredAttrs` conflicts with cross-compilation / autoPatchelfHook exceptions) and seven measured traps
 
 ## Does not cover
 

@@ -27,7 +27,7 @@
 - hash 二段階（`lib.fakeHash` → `got:` 読 → 埋 → **再 build 受入**）
 - vendored lock 生成（npm、`--legacy-peer-deps` 罠）
 - wrapper 必要時
-- 本 repo 約束（`__structuredAttrs` 與 交叉編訳 衝突）與 実測 罠 六件
+- 本 repo 約束（`__structuredAttrs` 與 交叉編訳/autoPatchelfHook 例外）與 実測 罠 七件
 
 ## 範囲外
 

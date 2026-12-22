@@ -2,7 +2,7 @@
 
 [中文](../../zh/modes/nixos.md) | [English](../../en/modes/nixos.md) | [日本語](../../ja/modes/nixos.md)  | 偽中国語
 
-> 創造模式基盤之 NixOS 専用代理：session 初期化時宿主検証（非 NixOS 全実行拒否）、`nixos_shell` / `nixos_cli` 與 NixOS 効率開発 prompt 読込。
+> 創造模式基盤之 NixOS 専用代理：session 初期化時宿主検証（非 NixOS 全実行拒否）、`nixos_shell` / `nixos_cli` / `nixos_apply`、内嵌工具適応技能 與 NixOS 効率開発 prompt 読込。
 
 ## 基本情報
 
@@ -17,10 +17,10 @@
 ## 動作
 
 - **宿主検証**：`nixos-gate` apply 時 `/etc/NIXOS` 與 `/etc/os-release` 読取；非 NixOS 則全実行拒否工具 guard 登録、拒否 prompt 節（他模式切替要求）注入——NixOS 未導入機器 安全掛載可能。
-- **工具**：`nixos_shell`（PATH 注入 / `nix shell` 工具引導 / sudo 守護路由）與 `nixos_cli`（読取専用診断：capabilities / system-status / generations / journal / audit-store-paths）。
+- **工具**：`nixos_shell`（PATH 注入 / `nix shell` 工具引導 / sudo 守護路由）、`nixos_cli`（読取専用診断：capabilities / system-status / generations / journal / audit-store-paths / apply-status）、`nixos_apply`（二段階設定適用：`stage=build` 同期検証、`stage=switch` 瞬時単元内 detach 活性化）。
 - **prompt**：NixOS 効率開発指南（宣言式系統之本質、包管理、路徑罠）。
-- **技能**（6 個）：`cordis-plugin-development`、`editing-cordis-compositions` 上流 `@deepseek-ai/dsh-agent-preset` 與 共 配布（預設 上流 其 直接 mount、自前 副本 持 不）。加、倉庫 `skills/` 樹 自 建構期 subset `skills-nixos/` 経由 登録 的 `nixos-modern-cli`、`recover-nixos-config`、`nixos-specialisation-tuning`、`agent-self-maintenance`。
-- **組合**：創造模式完全工具面 + `persona` 行（`prefix` 限定 設定、`complete` **未設定**、故 実行時 context 依然 連結）+ `nixos-gate` + `nixos-shell` 二行。
+- **技能**（10 個）：上流 `@deepseek-ai/dsh-agent-preset` 共 配布 之 `cordis-plugin-development`、`editing-cordis-compositions`（預設 上流 其 直接 mount、自前 副本 持 不）；倉庫 `skills/` 樹 自 建構期 subset `skills-nixos/` 経由 登録 之 5 個汎用技能 `nixos-modern-cli`、`recover-nixos-config`、`nixos-specialisation-tuning`、`nixos-garbage-cleanup`、`agent-self-maintenance`；及 3 個内嵌工具適応技能 `nixos-shell`、`nixos-cli`、`nixos-apply`（`nixos-tool-skills` 行 登録）。
+- **組合**：創造模式完全工具面 + `persona` 行（`prefix` 限定 設定、`complete` **未設定**、故 実行時 context 依然 連結）+ `nixos-gate` + `nixos-shell` + `nixos-tool-skills` 三行。
 
 ## persona 行（預設身份）
 

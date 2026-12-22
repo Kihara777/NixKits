@@ -71,8 +71,8 @@ NixKits 特有环节。
    ——**漏掉这一步，这类更新就彻底无人过问**。这条对本仓的**任何经手人都成立**：
    维护者的例行检查、贡献者提交 CI 相关 PR 前的核对、以及评估接手成本的人，
    都只能靠主动跑这一条命令。
-2. **改之前先看引用分布**：`build-package.yml` 是**可复用 workflow**，被 31 个
-   `build-*.yml` 引用。若某 action 只在它里面出现，**只需改那一处**。
+2. **改之前先看引用分布**：`build-package.yml` 是**可复用 workflow**，被全部
+   `build-*.yml` 引用（当前 54 个，`ls .github/workflows/build-*.yml | wc -l`）。若某 action 只在它里面出现，**只需改那一处**。
 3. **推 workflow 改动要用仓库所有者账号**（2026-10-05 实测）：本机 `gh` 里有两个账号，
    默认那个（`GrG41`）的 OAuth 令牌**没有 `workflow` 权限**，改 `.github/workflows/`
    下任何文件都会被拒：
@@ -161,14 +161,12 @@ gh run list --limit 40 --json name,conclusion --jq '[.[]|.conclusion]|group_by(.
 
 | 文件 | 角色 |
 |---|---|
-| `check.yml` | 每次 push / PR 跑 `nix flake check`（七项自检） |
+| `check.yml` | 每次 push / PR 跑 `nix flake check`（当前 13 项自检，见 `flake.nix` / `AGENTS.md`） |
 | `build-package.yml` | **可复用** workflow：构建 + `cachix-action` 推送 |
 | `build-<包>-<架构>.yml` | 每个包每架构一个，调用上面那个可复用 workflow |
 | `ci-summary.yml` | 渲染徽章（`gh-pages/ci-status.json`），push / 每小时 / 手动触发 |
 
-**一次 push 触发约 34 个 workflow**，每个都要解析 flake 输入。其中浮动输入
-`llama-cpp-ver`（普通 URL 输入，指向 `api.github.com/.../releases/latest`）**曾经**
-每个 workflow 各打一次**未认证**请求，共享 runner IP 的 60 次/小时额度用尽即 403。
+**一次 push 触发全部包构建 workflow（当前 54 个 `build-*.yml`）加上 `check.yml` / `ci-summary.yml`**，每个都要解析 flake 输入。历史上浮动输入 `llama-cpp-ver`（普通 URL 输入，指向 `api.github.com/.../releases/latest`）曾让每个 workflow 各打一次**未认证**请求，共享 runner IP 的 60 次/小时额度用尽即 403。
 
 > **2026-10-05 更正（实测，不是推测）**：`access-tokens` **不覆盖这类 fetch**，
 > 所以「双 host」那条治不了它。判据：给 `api.github.com` 配一个**假 token**，
@@ -177,17 +175,17 @@ gh run list --limit 40 --json name,conclusion --jq '[.[]|.conclusion]|group_by(.
 > 同样不附加。（`access-tokens` 仍对 **`github:` 取源**有效——nixpkgs /
 > flake-utils / 交叉路径的 `builtins.getFlake github:…`——那部分保留。）
 >
-> **现行处置已在仓库里**（`build-package.yml` + `check.yml` 各一步）：
-> 先用 `gh api`（**认证**，5000 次/小时）取回同一份 JSON，再以
-> `--override-input llama-cpp-ver path:<json>` 作为本地输入喂给 Nix。
-> 语义不变——overlay 只读 `json.tag_name`；取不到或字段缺失即**显式失败**。
-> 看到 403 记录时先确认这两步还在（被删掉就会退回到未认证路径）。
+> **现行处置（2026-10-21 起）**：`llama-cpp-ver` 及 `llama-cpp-rocm` 已迁到
+> `impure` 分支；`check.yml` 与 `build-package.yml` 不再有认证取回 JSON 或
+> `--override-input` 两步，CI **只用提交的 `flake.lock`**，`access-tokens` 只剩
+> `github.com`（管 `github:` 取源）。历史 403 记录见下表；若将来在 workflow 里
+> 看到旧步骤残留，按 `AGENTS.md`「CI」一节删除并同步文档。
 
 ### 本仓实测过的失败形态
 
 | 形态 | 实测记录 | 性质与处置 |
 |---|---|---|
-| `llama-cpp-ver` 403 限流 | 两次实测：`Build ruyi-beta (x86_64)` 2026-10-02（IP 68.220.61.199）、`Build kitsfmt (x86_64)` 2026-10-04（IP 64.236.142.132）；响应体均为 `API rate limit exceeded for <ip>`；**重跑即绿**（换 runner IP） | **偶发但成因结构性**：未认证请求 + 共享 IP 额度。**已根治**（认证取回 + 覆盖，见上）。仍见到时先按 `gh run rerun --failed` 处置，再查那两步是否还在 |
+| `llama-cpp-ver` 403 限流（历史） | 两次实测：`Build ruyi-beta (x86_64)` 2026-10-02（IP 68.220.61.199）、`Build kitsfmt (x86_64)` 2026-10-04（IP 64.236.142.132）；响应体均为 `API rate limit exceeded for <ip>`；重跑即绿（换 runner IP） | 历史成因：未认证请求 + 共享 IP 额度；2026-10-21 输入迁往 `impure` 分支后本仓不再有这类未认证请求 |
 | codewhale-riscv64 hash | 用 `nix-prefetch-url` 取 archive tarball 的 hash 充当 `fetchFromGitHub` 的 hash → **连续失败**（两者算法不同） | **真失败**：改用构建报错里的 `got:` 值 |
 | blender-mcp 取源 403 | `/archive/<rev>.tar.gz` 对全部 tag 403，`/api/v1/repos/.../archive/...` 200 | **真失败**：改 `fetchzip` 指向 API 端点 + `stripRoot = true` |
 | 「绿但全是缓存」 | 改完取源方式后，CI 仍可能通篇 `copying path … from cache` | **可疑**：必须**确认走了 fetch 阶段**，否则那次绿没有验证力 |
@@ -266,7 +264,7 @@ for lang in zh en ja pcn; do
 done
 ```
 
-同时更新 `README.md` 及 `docs/*/README.md` 中的版本表（四语同步）。
+同时更新根 `README.md` 及 `docs/README.{en,ja,pcn}.md` 中的版本表（四语同步）。
 
 > `pcn`（偽中国語）的翻译规则见 `translate-pseudocn` 技能：**必须剥离全部
 > 假名**。`check-maintenance-log` / `check-doc-links` 会拦截残留假名。
@@ -278,14 +276,15 @@ done
 版本升级后插件可能增删。提取并写入 4 语言文档的「插件清单」章节：
 
 ```bash
+# 用已安装/已构建的 dsh 生成默认配置（只读），输出即 id -> name 清单
 DSH=$(nix build .#dsh --print-out-paths --no-link)
-LIST=$(for f in "$DSH/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/"dsh-*/cordis.patch.yml; do
-  awk '/^    - id: /{id=$3} /^      name: /{name=$2; gsub(/[.,\047]/, "", name); print id" -> "name}' "$f"
-done | sort -u)
+"$DSH/bin/dsh" --profile web --dump-default-config
 ```
 
 将提取的 `id -> name` 列表替换文档中「插件清单」代码块的内容
 （标题保留各语言本地化，清单正文 id/name 跨语言一致）。
+**stable 与 alpha 通道的清单不同**（2026-12-21 实测：stable 0.2.2-rc.5 约 202 条、
+alpha 0.3.0-rc.4 约 232 条），必须用当前所装那个通道的产物分别生成/核对，不要拿一份套两边。
 
 ### ⚠️ 插件改名/删除会**真的坏掉**预设（不只是文档问题）
 
@@ -309,9 +308,14 @@ done | sort -u)
    的 `text` 改成必填 `prefix`，行扫描全绿而预设在建会话时死）。
    `dsh-preset-mount-probe.sh`（`--self-test` 会塞一份故意坏掉的夹具做反证）。
 
-> ⚠️ **预设是 seed-once 播种的**（`modules/dsh.nix`：`if [ ! -e … ]`，并刻意
-> `chmod -R u+w` 尊重用户那一份）：修预设要修**两处**——包内源（管新机器与新 home）
-> 与已部署的 `$DSH_HOME/.agent-presets/<id>`（管现在这台）。只修一处＝半个修复。
+> ⚠️ **dsh 0.2.0+ 预设不是 seed-once 目录**：预设是 profile 的
+> `cordis.patch.yml` 里的 `@deepseek-ai/dsh-agent-preset` 行，正文来自包内
+> `preset.patch.yml`（stable 通道取钉住 rev，alpha 跟 HEAD，由 `modules/dsh.nix` 逐字并入）。
+> 改预设只需改包内源 → 重新构建/切换 → preStart 刷新 profile → `systemctl daemon-reload`
+> 后 restart dsh；核对时看**单元 pre-start 脚本引用的 store 路径**，不要比对
+> `$DSH_HOME/profiles/<profile>/cordis.patch.yml` 的内容（dsh 启动时会重写它）。
+> 仅 `news-three-elements` 的内容目录由 preStart 组装到
+> `$DSH_HOME/.agent-presets/news-three-elements/`。
 
 > 判据自身的方法论（为什么判据必须先能失败）已上移通用技能第 7 步自检**第 9 问**。
 
@@ -330,7 +334,7 @@ done | sort -u)
 ## 第 8.5 步：上游收录后的退役（本仓的常规收尾）
 
 某个包被上游 nixpkgs 收录后，本仓应当退役自建版本。判据与步骤都已实测
-（mcp-searxng 成功；obs-bilibili-stream 同形状，但因通道未推进而回退）。
+（mcp-searxng 成功；obs-bilibili-stream 的 PR #574725 已合并，本仓于 2026-10-21 标记废弃并退役，见 `docs/zh/obs-bilibili-stream.md`）。
 
 ### 判据：**`nixos-unstable` 上有它**，不是「master 上有」
 
@@ -388,12 +392,12 @@ gh api "repos/NixOS/nixpkgs/contents/pkgs/by-name/<首两字母>/<包名>/packag
 通用排除规则之外，本仓库还有：
 
 - **浮动输入已不存在**（2026-10-21 起）：`llama-cpp-rocm`、它的 overlay/模块与
-  `llama-cpp-ver` 都迁到了 **`impure` 分支**（orphan、只装这一个包、**不提交 lock**）。
-  所以本仓 `flake.lock` **提交**、第 4 步的 flake.lock 前置检测走「情况 3：随 hash
-  一并提交」那一支。要升 llama.cpp 时改的是 `/etc/nixos` 的 `nixkits-impure` input，
-  不在本仓。
-- **`godot-ai`**：受上游依赖限制，无独立构建 workflow（详见 AGENTS.md）。
+  `llama-cpp-ver` 都迁到了 `impure` 分支（orphan、只装这一个包、**不提交 lock**）；
+  本仓 `flake.lock` **提交**，第 4 步的 flake.lock 前置检测走 `builders.md` 的「提交要求
+  （lock 已提交的仓库）」——随 hash 一并提交。`/etc/nixos` 也已不再有 `nixkits-impure` input
+  （llama-cpp 相关包现随 nixpkgs）。
 - **`codewhale-src`**：不是独立包，而是 `codewhale.nix` 在 riscv64 上的源构建分支。
+- `godot-ai` 已于 2026-10-26 补上 x86_64 / aarch64 构建 workflow，不再属于无独立 workflow 的例外（见 `AGENTS.md` CI 节）。
 
 ## NixKits 历史事故教训
 
@@ -492,7 +496,7 @@ godot-ai 4.x 启动时校验运行时包的精确版本，不匹配即拒绝启�
 
 | overlay | 作用 |
 |---|---|
-| `overlays/fastmcp.nix` | fastmcp / fastmcp-slim 抬到上游要求（4.0.5）；4.0.5 的 fastmcp 本体是空壳发行版，代码全在 slim |
+| `overlays/fastmcp.nix` | fastmcp / fastmcp-slim 抬到上游要求（当前版本见 `docs/zh/godot-ai.md`；本行是 4.0 时代记录：当时 4.0.5，fastmcp 本体是空壳发行版，代码全在 slim） |
 | `overlays/godot-ai-v4-deps.nix` | anyio / httpx2 / httpcore2 / mcp / **mcp-types（nixpkgs 无此包，源内新建定义）** / pydantic(+core) / starlette / uvicorn / websockets 抬到上游要求 |
 
 > ⚠️ **两处必须同步**：`flake.nix` 的 `godotPkgs` 与 `overlays/default.nix` 的
@@ -536,43 +540,43 @@ godot-ai 4.x 启动时校验运行时包的精确版本，不匹配即拒绝启�
 dsh tarball **不含** lock，需自行生成。踩到的坑：用
 `npm install --package-lock-only --legacy-peer-deps` 生成的 lock **不含
 `"peer": true` 条目**，构建报 `ENOTCACHED`。**去掉该 flag** 后 npm 才写入
-peer 条目（与仓库既有可工作的 `dsh-package-lock.json` 结构一致，均为 24 条）。
+peer 条目（与仓库既有可工作的 `dsh-package-lock.json` 结构一致；具体 `peer` 条目数随版本变化，
+用 `grep -c '"peer": true'` 核对当前 lock，不要写死数字）。
 详见通用技能 npm 节的「vendored lock 必须包含 peer 依赖条目」。
 
 ## 第 6 步补充：本地构建与切换（本机消费方）
 
-本仓是 `/etc/nixos` 的 flake input（`nixkits.url = "github:Kihara777/NixKits"`）——
-**推送不等于生效**：系统上跑的是 `/etc/nixos/flake.lock` 里锁的那个 rev。
-在线更新完成后，必须**本地构建并切换**，否则系统还是旧版本。
+本仓是 `/etc/nixos` 的 flake input。**当前本机状态（2026-12-22）**：
+`/etc/nixos/flake.nix` 的 `nixkits.url` 是临时的 `git+file:///home/kix/NixKits`
+（2026-11-27 因 GitHub token 缺 `workflow` scope 而临时切换；换回步骤见 `/etc/nixos` 注释）。
+**消费方始终是 `/etc/nixos/flake.lock` 锁的那个 rev**；在线更新后必须本地构建并切换，否则系统还是旧版本。
 
 ### 流程（在线之后）
 
-1. **在线侧**：按上文更新 nixpkgs（flake.lock）+ 包版本，推送；
+1. **在线侧**：按上文更新 nixpkgs（flake.lock）+ 包版本，推送（若用 `git+file` 则先本地提交）；
 2. **本地侧**（在 `/etc/nixos`）：
 
    ```bash
    nix flake update nixkits        # 只更新 nixkits input，不动其他
-   sudo nixos-rebuild switch        # 构建 + 切换
+   # 在 DSH NixOS 模式：nixos_apply(stage="build") 通过后 nixos_apply(stage="switch", justification="...")
+   # 通用环境：sudo nixos apply -y /etc/nixos（旧实现：sudo nixos-rebuild switch）
    ```
 
-3. **切换后核对**：`command -v <pkg>` 与 `<pkg> --version` 和仓库声明的一致；
-4. **失败处置**：rebuild 失败时系统**停留在上一代际**——修配置后重试，不要忽略失败继续。
+3. **插件/预设更新后**：`systemctl daemon-reload` → `systemctl restart dsh`（`nixos apply` 不重启 dsh；核对 `ExecStartPre` 引用的 store 路径，不要比对 profile 里的 `cordis.patch.yml` 内容）；
+4. **切换后核对**：`command -v <pkg>` 与 `<pkg> --version` 和仓库声明一致；DSH 内用 `nixos_cli op=generations` / `op=apply-status`、`op=journal` 核对结局，不要只看返回 0；
+5. **失败处置**：构建失败时系统**停留在上一代际**——修配置后重试，不要忽略失败继续。
 
-### 判据：核对「实际版本」，不是「rebuild 返回 0」
+### 判据：核对「实际版本」，不是「返回 0」
 
 **忘了 `nix flake update nixkits` 时 rebuild 照样成功**——系统切换了，但 input 还是旧 rev，
-跑的还是旧版。判据必须落在：
+跑的还是旧版。判据必须落在 `<pkg> --version`（和仓库声明一致）与 `nixos_cli op=generations`
+（DSH 内）上；`nixos_apply` 则必须读 `apply-status` 到 `exit=0`。
 
-```bash
-nixos-rebuild switch && <pkg> --version    # 版本要对上仓库声明
-```
+### 陷阱
 
-### 两个陷阱
-
-1. **`nixkits-impure` 是另一个 input**：`llama-cpp-*` 在它上面，
-   更新它要单独 `nix flake update nixkits-impure`——两个 input 的 rev 可以不同步。
-2. **本机 `binfmt` 比 CI 宽松**（见上文「本机的构建条件」）：本地构建绿**不证明** CI 绿，
+1. **本机 `binfmt` 比 CI 宽松**（见上文「本机的构建条件」）：本地构建绿**不证明** CI 绿，
    反之亦然。跨架构包两边都要看。
+2. **`/etc/nixos` 是本地 git 仓库（无远端）**：更新/部署后要把 `flake.lock`（及必要的修改）`git commit`，否则下次「改了没提交」与「没改」无法区分；不要 `git add -A` 把无关文件卷进来。本地 `git+file` 输入只读**已提交**的文件，未提交的改动不会进构建。
 
 ### 若 `/etc/nixos` 是 git 仓库（本机就是）
 
@@ -585,7 +589,7 @@ nixos-rebuild switch && <pkg> --version    # 版本要对上仓库声明
 ```bash
 cd /etc/nixos
 nix flake update nixkits
-sudo nixos-rebuild switch
+# 按环境部署：DSH 内 nixos_apply(build → switch) / 通用 sudo nixos apply -y /etc/nixos
 git add flake.lock && git commit -m "chore(flake): update nixkits <old> -> <new>"
 ```
 
@@ -619,8 +623,8 @@ was already loaded or has a fragment file.
 2. 不在 → **直接重跑 `nixos-rebuild switch`**，不要重跑整个构建链；
 3. 重跑后核对 `/run/current-system` 与 rebuild 输出的 store 路径一致，再验证 `<pkg> --version`。
 
-**判据**：`nixos-rebuild switch` 的退出码**不证明激活完成**——要看 journal 里有没有
-`finished switching to system configuration`。缺这一句 = 没切完。
+**判据**：`nixos-rebuild switch`（或 `nixos apply`）的退出码**不证明激活完成**——要看 journal 里有没有
+`finished switching to system configuration`（或 DSH 内的 `nixos_cli op=apply-status` 读到 `done … exit=0`）。缺这一句/状态 = 没切完。
 
 ## 第 9 步补充：本仓的子项目引用关系
 
@@ -629,12 +633,16 @@ was already loaded or has a fragment file.
 
 | 包 | 引用的子仓 | 引用方式 | 子仓构建体系 | 可链式 |
 |---|---|---|---|---|
-| `dsh-api-balance` | `Kihara777/dsh-api-balance` | `fetchFromGitHub` 固定 `rev`（**不是** flake input） | 纯 JS npm 包（`package.json`，无 build script） | ✅ |
+| `dsh-api-balance` | `Kihara777/dsh-api-balance` | `fetchFromGitHub` 固定 `rev` | 纯 JS npm 包（`package.json`，无 build script） | ✅ |
+| `dsh-gemini-api` | `Kihara777/dsh-gemini-api` | `fetchFromGitHub` 固定 `rev` | 纯 JS 插件包（见包定义） | ✅ |
+| `dsh-webauthn-host` | `Kihara777/dsh-webauthn-host` | `fetchFromGitHub` 固定 `rev` | 按包定义 | ✅ |
+| `dsh-ajar-plugin` | `Kihara777/dsh-ajar-seam`、`Kihara777/dsh-ajar-hatch` | 两处 `fetchFromGitHub` 固定 `rev` | 按包定义 | ✅ |
 | `dsh-preset-news-three-elements` | 无（源码在本仓 `packages/dsh-preset-news-three-elements/`） | 自建包 | — | — |
 | `dsh-nixos-shell` | 无（源码在本仓 `packages/dsh-nixos-shell/`） | 自建包 | — | — |
 
 **判据**：`grep -rn 'owner = "Kihara777"' packages/*.nix` 是本仓的完整答案——
-目前只有 `dsh-api-balance.nix` 一处。
+当前命中 `dsh-api-balance.nix`、`dsh-gemini-api.nix`、`dsh-webauthn-host.nix`、
+`dsh-ajar-plugin.nix`（两个子仓）共 4 个包文件；新增/退役子仓时同步此表与判据。
 
 ### 为什么本仓的子仓链必然是单层
 

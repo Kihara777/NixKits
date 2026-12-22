@@ -81,23 +81,24 @@ dsh 0.2.0 起 Agent 预设只有一种格式：profile 用户 patch 层
 `agent.cordis.yml` **已从 HEAD 删除**——两套格式不并存于 HEAD，只在「取用点」分叉：
 
 - **stable 通道**（`pkgs.dsh`，npm `latest`）的预设内容取
-  `packages/dsh-nixos-shell-stable.nix` 钉住的 rev（那个 rev 同时带着旧格式）；
+  `packages/dsh-nixos-shell-stable.nix` 钉住的 rev（当前 `1e85409`，已是 patch 新格式；
+  0.1.x 目录式旧副本已在 2026-10-02 移除，需要旧格式时按 `0175f85` 这个历史 rev 自行取用）；
 - **alpha 通道**（`pkgs.dsh-alpha`，npm `next`）的预设内容跟仓库 HEAD。
 - `modules/dsh.nix` 按 dsh 包自己声明的 `passthru.dshChannel` 二选一，
   并把它读到的 `preset.patch.yml` **逐字**并进生成的 cordis.patch.yml。
 
-`packages/dsh-nixos-shell/presets/` 下的两个预设（NixOS模式 → 狐莉模式）是**派生关系**，
-不是两份独立配置：
+`packages/dsh-nixos-shell/presets/` 下保存的是**源 + 差异**，不是两份成品（2026-11-09 起）：
 
-- **狐莉模式必须完整派生自 NixOS模式**：`fuli-mode/preset.patch.yml` 的
-  `plugins:` 正文（该行之后到文件末尾）= `nixos-mode/preset.patch.yml` 的同段 + 固定的
-  追加块——**维护块**（`maintenance-skills` 行）与**逆向块**（`rea-mcp` 行），连注释一起，
-  除此之外不得有任何差异。文件头里的
-  `id` / `name` / `description` / `order` 是各自的元数据，不参与字节派生
-  （由脚本按 `preset.yml` 与常量核对）。
+- **NixOS模式** = `nixos-mode/preset.patch.yml`（唯一手写正文） + `preset.yml` 元数据。
+- **狐莉模式** = `nixos-mode` + `fuli-mode/overlay.yml` 在构建期由
+  `packages/dsh-nixos-shell.nix` 的 `presetsDerived` / `lib/apply-overlay.py` 派生
+  （`meta` + 固定追加块：**维护块** `maintenance-skills`、**逆向块** `rea-mcp`）；
+  **成品不入 git**——仓库里没有 `fuli-mode/preset.patch.yml`。改 NixOS模式会自动传给狐莉模式；
+  只有狐莉专属追加块才改 `fuli-mode/overlay.yml`，不再有「镜像 nixos-mode 整段」的要求。
 - **派生链只有一段**（2026-10-21 起）：原来的维护模式与逆向模式各自都是「NixOS + 一块」，
   分开放意味着下游要派生两次、技能清单要维护两份，而掌灯那份清单**没有任何判据在看**。
-  合并成狐莉模式后下游只读这一份：掌灯模式（在 Kitsunome，私有）派生自它，**原样继承逆向块**。
+  合并成狐莉模式后下游只读这一份：掌灯模式（在 Kitsunome，私有）在构建期读本仓狐莉正文再拼
+  私有追加块，**原样继承逆向块**。
   `rea-mcp` 行从 `REA_BIN_PATH` 取可执行文件（模块在 `presets.fuliMode = true` 时
   导出 `pkgs.rea` 的路径），所以预设正文里**不允许出现 store 路径**；反过来，
   **只开掌灯而没开 `presets.fuliMode` 的部署，那一行拿不到可执行文件路径**（模块导的环境
@@ -108,16 +109,15 @@ dsh 0.2.0 起 Agent 预设只有一种格式：profile 用户 patch 层
   `skills-nixos/`。自带副本会与上游新版**同名冲突**，而且 2026-10-02 实测到我们那份落后一整个
   格式（0.1.x 目录式 vs 0.2.0 patch/bundle，上游新版明说旧目录没人读了）。
   `develop/check-preset-derivation.py` 把「不再自带」钉成断言——副本被加回来，检查即响。
-  旧副本仍可从 stable 通道钉住的 rev 取用（0.1.x 兼容）。
-- **修改 NixOS模式后必须同步狐莉模式**：改 `nixos-mode/` 的任意文件（行、元数据、技能）后，
-  立即把相同改动镜像到 `fuli-mode/`——注意：**`plugins:` 正文里连注释也算**，
-  两边注释不一致同样判漂。派生到下游（掌灯模式）的那一份不在本仓，改了这一段要另行同步。
-- **漂移检查**：`develop/check-preset-derivation.py` 校验上述派生关系，已挂入
-  `nix flake check`（CI 每次 push 执行）；漂移时检查失败，修复后才能提交。刻意变更追加块
-  本身时，同步更新脚本内 `PATCH_MAINTENANCE_DELTA` / `PATCH_REA_DELTA` 常量。
+  旧副本/旧格式在历史 rev `0175f85`（stable 当前钉住的 `1e85409` 已不含旧副本）。
+- **漂移检查**：`develop/check-preset-derivation.py` 实际校验：`nixos-mode` 与
+  `news-three-elements` 的头部元数据与 order、`nixos-mode` 不得自带 `skills/` 副本、
+  上游 standard 插件 id 快照与当前安装是否漂移。狐莉模式正文是构建期派生的，仓库里没有可比成品；
+  `check-preset-bundle.py` 只核对 `news-three-elements` 的 bundled 快照。
+  改追加块只改 `fuli-mode/overlay.yml`，不再需要同步脚本内常量。
 - **`order` 必须在 roster 里唯一**：内置预设占 1–4；NixKits 的 nixos / fuli 取 10 / 11；
-  独立包 news-three-elements 取 13；私有仓（Kitsunome）的掌灯模式取 12、Ocean Spiral 取 14
-  （原逆向模式占的 15 已空出）。新增预设前先看这几个占用。
+  独立包 news-three-elements 取 13；私有仓（Kitsunome）的掌灯模式取 12；
+  Ocean Spiral 已归档（14 空出，原逆向模式占的 15 也已空出）。新增预设前先看这几个占用。
 - **回车键行为**：会话内的「回车换行 + Shift+回车发送」交换行为由 dsh-api-balance 客户端插件的「⚙ 设置 → 界面」开关实现（全局生效、浏览器 localStorage 持久化，默认开启；DSH 原生为回车发送）；预设组合文件本身不含该逻辑，无需在预设间同步。
 
 ### 文档
@@ -145,16 +145,22 @@ dsh 0.2.0 起 Agent 预设只有一种格式：profile 用户 patch 层
 - **技能目录结构**：`skills/<name>/SKILL.md` + 可选配套文件（`dictionary.md`、`templates.md`）。
 - **SKILL.md 保持聚焦**：仅包含 AI 执行所需的最小上下文。词典、模板、检查清单等独立数据拆为配套文件；纯执行流程不强制拆分，允许适当长度。
 - **自动发现契约**：`translate-*` 类技能通过 frontmatter 中的 `language_code`、`display_name`、`base_language` 被 `write-project-docs` 自动发现。
-- **dsh 不是技能安装目标**：`nixkits-skills` 仅安装到 opencode/codewhale/codex/openclaw/agents；dsh 的 NixOS 场景能力由 `dsh-nixos-shell` 插件提供（`nixos_shell` 执行器 + `nixos_cli` 诊断）。技能内容保留在 `skills/` 作为其他助手的安装源。
+- **dsh 不是技能安装目标**：`nixkits-skills` 仅安装到 opencode/codewhale/codex/openclaw/agents；dsh 的 NixOS 场景能力由 `dsh-nixos-shell` 插件提供：自有工具 `nixos_shell` / `nixos_cli` / `nixos_apply`，并通过 `packages/dsh-nixos-shell/tool-skills/` + `lib/tool-skills.js` 为**每个自有工具**内嵌一份工具适配层技能（`nixos-shell`、`nixos-cli`、`nixos-apply`，挂载在 nixos-mode 预设，狐莉/掌灯继承）。泛用技能本体（`skills/`）照常分发，也作为其他助手的安装源；两者是「泛用本体 + 工具适配层」关系。
 
 ## 本机部署
 
-维护者本机通过 **GitHub 引用**本仓库（`/etc/nixos/flake.nix`：`nixkits.url = "github:Kihara777/NixKits"`；**曾是 `path:` 输入，2026-09-28 核实已改**）：
+维护者本机**当前（2026-12-22）**在 `/etc/nixos/flake.nix` 使用**本地 git+file 引用**：
 
-- **仓库变更后必须「先推送、再重锁」**：机器消费的是 GitHub 上的 rev，**本地提交不推送，重锁就锁不到它**——届时 `nixos apply` 看起来成功、实际没带上你的改动。推送后才执行 `nix flake lock --update-input nixkits /etc/nixos` 并清 eval 缓存。
-  > **2026-10-21 起这一条不再成立（这是搬走浮动输入的直接收益）**：本仓提交了 `flake.lock` 且不再含浮动输入，`--update-input nixkits` **只把 nixkits 的 rev 前移**，不会再顺带拖动 `nixkits/nixpkgs` 与 llama.cpp 版本（2026-09-28 那次「为修一行预设把 llama.cpp 0.4.1→0.5.0 拉进来」不会再发生）。
-  > 要升级 llama.cpp 时**单独**做：`nix flake lock --update-input nixkits-impure /etc/nixos`，并单独验证（本机统一内存调优见 `nixos-specialisation-tuning`）。
-- **部署命令**：`nixos apply -y /etc/nixos`（nixos 0.16.1 无 `rebuild` 子命令）。
+```nix
+nixkits.url = "git+file:///home/kix/NixKits";
+```
+
+这是 2026-11-27 因 GitHub token 缺 `workflow` scope 而临时切换的（`/etc/nixos` 注释记有换回步骤）；正常/可复现状态应为 GitHub 引用 `github:Kihara777/NixKits`。换回只需改回该行并 `nix flake update nixkits`。
+
+- **若用 GitHub 引用**：先推送、再 `nix flake update nixkits`（本地提交不推就锁不到）。
+- **若用本地 git+file（当前）**：先 `git commit`（只读已提交的跟踪文件；未提交改动不会进构建），再 `nix flake update nixkits`；不需要 push。
+- **2026-10-21 起**：本仓已提交 `flake.lock`，`nix flake update nixkits` 只前移 nixkits rev，不会再顺带拖动 nixpkgs。`llama-cpp-rocm` 的 impure 通道已不在 `/etc/nixos` 输入中（2026-10-28 移除），不要再用 `nixkits-impure` / `nix flake lock --update-input` 旧流程。
+- **部署命令**：`nixos apply -y /etc/nixos`（nixos 0.16.1 无 `rebuild` 子命令）；DSH NixOS 模式用 `nixos_apply` 两阶段（`stage=build` 通过才 `stage=switch`）。
 - **预设／插件包更新后：先 `systemctl daemon-reload`，再 `systemctl restart dsh`**。`nixos apply` 不重启 dsh（稳定挂载点），而单跑 restart 有时仍执行**上一代**的 pre-start 脚本——它才是把 `cordis.patch.yml` 拷进 `$DSH_HOME` 的那一步，预设根就写在那份文件里，症状为「服务确实重启了、预设还是旧的」。重启后要核对的是**单元引用**，不是文件内容：
 
   ```bash
@@ -205,7 +211,9 @@ dsh 0.2.0 起 Agent 预设只有一种格式：profile 用户 patch 层
 
    > **本地钩子是「追加」，CI 是「兜底」。** `develop/install-hooks.sh` 把
    > `core.hooksPath` 指向 `.githooks/`，推之前跑 `develop/precheck.sh`——它对着
-   > **要推的那棵树**（临时 worktree）跑全部 **13 项**，约 20 秒。它的唯一增量价值是
+   > **要推的那棵树**（临时 worktree）跑全部 **13 项 self-checks**；precheck 实际拆成
+   > **14 跑**（10 个 python `check-*.py` + 3 个 node 测试 + `module-eval`，其中
+   > `tool-skills-tests` 与 `maintenance-skills-tests` 在 flake 里同属一个 check）。它的唯一增量价值是
    > 把「推之前忘了跑检查」这类**流程失误**挡在本地：2026-10-22/23 连续两次
    > （ja 摘要标记写成 `**摘要**`、pcn 混进假名）都是 CI 先发现的。
    > **兜底永远是 CI**：它不依赖本地是否装过钩子，也不依赖本地 python/node/nix 齐不齐。
@@ -280,13 +288,14 @@ dsh 0.2.0 起 Agent 预设只有一种格式：profile 用户 patch 层
 ### `nix flake check` 的 13 项自检
 
 仓库的**自检契约**——任一项失败即阻断提交。10 项由 `develop/check-*.py` 实现，
-`news-mode-tests` 与 `maintenance-skills-tests` 为 node 行为测试（`node --test`），
-`module-eval` 由 `flake.nix` 内的 Nix 求值实现：
+`news-mode-tests` 与 `maintenance-skills-tests` 为 node 行为测试（测试用 `node:test` 编写，
+执行时直接 `node <file>`；其中 `maintenance-skills-tests` 依次运行
+`maintenance-skills.test.mjs` 与 `tool-skills.test.mjs`），`module-eval` 由 `flake.nix` 内的 Nix 求值实现：
 
 | 检查 | 脚本 | 校验内容 |
 |------|------|---------|
-| `preset-derivation` | `develop/check-preset-derivation.py` | 狐莉模式**完整派生**自 NixOS模式（末尾恰好追加固定块：维护块 + 逆向块，`PATCH_MAINTENANCE_DELTA` + `PATCH_REA_DELTA`） |
-| `preset-bundle` | `develop/check-preset-bundle.py` | 包内技能快照与仓库 `skills/` 树**逐字节一致** |
+| `preset-derivation` | `develop/check-preset-derivation.py` | `nixos-mode` / `news-three-elements` 头部元数据与 order 自洽、`nixos-mode` 不带 `skills/` 副本、上游 standard 插件 id 快照与当前安装一致（狐莉正文是构建期由 `overlay.yml` 派生，仓库无可比成品） |
+| `preset-bundle` | `develop/check-preset-bundle.py` | `news-three-elements` 的包内技能快照与仓库 `skills/news-three-elements/` **逐字节一致** |
 | `workflow-coverage` | `develop/check-workflows.py` | 每个包都有 `build-<包>-<架构>.yml`（例外须在脚本内登记；**文件名必须以 `.yml` 结尾**——2026-10-05 写反证用例时发现，只判前缀会把 `build-x-….yml.disabled` 这种「禁用了但文件还在」也算成覆盖） |
 | `doc-links` | `develop/check-doc-links.py` | 文档相对链接可达 + 语言切换器四语齐全（**`docs/` 下必须存在，且在全文里查找**；其余文件只看文件头） |
 | `doc-versions` | `develop/check-doc-versions.py` | `docs/<lang>/<pkg>.md` 的版本行与包定义一致（含多通道表；例外在 `EXEMPT` 登记） |
@@ -294,14 +303,15 @@ dsh 0.2.0 起 Agent 预设只有一种格式：profile 用户 patch 层
 | `maintenance-log` | `develop/check-maintenance-log.py` | 四语条目数一致、时间戳精确到秒、commit SHA 去重、pcn 无假名、**结构对等**（每条目的提交 SHA 集合四语须与 zh 一致——只看总量会漏掉「某条目在某译文里整张表都没了」，2026-10-03 实测漏过一次）、**摘要标记须是本语的**（zh/pcn `**摘要**`、en `**Summary**`、ja `**概要**`；2026-10-03 实测漏过 80 条 ja + 59 条 pcn 的未译副本）、**zh 摘要 ≤ 400 字符**（2026-10-05 全量重写后钉住：规范里写成「目标」时，实测一轮就有 21 条交上来 420–721 字符而**没有一条算违规**；译文刻意不设长度门槛，按密度匹配倍率判）、**摘要一律清单式**（每条摘要至少 1 个 `- ` 项——2026-10-05 起从「散文或清单都行」改为只此一种：散文段落没法一眼数清改了几件事，单件事的条目也写成单行清单）、**项数四语相等**（少一项是漏译、多一项是加料）、**说明块只有一行且标记为本语**（历史上出现过 `**注**` 与 `**Note**`）、**pcn 正文不得出现非日文字形**（判据是 `shift_jis` 编码探针即 JIS X 0208；2026-10-05 实测现库有 28 种 / 73 处，如 `值`/`戶`/`额`/`锚`——「pcn 是日文剥离假名」这条定义此前只能靠人眼看）、**en 摘要不得是中文原稿**（未译副本：反引号外汉字数 ≥ 20 且占非空白字符 > 30%；阈值按 367 条实测标定，现库 0 误报，抓得住 67% 的整段副本） |
 | `news-mode-tests` | `packages/dsh-preset-news-three-elements/tests/mode.test.mjs` | 新闻三要素模式插件的**行为测试**（node，非 python） |
 | `session-sources` | `develop/check-session-sources.py` | 预设插件**写进会话**的消息来源不得用 v3 的旧形状 `kind: "plugin"`——dsh 0.2.0 的 v4 准入只拒这一个字面量，症状是整个 session「本机运行失败」（2026-10-03 实测：掌灯模式开局对账每开一个新会话崩一次，事故经过见 Kitsunome 的 `journal/2026-10-04.md`）。正确形状 `kind: "plugin:<插件名>"` |
-| `skill-registry` | `develop/check-skill-registry.py` | `skills/` 下每个技能**必须有归属**：被某个注入器登记（JS 的 `registerSkill` / `.nix` 的列表项）、命中 `translate-*` 自动发现、或写进脚本的 `NOT_INJECTED` **并写明理由**。来历：2026-10-12 发现两个 `*-package-upstream` 技能在 `skills/` 里躺了两天、四语文档页与 README 行都齐，**却从没被注册过**——任何 session 都加载不到 |
+| `skill-registry` | `develop/check-skill-registry.py` | `skills/` 下每个技能**必须有归属**：被默认注册（`maintenance-skills.js` 遍历 `skills-embedded/` 且不在 `EXCLUDED` 排除表）、被 `.nix` 的 `nixosModeSkills` 列表项收录、命中 `translate-*` 自动发现、或写进脚本的 `NOT_INJECTED` **并写明理由**；内嵌工具适配层由 `lib/tool-skills.js` 的 `TOOL_SKILLS` 单独覆盖。来历：2026-10-12 发现两个 `*-package-upstream` 技能在 `skills/` 里躺了两天、四语文档页与 README 行都齐，**却从没被注册过**——任何 session 都加载不到 |
 | `self-tests` | `develop/check-selftests.py` | **每个自检都必须能被「已知的坏输入」撞响**：把仓库拷进临时树 → 先跑一遍（对照，必须通过）→ 注入一处已知坏输入 → 再跑（必须失败且输出含预期片段）。来历是 2026-10-05 一天里出现三次「判据静默失灵而仍报绿」（验收脚本的正则让 en/ja 永远匹配不到；「目标 ≤ 400」不是判据；解析在空行处截断让清单掉出预算）——**判据还在跑、还在打印通过，但已经不管那件事了**。写这套用例时它立刻抓出一个真洞（见上表 `workflow-coverage`） |
-| `maintenance-skills-tests` | `packages/dsh-nixos-shell/tests/maintenance-skills.test.mjs` | 维护技能注入的行为测试（node）：技能目录**不可读**、目录里**缺 SKILL.md** 时必须抛错，而不是静默降级成「维护模式正常、只是技能不在」。2026-10-22 起（外部审计第 5 条）；测试用 `options.root` 注入坏输入，因此不依赖构建期生成的 `skills-embedded/` |
+| `maintenance-skills-tests` | `packages/dsh-nixos-shell/tests/{maintenance-skills,tool-skills}.test.mjs` | 维护技能注入与工具适配层技能的行为测试（node，直接 `node <file>`）：技能目录**不可读**、缺 `SKILL.md`、`TOOL_SKILLS` 缺项/name 不符/出现未登记目录时都必须抛错，不静默降级；测试用 `options.root` 注入坏输入，不依赖构建期生成的 `skills-embedded/` |
 | `module-eval` | `flake.nix` 的 `checks.module-eval` | 每个 `nixosModules.*` 都要在**最小配置**下求值到 toplevel `drvPath`（不构建）。新增模块必须在 `fixtures` 里登记，`uncovered` 会拦下漏登记；`comfyui` 因依赖外部 flake `comfyui-nix` 提供的 `services.comfyui` 而登记在 `uncoveredAllowed`（附具体理由）。来历：2026-10-21 实测 obs 模块引用 nixpkgs 尚不存在的属性，仓库全绿而 `nixos apply` 才炸 |
 
 > 各脚本可**单独本地运行**（`python3 develop/check-doc-links.py`），便于快速定位而不必
 > 跑完整的 `nix flake check`。上表各项的当前规模随仓库演进，以脚本实跑输出为准——
-> 不要在文档中硬编码数量（`check-doc-versions` 只校验版本号，不校验此类计数）。
+> 不要在文档中硬编码数量：`check-doc-counts` 会校验部分机械可读计数（词典条数、AGENTS 自检项数、
+> flake 清单注释），其余计数仍以实跑为准。
 
 构建由独立的 `build-<包>-<架构>.yml` workflow 完成：每个 workflow 调用共享的可复用 workflow `build-package.yml`，构建后经 `cachix-action` 推送到 Cachix 二进制缓存。覆盖情况以实际 workflow 文件为准（**riscv64 的取舍看「能不能建」，不是「有没有 workflow」**：`blender-mcp` 与 `obs-bilibili-stream` 无 riscv64 构建，原因是**主依赖在 nixpkgs 里没声明该架构**——`blender` 5.2.2 的 `meta.platforms` 只有 `aarch64-darwin`/`aarch64-linux`/`x86_64-linux`、`obs-studio` 32.2.2 只有 `x86_64-linux`/`i686-linux`/`aarch64-linux`，求值阶段就 `Refusing to evaluate package …`，绕不过去；**判据是 `pkgs.<dep>.meta.platforms`，不是编译报错**。`godot-ai` 与 `dsh` 于 2026-10-26 各补上 x86_64 / aarch64 两个 workflow——前者在 `EXEMPT` 里的理由写的是「受上游依赖限制（详见 AGENTS.md）」，但那段里并没有这条内容；后者写的是「随上游发布，无独立构建矩阵」，而 `nix build .#dsh` 实测可构建。**两条豁免都不是「建不了」，而是「没建」**。`dsh-alpha` 仍豁免，理由是薄包装（只覆盖 version / npmDepsHash / lockFile，构建逻辑与 dsh 完全相同）。CI 状态徽章由 `ci-summary.yml` 生成（`gh-pages/ci-status.json`），触发条件为 push / 每小时 / 手动。
 

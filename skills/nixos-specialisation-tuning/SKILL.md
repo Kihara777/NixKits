@@ -297,6 +297,8 @@ systemctl restart display-manager.service   # 重新自动登录
 
 ### 用原生 `nixos-rebuild test --store-path` 做分面热切换（2026-12）
 
+> **工具适配（DSH / NixOS 模式）**：`nixos-rebuild test --store-path`、`limine enroll-config`、`systemctl restart user@<uid>.service` / `asusd` 等需要 root 的命令，经 `nixos_shell(command=..., sudo=true, justification=...)` 执行——只有 `sudo: true` 才会路由 root 守护并让 rebuild 类命令自动 detach，裸 `sudo` 字符串不会。热切换后用 `nixos_cli(op="journal")`（`switch-face-finalize` / dsh）、`op="system-status"` 与 `/run/current-system` 指向验证；`test --store-path` 不写 profile 世代，**不能用 `generations` 验证**，`nixos_apply` 也不用于这类热切换。核心分面知识仍在本技能。
+
 分面热切换的"激活"一步可以交给 NixOS 自带机制，不要手写 detach 与
 `switch-to-configuration` 调用：
 

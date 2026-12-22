@@ -32,10 +32,10 @@ write-project-docs / write-maintenance-log 通过扫描 `skills/translate-*/SKIL
 伪中国语是**日语文本剥离假名后的视觉结果**，不是中文翻译。
 
 - **基于智能体自然语言理解进行转换**，不使用自动化脚本/正则替换。理解句子结构后再做转换。
-- 语序转换为中文语序（SOV → SVO）
+- **保留日语语序**（不把 SOV 改成 SVO）
 - 日文汉字名词保持原样
 - 片假名外来语优先查词典映射为日本汉字，未命中则剥离
-- **禁止使用简体中文或繁体中文汉字**（如「软件」「安装」「模块」）
+- **禁止简体中文专用字形及非日文字形的繁体字**（如「软件」「安装」「模块」）；助词表规定的 `與` / `之` / `於` 属日文/古典用字，属于例外
 
 ## 替换规则
 
@@ -44,7 +44,7 @@ write-project-docs / write-maintenance-log 通过扫描 `skills/translate-*/SKIL
 去除**所有平假名**（あ-ん）。片假名（ア-ン）按以下优先级处理：
 
 1. 查 [`dictionary.md`](dictionary.md) 映射为日本汉字
-2. 未命中 → 剥离（仅保留上下文中的日文汉字）
+2. 未命中 → **先查证并补入词典**；确无对应字才剥离（不要裸剥离，也不要自创映射）
 
 ### 2. 保留日文汉字
 
@@ -61,7 +61,7 @@ write-project-docs / write-maintenance-log 通过扫描 `skills/translate-*/SKIL
 
 ### 3. 保留日语语序
 
-日语 SOV 语序转换为中文 SVO 语序（主-动-宾）。
+保留日语 SOV 语序（主-动-宾的相对次序不改成中文 SVO）。
 
 ### 4. 助词转换（最小化）
 
@@ -129,8 +129,8 @@ def check_kana(path):
 | 片假名 | 日文汉字 | 常见出现问题 |
 |--------|---------|-------------|
 | タイプ | 種別 | 基本信息表格的类型行变为空列 |
-| アイコン | 図標 | 图标行显示空值 |
-| タイル | 磁貼 | 标题行丢失 |
+| アイコン | 図標 | 图标行显示空值（已入典） |
+| タイル | 磁貼 | 标题行丢失（已入典） |
 | サービス | 服務 | 服务模块描述缺失主体 |
 | リング | 環 | UI 环形用量指示缺失主体 |
 | キー | 鍵 | 键名相关描述出现空格 |
@@ -140,7 +140,7 @@ def check_kana(path):
 | トークン | 語彙 | LLM 文档中计量单位混用（既有文档用「語彙」，须一致） |
 
 **验证方法**：翻译完成后，对所有 pcn 文件运行残留假名检查脚本（见上方「验证」节）。
-同时额外检查表格中是否存在空列（`grep '^|  |' docs/pcn/*.md`）。
+同时额外检查表格中是否存在空列（扫描全部 pcn 文档：根级 `*.pcn.md`、`docs/*.pcn.md` 与 `docs/pcn/**/*.md`，例如 `grep -rn '^|  |' docs --include='*.md'`）。
 
 ### 2. 语言切换器必须双向更新
 
@@ -169,14 +169,16 @@ EXTRA=$(for s in skills/translate-*/SKILL.md; do
 NAMES="中文 English 日本語 $EXTRA"          # 换成该仓库的基准语言显示名
 EXPECTED=$(printf '%s\n' $NAMES | grep -c .)
 
-for f in $(grep -rl --include='*.md' -E "^(\[?(中文|English|日本語)\]?) \|" docs 2>/dev/null); do
-  line=$(grep -m1 -E "^(\[?(中文|English|日本語)\]?) \|" "$f")
+for f in README.md MAINTENANCE.md SECURITY.md DEPRECATED.md $(find docs -name '*.md' -type f) $(find docs -maxdepth 1 -name '*.pcn.md' -type f) 2>/dev/null; do
+  [ -f "$f" ] || continue
+  line=$(grep -m1 -E "^(\[?(中文|English|日本語|偽中国語)\]?) \|" "$f") || continue
   s=0
   for name in $NAMES; do
     printf '%s' "$line" | grep -qF -- "$name" && s=$((s+1))
   done
   [ "$s" -lt "$EXPECTED" ] && echo "INCOMPLETE ($s/$EXPECTED): $f"
 done
+# 说明：必须同时扫描根级文档、docs/*.pcn.md 与 docs/**/*.md；若仓库有 check-doc-links.py 一类脚本，优先复用它。
 ```
 
 > ⚠️ **三个易错点**（实测踩到）：① `grep '^\[中文\]'` 在 BRE 里把 `[中文]` 当

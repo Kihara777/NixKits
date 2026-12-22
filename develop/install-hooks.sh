@@ -13,5 +13,5 @@ git config core.hooksPath .githooks
 chmod +x .githooks/pre-push develop/precheck.sh
 
 echo "已设置 core.hooksPath = .githooks"
-echo "  推之前会跑 develop/precheck.sh（13 项，约 20 秒）"
+echo "  推之前会跑 develop/precheck.sh（13 项 self-checks / 14 跑，约 20 秒）"
 echo "  临时绕过：git push --no-verify（等于把判断交给 CI）"

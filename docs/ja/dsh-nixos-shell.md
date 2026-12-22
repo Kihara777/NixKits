@@ -22,7 +22,8 @@ NixOS シナリオ能力のための DeepSeek Harness（DSH）プラグイン �
 | パラメータ | 説明 |
 |-----------|------|
 | `command` | 実行する shell コマンド（必須） |
-| `tools` | 任意の POSIX ツール名リスト。コマンドは `nix shell nixpkgs#<pkg>… --command` 経由で実行。ホワイトリスト：python3、python、grep、ls、cat、head、tail、wc、tr、sort、mkdir、rm、cp、mv、find、env、sed、bash、awk、git、curl、jq、ripgrep、rsync、htop、tree、unzip |
+| `tools` | 任意の POSIX ツール名リスト。コマンドは `nix shell nixpkgs#<pkg>… --command` 経由で実行。ホワイトリスト：python3、python、grep、ls、cat、head、tail、wc、tr、sort、mkdir、rm、cp、mv、find、env、sed、bash、awk、git、curl、jq、ripgrep、rsync、htop、tree、unzip。通常は手入力不要：コマンドが `command not found` を返すとビルド期 shell インデックスから自動 bootstrap し、結果の `bootstrap` で何を入れたか報告する |
+| `allowHeavy` | クロージャが大きい（>300 MB）またはローカル store に無いパッケージの bootstrap を許可（自動 bootstrap が許可を求めたときのみ） |
 | `workdir` / `timeoutMs` / `env` | 作業ディレクトリ / タイムアウト（設定上限あり）/ 追加環境変数（注入 NixOS PATH にマージ） |
 | `run_in_background` | `true` で dsh-jobs バックグラウンドジョブを登録し job id を即時返す（`job_output` で読取・`job_kill` で停止、クライアント側タイムアウトなし — `sudo: true` ジョブはデーモン側のリクエスト毎上限あり）。`nixos-rebuild` 等の長いコマンド向け — 実行時間超過によるツール結果喪失を防ぐ。ローカルジョブは増分出力対応；`sudo: true` ジョブはデーモン協議 v3 で実行し、`job_kill` は明示的帯内取消行でデーモンに子プロセスを殺させる。**注意**：rebuild の活性化段階で dsh サービスが再起動し（插件パスはサービスユニットに焼き込み）、プロセス内ジョブ記録は消える — rebuild 後は `nixos_cli op=generations` で完了を検証すること。コマンド自体はデーモン内で完了まで走り続ける（断絶は決して取消ではない） |
 | `sudo` / `justification` | sudo デーモンソケット検出時に有効：`sudo: true` で外部 root 実行器へルーティング。`justification` は必須で結果にエコーされる |
@@ -38,8 +39,20 @@ NixOS シナリオ能力のための DeepSeek Harness（DSH）プラグイン �
 | `generations` | システムプロファイル世代一覧（新→旧）。`limit` 既定 20・上限 200、現在世代と総数を返す |
 | `journal` | 指定ユニットのログ末尾（`unit` 必須、`*`/`%` ワイルドカード対応、末尾 `@` は自動で `*` を補いテンプレート全インスタンスを対象。`lines` 既定 50・上限 500） |
 | `audit-store-paths` | `~/.gitconfig`/`~/.bashrc`/`~/.zshrc`/`~/.profile` 内の `/nix/store/` 絶対パス（gc 後に無効化）を走査し、git 認証ヘルパーの形式を検査して修正規則を提示 |
+| `apply-status` | `nixos_apply` の状態ファイルを読む：build 記録は `$DSH_HOME/nixos-apply/*.status`、switch 一時ユニットは `/run/nixos-apply/<unit>.status`（`running …` / `done … exit=N`） |
 
-変更を伴うメンテナンス（`nix store gc`、`nix store optimise`、rebuild）は `nixos_shell` の `sudo: true` で実行 — 昇格には常に明示的な justification が付く。
+### nixos_apply — 2 段階システム設定適用
+
+| パラメータ | 説明 |
+|-----------|------|
+| `stage` | `build`（既定・同期）：`nixos build` のみ検証し、稼働中システムに触れず失敗で停止；`switch`：一時 systemd ユニット内 detach 活性化（dsh を再起動）し `unit` / 状態ファイルパスを即返 |
+| `flakeDir` | 設定ディレクトリ、既定 `/etc/nixos`；build と switch は同じ `flakeDir` を使う必要（switch は同ディレクトリの最新 build が exit 0 のときのみ許可） |
+| `justification` | `stage=switch` 必須：なぜその活性化が必要かの一文 |
+| `timeoutMs` | `stage=build` のみ：ビルドタイムアウト（プラグイン設定上限あり） |
+
+`build` は `ok`/`exitCode`/`stderrTail` を同期返却；`switch` は `{ detached: true, unit, statusFile, caller, note }` を返す——**引渡しは結末ではない**：`nixos_cli op=apply-status` が `done … exit=0` になるまで読み、`op=generations` で確認する。
+
+変更を伴うメンテナンス（`nix store gc`、`nix store optimise` は `nixos_shell(sudo=true, justification=...)`、システム設定適用は `nixos_apply`）— 昇格には常に明示的な justification が付く。
 
 ## 組み込みツール技能（tool-skills）
 
@@ -59,7 +72,7 @@ NixOS シナリオ能力のための DeepSeek Harness（DSH）プラグイン �
 nixos-shell プラグイン
 ├─ nixos_shell ── ローカル: ctx.subprocess（PATH 注入 + スピル/タイムアウト）
 │                └─ sudo: Unix ソケット → nixkits-sudo@.service（root、systemd ソケット活性化）
-└─ nixos_cli ──── 読み取り専用ローカル実行（systemctl / nix-env / journalctl / 設定ファイル走査）
+└─ nixos_cli ──── 読み取り専用ローカル実行（systemctl / profile シンボリックリンク / journalctl / 設定ファイル走査）
 ```
 
 sudo デーモンは systemd ソケット活性化の root 実行器（`nixkits-sudo-exec.js`、プラグインに同梱）：接続ごとに 1 リクエストの JSON プロトコル（v3：クライアントはリクエスト 1 行を書き接続を開いたまま保持、デーモンは先頭行で実行を開始し完了時に応答を返して終了。リクエスト後の入力行はすべて明示的取消 — 子プロセスの**プロセスグループ全体**へ SIGTERM、猶予後に SIGKILL。シェル包装のみ殺すとパイプ書き込み端を継承した孤児孫プロセスが残りデーモンが応答不能になるため — これが `job_kill` の帯内取消機構）。**断絶は取消ではない**：rebuild の活性化段階で dsh サービスが再起動して接続が切れるが、断絶＝取消として扱うと switch が活性化の途中で殺され部分活性化状態が残る。よって対向消失時は子プロセスが分離状態で完了まで走り続ける（デーモン側上限 6 時間、rebuild コマンドは自動でこの上限を使用）。アクセス制御はソケットファイル（dsh サービスユーザー所有、`0600`）。PATH マージ順は継承 env が先、明示的 NixOS profile PATH が後（テンプレートユニットの systemd 既定 PATH は基本 store パスのみ）。
@@ -68,7 +81,7 @@ sudo デーモンは systemd ソケット活性化の root 実行器（`nixkits-
 
 `nixos_shell` は `nixos-rebuild` / `nixos apply` / `systemctl restart dsh` コマンド（`sudo: true`）を認識し、`systemd-run --collect` の一時ユニット（独立 cgroup）で実行するよう自動ラップする。呼び出しは即座にユニット名を返す（結果の `detachedUnit`）。理由：これらをデーモン経由で実行すると、コマンドが引き起こす dsh 再起動や socket 停止が呼び出しチェーン自身（@ インスタンスと子プロセスは同一 cgroup、または harness プロセスが本呼び出しの宿主）を殺し、活性化途中で死に socket が自動復旧できず、呼び出し結果も失われる。分離実行ならプロセスは完走する。進捗は `nixos_cli op=journal unit=nixkits-rebuild-<id>`、結果は `nixos_cli op=generations` で確認。
 
-分離呼び出しの結果は**ビルドの成否を主張しない**：`detached: true` + `detachedUnit` + `note` を返し `exitCode` は `null`（systemd-run は引き継ぎのみ——引き継ぎ成功はビルド成功ではない）。実際の結果は必ず journal/generations で検証する。
+（`nixos_apply` の switch が返すフィールドは `detachedUnit` ではなく `unit`。）分離呼び出しの結果は**ビルドの成否を主張しない**：`detached: true` + `detachedUnit` + `note` を返し `exitCode` は `null`（systemd-run は引き継ぎのみ——引き継ぎ成功はビルド成功ではない）。実際の結果は必ず journal/generations で検証する。
 
 モジュール側は「安定マウントポイント」（dsh.md 参照）でこれに連携する：プラグインパッケージの更新は dsh/sudo のユニット内容をもはや変えないため、通常の rebuild は何も再起動しない。プラグイン更新は明示的な `systemctl restart dsh`（同じく自動分離）で反映し、sudo 実行器は接続ごとに生成されるため新規接続は自動的に新スクリプトを使用する。
 

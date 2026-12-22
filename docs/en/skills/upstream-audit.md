@@ -2,7 +2,7 @@
 
 [中文](../../zh/skills/upstream-audit.md) | English | [日本語](../../ja/skills/upstream-audit.md)  | [偽中国語](../../pcn/skills/upstream-audit.md)
 
-> The general workflow for submitting a self-packaged piece of software upstream to nixpkgs: assess → audit → dry-run → act.
+> The general workflow for submitting a self-packaged piece of software upstream to nixpkgs: assess → audit → dry-run (read-only; submission belongs to a separate authorized layer).
 
 ## Basic information
 
@@ -18,7 +18,7 @@
   master, was it ever removed, are there in-flight PRs, is the licence identifiable
   **inside the tag we actually fetch**, is there a willingness to maintain it, and will its
   dependencies collide with the package sets shared across nixpkgs
-- **Requirements audit**: the `by-name` layout and `nixpkgs-vet`'s 12 checks, its 3 ratchets,
+- **Requirements audit**: the `by-name` layout and `nixpkgs-vet`'s 9 validity checks, its 5 ratchets,
   the mandatory `meta` attributes, nixfmt formatting, commit prefixes driving CI,
   no DCO requirement, and no need to open an issue first
 - **Routing first**: first contribution vs repeat × new package vs version update — the maintainer entry is **one-time**, so a repeat contribution never touches the list, and an update skips both the feasibility and the placement sections
@@ -65,7 +65,7 @@ implementation, and the skill cites the source for each one:
 
 - `pkgs/README.md` (new-package rules, naming, meta, sources)
 - `pkgs/by-name/README.md` (layout, limitations)
-- `nixpkgs-vet`'s `README.md` (the 12 checks and 3 ratchets)
+- `nixpkgs-vet`'s `README.md` (the 9 validity checks and 5 ratchets)
 - `CONTRIBUTING.md` (commit conventions, AI policy, review process)
 - `.github/workflows/lint.yml` and `.github/PULL_REQUEST_TEMPLATE.md`
 

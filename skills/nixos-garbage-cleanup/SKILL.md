@@ -16,6 +16,15 @@ description: NixOS 磁盘/垃圾清理交互式技能。默认入口关键词「
 
 > 当默认入口关键词前带「模拟/只读/测试」时，即使句子里同时出现「清理」字样，也**一律按只读预演**（dey-run）处理；`dey-run` / `dry-run` 同理。预演报告里要说明「要真清理请用不带前缀的默认入口关键词再次触发」。
 
+## 受控工具环境的兼容边界
+
+若当前会话提供内嵌工具适配层（`nixos-shell` / `nixos-cli` / `nixos-apply`），按它们驱动工具，本技能仍提供清理本体流程：
+
+- 只读盘点/世代：用 `nixos_cli(op="generations")`、`op="system-status"`（`nixos_cli` 没有 GC 或删除操作）。
+- 需要 root 的清理（journal vacuum、`nix store gc`、`nix-collect-garbage`、`nixos generation delete`）用 `nixos_shell(command=..., sudo=true, justification=...)` 执行；不要把 `sudo` 直接写进命令字符串（非交互环境可能卡住，也不走 root 守护）。
+- `nixos_apply` 只负责系统配置 build→switch，不用于垃圾清理。
+- 普通 shell 环境才按本技能里的 `sudo ...` 写法执行。
+
 ## 不可协商的规则
 
 1. **先盘点，后提问。** 先用只读命令测量真实占用与路径，没量到大小就不编选项。量不到的标「未量到」，不要猜。
@@ -36,10 +45,13 @@ du -sx -B1M /home/$(id -un)/* /home/$(id -un)/.[!.]* 2>/dev/null | sort -n | tai
 du -sx -B1M ~/.cache/* ~/.local/share/* 2>/dev/null | sort -n | tail -25
 # 日志
 journalctl --disk-usage
-# Nix store / 世代 / 可回收（注意：du /nix/store 可能很慢，可用 timeout 或后台）
+# Nix store / 世代（注意：du /nix/store 可能很慢，可用 timeout 或后台）
 ls -d /nix/var/nix/profiles/system-*-link 2>/dev/null
 nix path-info -Sh /run/current-system 2>/dev/null
-nix-collect-garbage --delete-older-than 1d --dry-run 2>&1 | tail -12
+# 有 nixos-cli 时：nixos generation list；有工具适配层时：nixos_cli op=generations
+# ⚠️ 不要把 `nix-collect-garbage --delete-older-than ... --dry-run` 当纯只读：
+# 它可能清理 stale gcroots/临时 roots，且非 root 只覆盖用户 profile，看不到系统世代。
+# 只读预演（dey-run）禁止调用它。
 # 项目生成物（先确认哪些是 gitignore/未跟踪，避免删源码与材料）
 git check-ignore -v <path> 2>/dev/null || true
 ```
@@ -53,11 +65,11 @@ git check-ignore -v <path> 2>/dev/null || true
 | 用户缓存 | HuggingFace 模型、pip/npm/pnpm、浏览器缓存 | 按目录/模型删 | 可重新下载；注意网络与耗时 |
 | 下载/媒体 | 重复压缩包、旧视频 | 只删用户勾选项 | 先比对已解压目录，保留原素材 |
 | 项目生成物 | gitignored 的 `out/`、`frames/`、构建输出 | 只删**确认可再生**的生成目录 | `samples/` 等已跟踪/材料目录保留 |
-| Nix 旧世代/不可达路径 | `nix-collect-garbage --delete-older-than 1d` | 安全保守；`nix-collect-garbage -d` 删全部旧世代（含 system） | `-d` 与 `nixos generation delete --all -y` 会丢回滚点，需明确确认 |
+| Nix 旧世代/不可达路径 | 保守：`sudo nix-collect-garbage --delete-older-than 1d`，或 `sudo nixos generation delete --older-than 1d -y` + `sudo nix store gc` | 现代等价：`sudo nixos generation delete --all -y` + `sudo nix store gc`；`nix-collect-garbage -d` 删全部旧世代 | 非 root 的 `nix-collect-garbage` 只处理用户 profile；`-d` 与 `--all -y` 会丢回滚点，需明确确认 |
 | `nix store optimise -v` | store 去重 | 只做 hardlink，**不删任何东西** | 收益通常仅约 1 GiB 量级且慢，不等于 GC |
 | 临时目录 | `/tmp` 旧文件 | 仅删明确无进程使用的旧件 | 活动会话/锁文件别动 |
 
-> 常见陷阱：`nixos generation delete --all -y` 只删系统世代链接、**本身不释放空间**，必须随后 GC；它需要 root（无 sudo 会失败），且会删掉所有非当前系统世代的回滚点。`nix store optimise -v` 只是去重，不是垃圾回收。
+> 常见陷阱：`nixos generation delete --all -y` 只删系统世代链接、**本身不释放空间**，必须随后 `nix store gc`；它需要 root（无 sudo 会失败），且会删掉所有非当前系统世代的回滚点。`nix-collect-garbage --dry-run` 不是严格只读（会清 stale roots，且非 root 覆盖不到系统 profile）。`nix store optimise -v` 只是去重，不是垃圾回收。
 
 ## 第二步：交互式选择（ask_user_question）
 

@@ -2,7 +2,7 @@
 
 [中文](../../zh/skills/upstream-audit.md) | [English](../../en/skills/upstream-audit.md) | 日本語 | [偽中国語](../../pcn/skills/upstream-audit.md)
 
-> 自前で梱包したソフトウェアを上流の nixpkgs へ提出する汎用手順：評価 → 監査 → dry-run → 実施。
+> 自前で梱包したソフトウェアを上流の nixpkgs へ提出する汎用手順：評価 → 監査 → dry-run（読取専用、提出は別の授権層）。
 
 ## 基本情報
 
@@ -17,7 +17,7 @@
 - **実現可能性の評価**：六つの問いを一件ずつ証拠付きで確認——既に master に在るか、
   かつて削除されたか、在途の PR が在るか、許諾が**実際に取得する tag の中**で
   指認できるか、維持の意思が在るか、依存が nixpkgs 共通の包集合と衝突しないか
-- **要求の監査**：by-name の構造と `nixpkgs-vet` の 12 検査・3 棘輪、必須の `meta`、
+- **要求の監査**：by-name の構造と `nixpkgs-vet` の 9 有効性検査・5 棘輪、必須の `meta`、
   nixfmt の格式、commit 接頭辞が CI を駆動すること、DCO は不要、issue を先に開く必要も無い
 - **先ず分流**：初回貢献か再度貢献か × 新規追加か版更新か——維護者条目は**一回限り**で、再度貢献では名簿に触れない。update は評価と「置き場」の二節を飛ばす
 - **AI 貢献政策**：`Assisted-by:` trailer が強制の披露形式で、`Co-authored-by:` は
@@ -55,7 +55,7 @@ AI 助手が「この包を nixpkgs へ提出して」「上流へ貢献して�
 
 - `pkgs/README.md`（新規包の規則、命名、meta、取得元）
 - `pkgs/by-name/README.md`（構造、制限）
-- `nixpkgs-vet` の `README.md`（12 検査と 3 棘輪）
+- `nixpkgs-vet` の `README.md`（9 有効性検査と 5 棘輪）
 - `CONTRIBUTING.md`（commit の約定、AI 政策、評審の手順）
 - `.github/workflows/lint.yml` と `.github/PULL_REQUEST_TEMPLATE.md`
 

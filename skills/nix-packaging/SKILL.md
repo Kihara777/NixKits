@@ -1,6 +1,6 @@
 ---
 name: nix-packaging
-description: 从零把一个上游软件打包成 Nix 表达式——按来源类型分流（GitHub 源码 / npm / Rust / 预编译二进制 / Gitea）、hash 的两段式获取（fakeHash → 读取 got → 回填 → 再构建验收）、vendored lock 的生成、wrapper 何时需要、四层验收（求值 / 真实构建 / 产物 / 运行），以及本仓（NixKits）的约定与六条实测陷阱。适用于「这个软件还没有包」的第一步，不覆盖「已有包的版本更新」（那在 nix-flake-update-check）与「提交上游」（那在 upstream-audit）。
+description: 从零把一个上游软件打包成 Nix 表达式——按来源类型分流（GitHub 源码 / npm / Rust / 预编译二进制 / Gitea）、hash 的两段式获取（fakeHash → 读取 got → 回填 → 再构建验收）、vendored lock 的生成、wrapper 何时需要、四层验收（求值 / 真实构建 / 产物 / 运行），以及本仓（NixKits）的约定与七条实测陷阱。适用于「这个软件还没有包」的第一步，不覆盖「已有包的版本更新」（那在 nix-flake-update-check）与「提交上游」（那在 upstream-audit）。
 ---
 
 # 从零打包
@@ -46,10 +46,12 @@ description: 从零把一个上游软件打包成 Nix 表达式——按来源�
 npm 包 tarball **不带 lock 文件**，必须自己 vendor：
 
 1. 解出 tarball 的 `package.json`（`tar xzf` 后取 `package/package.json`）；
-2. `npm install --package-lock-only --ignore-scripts`
-   ——**不要**加 `--legacy-peer-deps`：它会丢 `"peer": true` 条目，构建报 `ENOTCACHED`；
-3. 生成的 `package-lock.json` 复制进 `packages/<name>-package-lock.json`；
-4. 代码里 `lockFile ? ./<name>-package-lock.json`，`npmDepsHash` 走两段式。
+2. **优先用 npm fixup 后的 lock**：`prefetch-npm-deps --fixup-lockfile <tarball>`，或从已实现的
+   `/nix/store/...-npm-deps/package-lock.json` 直接复制；
+3. 若用 `npm install --package-lock-only --ignore-scripts` 生成：**不要**加 `--legacy-peer-deps`
+   （会丢 `"peer": true` 条目，构建报 `ENOTCACHED`），且必须与 fixup 结果逐字节核对——
+   实测 npm 生成的 lock 会与 fixup 有若干处差异，构建报 `npmDepsHash is out of date`；
+4. 最终 lock 复制进 `packages/<name>-package-lock.json`；代码里 `lockFile ? ./<name>-package-lock.json`，`npmDepsHash` 走两段式。
 
 升级时先看新 lock 的根 `"version"` 是不是本次版本——同名 store 路径可能装着旧内容。
 
@@ -65,14 +67,14 @@ npm 包 tarball **不带 lock 文件**，必须自己 vendor：
 | 约定 | 内容 |
 |---|---|
 | 文件位置 | `packages/<name>.nix`，flake 里 `callPackage` |
-| 公共属性 | `__structuredAttrs = true;` + `strictDeps = true;` |
-| **例外** | **交叉编译的包不能开 `__structuredAttrs`**：`AR_<triplet>` 里的 `-` 不是合法 shell 标识符，报 `declare: AR_x86_64-unknown-linux-gnu=…: not a valid identifier`。本仓 `codewhale-src` 因此刻意不开 |
+| 公共属性 | 一般为 `__structuredAttrs = true;` + `strictDeps = true;` |
+| **例外** | ① **交叉编译的包不能开 `__structuredAttrs`**：`AR_<triplet>` 里的 `-` 不是合法 shell 标识符，报 `declare: AR_x86_64-unknown-linux-gnu=…: not a valid identifier`。本仓 `codewhale-src` 因此刻意不开；② **`breeze-tts`** 因 `autoPatchelfHook` 的 `buildInputs` 传参路径也刻意不开 `__structuredAttrs`（见其包内注释）；③ 模型/二进制类（如 `breeze-tts-model`、`xrt` 系列）也**未同时具备**两项——照抄前先看同类包与包内注释，不要机械照抄 |
 | 属性集合 | 插件类包可能属于某个集合（`pkgs.obs-studio-plugins.<name>`），不是顶层 `pkgs.<name>` |
 | 文档 | 四语 `docs/<lang>/<name>.md` + README 行 + 构建徽章 |
 | CI | `.github/workflows/build-<name>-<arch>.yml`，架构数**先数一遍** |
 | 维护日志 | 按 `write-maintenance-log` 补四语条目 |
 
-## 陷阱清单（六条，全部实测过）
+## 陷阱清单（七条，全部实测过）
 
 1. **`lib.fakeHash` 是字符串**：`hash = lib.fakeHash;`，写 `lib.fakeHash()` 会报错。
 2. **同名 store 路径不等于同版本内容**：`npmDepsHash` 写错时 fixup 会命中旧的

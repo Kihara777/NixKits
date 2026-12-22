@@ -14,7 +14,7 @@ NixOS 是一个声明式、不可变的 Linux 发行版。关键区别：
 - **没有 `/etc/default/grub`、`/etc/fstab`** — 这些由 NixOS 配置生成
 - **Shell PATH 默认不含常用工具** — 使用 `nix shell nixpkgs#<pkg>` 获取临时工具
 - **`sudo` 正常工作**，`systemctl` 行为与预期一致
-- **必须用 `nixos-rebuild`** 应用配置变更
+- **应用配置变更必须 rebuild**：`nixos apply`（nixos-cli）或传统 `nixos-rebuild switch`；在 DSH NixOS 模式优先两阶段 `nixos_apply`（见文末「工具适配」）
 
 ## 第一步：检查 CLI 能力
 
@@ -34,23 +34,24 @@ nix --help 2>/dev/null && echo "nix-command available"
 
 | 传统命令 | 现代命令（优先） |
 |----------|----------------|
-| `nixos-rebuild switch` | `nixos rebuild switch`（有 nixos-cli 时）或 `nixos-rebuild switch` |
+| `nixos-rebuild switch` | `nixos apply /etc/nixos`（nixos-cli 0.16.x：**没有 `nixos rebuild` 子命令**；`-y` 自动确认）；DSH 内优先两阶段 `nixos_apply` |
 | `nix-env -iA` | `nix profile install` |
 | `nix-shell` | `nix shell` |
 | `nix-build` | `nix build` |
-| `nix-collect-garbage` | `nix store gc` |
-| `nix-store --optimise` | `nix store optimise` |
+| `nix-collect-garbage`（裸） | `nix store gc`（只回收不可达路径；**不会删旧世代**） |
+| `nix-collect-garbage --delete-older-than` / `-d` | `sudo nixos generation delete --older-than <时间> -y` / `--all -y` + `sudo nix store gc`（或继续用 `nix-collect-garbage`） |
+| `nix-store --optimise` | `nix store optimise`（只去重，不是 GC） |
 | `nix-channel --update` | 使用 flake 则不需要 |
 
-如果有 `nixos-cli`（软件包 `nixos-cli`）：
+如果有 `nixos-cli`（软件包 `nixos-cli`；当前 0.16.x 子命令没有 `rebuild`/`store`）：
 ```bash
-nixos rebuild switch --flake /etc/nixos
-nixos generation delete --all  # 清理旧 generation
-nixos store gc                 # 垃圾回收
-nixos store optimise           # 优化 store
+sudo nixos apply -y /etc/nixos        # 构建 + 切换（FLAKE-REF 是位置参数，没有 --flake）
+sudo nixos generation delete --all -y # 删全部非当前系统世代（丢回滚点；需 root）
+nix store gc                          # 垃圾回收（nix 命令，不是 nixos store）
+nix store optimise                    # store 去重（不是 GC）
 ```
 
-如果只有 `nix-command`：
+如果只有 `nix-command` / 传统实现：
 ```bash
 sudo nixos-rebuild switch --flake /etc/nixos
 nix store gc
@@ -95,7 +96,9 @@ echo "done"
 | 工具 | 包名 |
 |------|------|
 | `python3` | `nixpkgs#python3` |
-| `grep`、`ls`、`cat`、`head`、`tail`、`wc`、`tr`、`sort`、`mkdir`、`rm`、`find` | `nixpkgs#coreutils` |
+| `grep` | `nixpkgs#gnugrep` |
+| `find` | `nixpkgs#findutils` |
+| `ls`、`cat`、`head`、`tail`、`wc`、`tr`、`sort`、`mkdir`、`rm` | `nixpkgs#coreutils` |
 | `sed` | `nixpkgs#gnused` |
 | `bash`（完整版） | `nixpkgs#bash` |
 | `awk` | `nixpkgs#gawk` |
@@ -119,20 +122,20 @@ journalctl -u <service-name> -f
 ```bash
 cd /etc/nixos
 nix flake update
-sudo nixos-rebuild switch --flake .
+sudo nixos apply -y /etc/nixos
+# 旧实现：sudo nixos-rebuild switch --flake .
 ```
 
 ### 清理
 ```bash
-# 删除旧 generation
-sudo nixos-rebuild list-generations
-sudo nix-env --delete-generations old
-# 或用 nixos-cli：
-nixos generation delete --all
+# 查看 / 删除旧 generation（系统 profile 属 root，需要提权）
+nixos generation list                  # 或 nixos-rebuild list-generations
+sudo nixos generation delete --all -y  # 或 --older-than 7d；会丢回滚点
+# 注意：`sudo nix-env --delete-generations old` 操作的是 root 的用户 profile，不是系统世代
 
-# 垃圾回收
-nix store gc
-nix store optimise
+# 垃圾回收：删世代只删链接，必须随后 GC 才释放 store 空间
+sudo nix store gc
+sudo nix store optimise                # 仅 hardlink 去重，不删路径
 ```
 
 ### 服务管理
@@ -144,12 +147,13 @@ systemctl --user start/stop/restart <service>
 
 ## 常见陷阱
 
-- **找不到命令？** 临时安装：`nix shell nixpkgs#<cmd>`
+- **找不到命令？** 包名不一定等于命令名（`rg` → `ripgrep`、`grep` → `gnugrep`、`find` → `findutils`、`python` → `python3`）；先查包名，再 `nix shell nixpkgs#<包>`。在 `nixos_shell` 中命令报 `command not found` 时会按构建期索引自动 bootstrap，结果里的 `bootstrap` 会说明装了什么。
 - **`nix` 命令未找到？** 二进制文件在 `/run/current-system/sw/bin/nix`，即使不在 PATH 中也可用完整路径调用
 - **安装后找不到二进制？** Nix store 路径不在标准 PATH 中 — 使用完整路径或将包添加到 `environment.systemPackages`
 - **`nix-env` 变更不持久？** `nix-env` 是命令式的，绕过 NixOS 声明式配置 — 推荐编辑 `/etc/nixos/`
-- **需要编辑配置文件？** 编辑 `/etc/nixos/` 中的文件，然后 `sudo nixos-rebuild switch`
-- **如何安装系统级软件包？** 添加到 `configuration.nix` 的 `environment.systemPackages`，然后 rebuild
+- **需要编辑配置文件？** 编辑 `/etc/nixos/` 中对应模块（flake 布局下是 `flake.nix` 汇总的 `spec/`、`system/`、`home/` 等文件；不要假设一定有 `configuration.nix`），然后 rebuild
+- **如何安装系统级软件包？** 在对应系统模块的 `environment.systemPackages` 中添加，然后 rebuild
+- **非 store 目录里 `nix build`？** 必须加 `--no-link`：否则会在当前目录留下 `result` 软链；若命令经 root/sudo 执行，root 所有的软链会让 dsh preStart 的 chown 失败，导致后续数十代际服务启动失败。需要产物时在同一调用内把 store 路径复制出来。
 
 ## Nix Store 路径陷阱
 
@@ -246,9 +250,10 @@ inputs = {
 > `path:` 锁的是路径，但 Nix 仍按 lock 里的记录取内容。改了密钥文件后必须：
 >
 > ```bash
-> nix flake lock --update-input nixos-secrets
+> nix flake update nixos-secrets
 > ```
 >
+> （旧写法 `nix flake lock --update-input nixos-secrets` 已被上游标为弃用。）
 > 否则新密钥不生效，表现为"改了配置却没变化"——极易误判为配置写错。
 
 > ⚠️ **陷阱 2：`{ nixosSecrets, ... }` 中的 `...` 不绑定该参数。**
@@ -261,3 +266,16 @@ inputs = {
 - 任何**不含凭据**的配置 → 正常入库
 - 不要把"整份配置"移出仓库来图省事——只移出真正敏感的那部分
 
+
+
+## 工具适配（DSH NixOS 模式）
+
+本技能是泛用核心。在带内嵌适配层技能的 DSH 会话（NixOS模式 / 狐莉模式 / 掌灯模式）中，执行时优先加载并遵循：
+
+| 适配技能 | 何时用 |
+|---|---|
+| `nixos-shell` | 执行 shell 命令：`nixos_shell(command=..., sudo=true, justification=...)`；不要把 `sudo` 直接写进命令字符串（非交互环境可能卡住，且不会走 root 守护）；rebuild 类命令仅在 `sudo: true` 时自动 detach |
+| `nixos-cli` | 只读诊断：`nixos_cli(op="capabilities"/"system-status"/"generations"/"journal"/"audit-store-paths"/"apply-status")` |
+| `nixos-apply` | 系统配置应用：`nixos_apply(stage="build")` 验证成功后再 `stage="switch"`（两阶段；带 justification） |
+
+非工具环境按本技能里的普通 `sudo` / `nixos apply` / `nixos-rebuild` 命令执行。

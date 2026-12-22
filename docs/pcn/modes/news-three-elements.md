@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |------|-----|
 | 模式 id | `news-three-elements` |
-| 配布方式 | **独立包** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`）。模組 `$out/share/dsh-agent-presets` roster 之追加預設 root 登録 |
+| 配布方式 | **独立包** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`）。`@deepseek-ai/dsh-agent-preset` patch 行（`preset.patch.yml`）一本 為 profile 併合、preStart 包内 `share/dsh-agent-presets/news-three-elements` 至 `$DSH_HOME/.agent-presets/news-three-elements/` 整体組立 |
 | 有効化選項 | `nixkits.dsh.presets.newsThreeElements = true` |
 | 包上書（任意） | `nixkits.dsh.presets.newsThreeElementsPackage`（既定 `pkgs.dsh-preset-news-three-elements`） |
 | 派生元 | 極簡模式（dsh 同梱 `minimal` 預設） |
@@ -36,7 +36,7 @@
 | `tool-fs` / `tool-fs-search` / `tool-web` / `tool-skill` / `tool-ask-user` | dsh 内蔵 | 読取専用 surface |
 | `news-skill` / `news-opening` / `news-language` / `news-material` / `readonly-gate` | 本包 `plugins/*.js` | online 取得、開始時問答、言語門、取材門（検索無 発稿不可）、読取専用 guard |
 
-包内 plugin **相対行名**（`./plugins/*.js`）掛載——組合 `baseUrl` 即預設目録自身、plugin Node 組込 module 限定依存故、目録毎 store 配置 亦解決可能、node_modules 不要。
+包内 plugin profile 従 相対路（`../../.agent-presets/news-three-elements/plugins/*.js`）掛載——dsh 0.2.0 之 `baseUrl` 乃 profile 目録（預設目録 非）；plugin Node 組込 module 限定依存故、組立済目録 内 解決可能、node_modules 不要。
 
 ## 導入
 
@@ -54,6 +54,6 @@
 
 ## 注意
 
-- **copy 無、書込無**：預設 包 store 路徑 直接読取（`trust: system`）。`$DSH_HOME/.agent-presets` 配下 **該副本不存在**——更新即新、再 seed 不要。設定 root 先於利用者 root 走査故、同名 id 本包之物優先。
-- **変更希望場合**：roster `copy()`（或 手動目録複製）別 id 之利用者預設保存、該副本編集；同名目録 利用者 root 直接配置 亦有効化無。
+- **整体再構築、seed-once 非**：preStart 包内内容目録 `$DSH_HOME/.agent-presets/news-three-elements/` 組立（rm -rf 後 copy、包 唯 出所）。更新/活性化 上書、手編集 亦 上書。
+- **変更希望場合**：包内 `preset.patch.yml` 與 `share/dsh-agent-presets/news-three-elements/` 源 変更、或 別 id 利用者預設 保存；`$DSH_HOME/.agent-presets/news-three-elements/` 直接編集 次回活性化 上書 被。
 - 包内 plugin `news-skill` 取得技能包 `$DSH_HOME/.cache/news-three-elements/` 書込——此唯一書込操作。

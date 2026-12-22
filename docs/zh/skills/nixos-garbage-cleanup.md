@@ -16,9 +16,9 @@
 
 ## 功能
 
-- **只读盘点先行**：`df`/`du`、journal 用量、Nix store 闭包与世代、`nix-collect-garbage --dry-run`、回收站、缓存、下载、项目生成物
+- **只读盘点先行**：`df`/`du`、journal 用量、Nix store 闭包与世代、回收站、缓存、下载、项目生成物
 - **关键操作前交互式提问**：用 `ask_user_question` 多选清理范围（每项含路径、预计释放、风险），再列出确切路径/命令做二次确认；未选的一律不动
-- **dey-run 预演模式**：只盘点、列选项与预计释放量，输出预演报告；不运行删除、vacuum、GC 或任何修改
+- **dey-run 预演模式**：只盘点、列选项与预计释放量，输出预演报告；不运行删除、vacuum、GC 或任何修改（`nix-collect-garbage --dry-run` 也不是严格只读，预演禁止调用）
 - **安全边界**：路径校验与根目录约束、不跟随 symlink、不删源码/材料/未选项；Nix 世代删除与 GC 的区别写清楚（`nix store optimise` 仅去重；`nixos generation delete --all -y` 丢回滚点且需 root，删后必须 GC 才释放空间）
 - **详尽执行报告**：前后 `df`/inode、逐项清理前/释放/结果/验证、保留与未选项、风险与失败、命令与退出码、后续建议
 

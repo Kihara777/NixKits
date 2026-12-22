@@ -41,7 +41,7 @@ DeepSeek Harness（DSH）组件与软件独立展示（挂载方式见 [docs/zh/
 
 | 插件 | 说明 | 文档 |
 |------|------|------|
-| dsh-nixos-shell | NixOS 场景能力整合（shell 执行、工具引导、sudo 守护路由、NixOS 诊断） | [docs/zh/dsh-nixos-shell.md](docs/zh/dsh-nixos-shell.md) |
+| dsh-nixos-shell | NixOS 场景能力整合（`nixos_shell` 执行器 / 工具引导 / sudo 守护路由、`nixos_cli` 只读诊断、`nixos_apply` 两阶段配置应用，并为三个自有工具内嵌工具适配层技能） | [docs/zh/dsh-nixos-shell.md](docs/zh/dsh-nixos-shell.md) |
 | dsh-api-balance | API 用量余额——webui 用量圆圈（发送按钮左侧）添加「用量 / 余额」标签切换，展示账户余额、当日 / 当月 / 30 日消耗与图表；平台令牌默认从本机浏览器登录态自动扫描获取（手动连接回退）。**已迁出为[独立仓库](https://github.com/Kihara777/dsh-api-balance)，本仓保留薄封装包以提供声明式安装** | [docs/zh/dsh-api-balance.md](docs/zh/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini 多模态委派——经用户同意后把文本/图片/音频/视频/PDF 的理解与图像/视频/音乐生成、3D（Gemini 子代理 + Blender）交给 Google Gemini / AI Studio。**已迁出为[独立仓库](https://github.com/Kihara777/dsh-gemini-api)，本仓保留薄封装包以提供声明式安装** | [docs/zh/dsh-gemini-api.md](docs/zh/dsh-gemini-api.md) |
 
@@ -51,7 +51,7 @@ Agent 预设（会话形态）与插件同级，各自独立文档：
 
 | 模式 | id | 说明 | 分发方式 | 文档 |
 |------|-----|------|---------|------|
-| NixOS模式 | `nixos` | 初始化校验 NixOS 宿主（非 NixOS 拒绝一切请求）；加载 `nixos_shell`/`nixos_cli` 与 NixOS 开发提示词 | dsh-nixos-shell 包内，patch 行 | [docs/zh/modes/nixos.md](docs/zh/modes/nixos.md) |
+| NixOS模式 | `nixos` | 初始化校验 NixOS 宿主（非 NixOS 拒绝一切请求）；加载 `nixos_shell`/`nixos_cli`/`nixos_apply`、三个内嵌工具适配技能与 NixOS 开发提示词 | dsh-nixos-shell 包内，patch 行 | [docs/zh/modes/nixos.md](docs/zh/modes/nixos.md) |
 | 狐莉模式 | `fuli` | 派生自 NixOS模式；**下放社区的能力边界**——注入维护/文档/更新检查/上游贡献/自我维护技能与分层维护工作流，并用 `rea-mcp` 在本会话内桥接 REA 的 MCP 服务（全量约 207 个 `mcp__rea__*` 工具，只对本会话可见） | dsh-nixos-shell 包内，patch 行 | [docs/zh/modes/fuli.md](docs/zh/modes/fuli.md) |
 | 新闻三要素模式 | `news-three-elements` | 派生自极简模式的**只读**创作模式：「新闻三要素」= 三位必须到齐的主角；素材优先（接不回来才拒）、素材共创先检索再改写（无检索即退稿）、在线抓取技能包、开场问答三选一、非简体中文一律拒绝 | **独立包** `dsh-preset-news-three-elements` | [docs/zh/modes/news-three-elements.md](docs/zh/modes/news-three-elements.md) |
 
@@ -99,11 +99,11 @@ nix registry add nixkits github:Kihara777/NixKits
 | news-three-elements | 以真实通讯社格式编造俄式快讯——「新闻三要素」指巴兰尼科夫、尤丁采夫、布亚诺夫三位必须到齐的主角（游戏机制梗 + 素材优先的拒绝服务话术） | [docs/zh/skills/news-three-elements.md](docs/zh/skills/news-three-elements.md) |
 | nix-flake-update-check | **通用**：检查任意 nix flake 仓库的上游软件更新并升级（包型分流 hash 流程 / flake.lock / 补丁内版本 / nixpkgs 漂移陷阱） | [docs/zh/skills/nix-flake-update-check.md](docs/zh/skills/nix-flake-update-check.md) |
 | nixkits-check-updates | NixKits 更新适配层：四语文档、插件清单、维护日志、历史事故教训（依赖 nix-flake-update-check） | [docs/zh/skills/nixkits-check-updates.md](docs/zh/skills/nixkits-check-updates.md) |
-| nixkits-package-upstream | NixKits 上游贡献适配层：13 包的可行性台账、许可缺口处置、四语同步（依赖 upstream-audit） | [docs/zh/skills/nixkits-package-upstream.md](docs/zh/skills/nixkits-package-upstream.md) |
+| nixkits-package-upstream | NixKits 上游贡献适配层（只读）：可行性台账、许可缺口处置、四语同步（依赖 upstream-audit） | [docs/zh/skills/nixkits-package-upstream.md](docs/zh/skills/nixkits-package-upstream.md) |
 | nixkits-skills | NixKits 技能安装器（本地/在线） | [docs/zh/skills/nixkits-skills.md](docs/zh/skills/nixkits-skills.md) |
 | upstream-audit | **通用**：把自建软件包提交到上游 nixpkgs（评估 → 审计 → dry-run → 实操；含 AI 贡献政策与 by-name 要求） | [docs/zh/skills/upstream-audit.md](docs/zh/skills/upstream-audit.md) |
 | nixos-modern-cli | NixOS 现代 CLI 操作指南（面向 AI 模型） | [docs/zh/skills/nixos-modern-cli.md](docs/zh/skills/nixos-modern-cli.md) |
-| agent-self-maintenance | Agent 自我维护的五个机制：日记闸门、开局对账、事实核查、自我观察、自检收据 | [docs/zh/skills/agent-self-maintenance.md](docs/zh/skills/agent-self-maintenance.md) |
+| agent-self-maintenance | Agent 自我维护的六个机制：日记闸门、开局对账、事实核查、自我观察、自检收据、长任务结局（stay-or-not） | [docs/zh/skills/agent-self-maintenance.md](docs/zh/skills/agent-self-maintenance.md) |
 | nix-packaging | 从零打包：四层验收、按来源分流、hash 两段式、本仓约定与陷阱 | [docs/zh/skills/nix-packaging.md](docs/zh/skills/nix-packaging.md) |
 | recover-nixos-config | 从 Nix store 恢复误删的 /etc/nixos 配置 | [docs/zh/skills/recover-nixos-config.md](docs/zh/skills/recover-nixos-config.md) |
 | translate-pseudocn | 偽中国語翻译（日语假名剥离 + 语序转换） | [docs/zh/skills/translate-pseudocn.md](docs/zh/skills/translate-pseudocn.md) |

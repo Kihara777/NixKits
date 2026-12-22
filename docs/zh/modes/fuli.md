@@ -9,7 +9,7 @@
 | 项目 | 值 |
 |------|-----|
 | 模式 id | `fuli` |
-| 分发方式 | dsh-nixos-shell 包内 `presets/fuli-mode/preset.patch.yml`，作为一条 `@deepseek-ai/dsh-agent-preset` patch 行 |
+| 分发方式 | dsh-nixos-shell 包内 `presets/nixos-mode/preset.patch.yml` + `presets/fuli-mode/overlay.yml` 在构建期派生（`presetsDerived` / `lib/apply-overlay.py`），作为一条 `@deepseek-ai/dsh-agent-preset` patch 行；成品不入 git |
 | 开启选项 | `nixkits.dsh.presets.fuliMode = true` |
 | 派生自 | [NixOS模式](nixos.md)（正文 + 两块固定追加：**维护**、**逆向**） |
 | 依赖包 | `nixkits.dsh.presets.reaPackage`（默认 `pkgs.rea`） |
@@ -31,7 +31,7 @@ NixOS模式（最小 NixOS 适配）
 
 ### 维护块
 
-- **运行时技能**：`maintenance-skills` 入口在 apply 时从**构建期嵌入**的仓库 `skills/` 树注册 `write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`agent-self-maintenance`，并自动发现全部 `translate-*` 语言扩展。
+- **运行时技能**：`maintenance-skills` 入口在 apply 时默认注册**构建期嵌入**的仓库 `skills/` 树中**不在 `EXCLUDED` 排除表**的全部技能（当前 10 个：`write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`agent-self-maintenance`、`nix-packaging`、`nixos-garbage-cleanup`，以及自动发现的 `translate-*` 语言扩展）；此外继承 NixOS模式 的 `skills-nixos/`（5 个泛用技能）与 3 个内嵌工具适配层技能（`nixos-shell`、`nixos-cli`、`nixos-apply`）。
 - **维护工作流提示词，分两层**：
 
   | 段名 | 作用域 | 内容 |
@@ -52,7 +52,7 @@ NixOS模式（最小 NixOS 适配）
 | 可执行文件 | `$REA_BIN_PATH`（模块导出为 `pkgs.rea` 的 `bin/rea`） |
 | 工具命名 | `mcp__rea__<原名>`，注册到**该 agent 的 scope** |
 
-REA 的 207 个工具（6.8.0 的 `tools/list` 实测）全部注册，`inputSchema` **原样**交给注册表——不做「JSON Schema → dsh 简写 spec」的转换，因为那种转换器写歪了会**静默拒掉合法调用**。工具表很长是它的代价。
+REA 的工具（`mcp__rea__*`；2026-10 在 6.8.0 实测 207 个，当前数量以所装版本的 `tools/list` 为准）全部注册，`inputSchema` **原样**交给注册表——不做「JSON Schema → dsh 简写 spec」的转换，因为那种转换器写歪了会**静默拒掉合法调用**。工具表很长是它的代价。
 
 **为什么不用 `@deepseek-ai/dsh-mcp-client`**：第一版就是那么做的。2026-10-20 的真实部署量到：预设是 **eager activation**（dsh 启动 4 秒后 `rea mcp` 就 spawn，那时还没有任何会话），工具注册落到 root scope，于是**掌灯模式的会话**也背上 207 个 `mcp__rea__*`（请求头里 31 + 207 = **238** 个工具）。「模式」的语义是「只有选它的会话才有」，所以这一层自己写。
 
@@ -102,7 +102,7 @@ REA 的 207 个工具（6.8.0 的 `tools/list` 实测）全部注册，`inputSch
 
 ## 派生关系
 
-狐莉模式的组合文件 = NixOS 模式的 `plugins:` 正文 + **两块固定追加**（维护块、逆向块，含注释），除此之外不得有任何差异。
+狐莉模式的组合文件**由构建期派生**：`nixos-mode/preset.patch.yml` 的 `plugins:` 正文 + `fuli-mode/overlay.yml` 追加的**两块**（维护块、逆向块）；仓库里不保存 `fuli-mode/preset.patch.yml` 成品，两者由 `lib/apply-overlay.py` 合成。
 
 ```yaml
 # 维护块
@@ -113,7 +113,7 @@ REA 的 207 个工具（6.8.0 的 `tools/list` 实测）全部注册，`inputSch
   name: '@kihara777/dsh-nixos-shell/rea-mcp'
 ```
 
-`develop/check-preset-derivation.py` 逐字节核对，并挂入 `nix flake check`（CI 每次 push 执行）：`PATCH_FOXLI_DELTA = PATCH_MAINTENANCE_DELTA + PATCH_REA_DELTA`——两块各留独立常量，否则 diff 读不出「加了什么」。刻意变更追加块本身时，同步更新脚本里的常量。
+`develop/check-preset-derivation.py` 挂入 `nix flake check`（CI 每次 push 执行）：它核对 `nixos-mode` / `news-three-elements` 的头部元数据与 order、`nixos-mode` 不带 `skills/` 副本、上游 standard 插件 id 快照是否漂移；狐莉正文是构建期由 `overlay.yml` 生成的，没有可逐字节比较的仓库成品。改追加块只需改 `fuli-mode/overlay.yml`（不需要同步脚本常量）。
 
 **掌灯模式的派生不在这里**：它在 Kitsunome，构建期读本页这份正文再拼私有追加块，由那边的检查器核对。
 

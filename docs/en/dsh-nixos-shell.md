@@ -22,7 +22,8 @@ A DeepSeek Harness (DSH) plugin for NixOS scenario capabilities — a **single p
 | Parameter | Description |
 |-----------|-------------|
 | `command` | Shell command to execute (required) |
-| `tools` | Optional POSIX tool names; the command runs via `nix shell nixpkgs#<pkg>… --command`. Whitelist: python3, python, grep, ls, cat, head, tail, wc, tr, sort, mkdir, rm, cp, mv, find, env, sed, bash, awk, git, curl, jq, ripgrep, rsync, htop, tree, unzip |
+| `tools` | Optional POSIX tool names; the command runs via `nix shell nixpkgs#<pkg>… --command`. Whitelist: python3, python, grep, ls, cat, head, tail, wc, tr, sort, mkdir, rm, cp, mv, find, env, sed, bash, awk, git, curl, jq, ripgrep, rsync, htop, tree, unzip. You usually do not need to fill this: when a command fails with `command not found`, the tool bootstraps it from the build-time shell index and reports what it installed in the result's `bootstrap` field |
+| `allowHeavy` | Authorize bootstrapping a package with a large closure (>300 MB) or not already in the local store; only needed when automatic bootstrap asks for authorization |
 | `workdir` / `timeoutMs` / `env` | Working directory / timeout (capped by config) / extra environment (merged over the injected NixOS PATH) |
 | `run_in_background` | When `true`, registers a dsh-jobs background job and returns a job id immediately (read with `job_output`, stop with `job_kill`; no client-side timeout — `sudo: true` jobs carry the daemon's per-request cap). Use for long commands such as `nixos-rebuild` so tool results aren't lost to execution time. Local jobs stream incremental output; `sudo: true` jobs run over daemon protocol v3, where `job_kill` cancels via an explicit in-band cancel line. **Note**: a rebuild restarts the dsh service during activation (plugin paths are baked into the service unit), which clears in-process job records — after one, verify completion via `nixos_cli op=generations`; the command itself keeps running to completion in the daemon (a disconnect is never a cancel) |
 | `sudo` / `justification` | Enabled when the sudo daemon socket is detected: `sudo: true` routes the request to the external root executor; `justification` is required and echoed with the result |
@@ -38,8 +39,20 @@ Behavior: prefers the PATH-resolvable `bash`, falls back to a Nix store shell pa
 | `generations` | System profile generations, newest first; `limit` default 20, max 200; returns the current generation and the total count |
 | `journal` | Journal tail for one unit (`unit` required, accepts `*`/`%` globs, trailing `@` auto-appends `*` for all template instances; `lines` default 50, max 500) |
 | `audit-store-paths` | Scans `~/.gitconfig`/`~/.bashrc`/`~/.zshrc`/`~/.profile` for absolute `/nix/store/` references (stale after gc), checks the git credential helper form and emits the fix rule |
+| `apply-status` | Reads `nixos_apply` state files: build records in `$DSH_HOME/nixos-apply/*.status`, switch transient units in `/run/nixos-apply/<unit>.status` (`running …` / `done … exit=N`) |
 
-Mutating maintenance (`nix store gc`, `nix store optimise`, rebuild) goes through `nixos_shell` with `sudo: true` — escalation always carries an explicit justification.
+### nixos_apply — two-stage config apply
+
+| Parameter | Description |
+|-----------|-------------|
+| `stage` | `build` (default, synchronous): runs `nixos build` only, never touches the running system, fails loudly; `switch`: activates detached in a transient systemd unit (restarts dsh) and immediately returns `unit` / status-file path |
+| `flakeDir` | Config directory, default `/etc/nixos`; build and switch must use the same `flakeDir` (switch is refused unless that directory's latest build exited 0) |
+| `justification` | Required with `stage=switch`: one sentence explaining why this activation is needed |
+| `timeoutMs` | `stage=build` only: build timeout (capped by plugin config) |
+
+`build` returns `ok`/`exitCode`/`stderrTail` synchronously; `switch` returns `{ detached: true, unit, statusFile, caller, note }` — **handoff is not the outcome**: read `nixos_cli op=apply-status` until `done … exit=0`, then confirm with `op=generations`.
+
+Mutating maintenance (`nix store gc`, `nix store optimise` via `nixos_shell(sudo=true, justification=...)`; system config apply via `nixos_apply`) — escalation always carries an explicit justification.
 
 ## Embedded tool skills (tool-skills)
 
@@ -59,7 +72,7 @@ Missing any tool's `SKILL.md`, a mismatched frontmatter `name`, or an unregister
 nixos-shell plugin
 ├─ nixos_shell ── local: ctx.subprocess (PATH injection + spill/timeout)
 │                └─ sudo: Unix socket → nixkits-sudo@.service (root, systemd socket-activated)
-└─ nixos_cli ──── read-only local execution (systemctl / nix-env / journalctl / config-file scans)
+└─ nixos_cli ──── read-only local execution (systemctl / profile symlinks / journalctl / config-file scans)
 ```
 
 The sudo daemon is a systemd socket-activated root executor (`nixkits-sudo-exec.js`, shipped with the plugin): one request per connection, JSON protocol (v3: the client writes one request line and keeps the connection open; the daemon executes on the first line and writes the response when done; any input line after the request means explicit cancel — SIGTERM to the child's whole process group, then SIGKILL after a grace period, since killing only the shell wrapper would leave orphaned grandchildren holding the pipe write-ends and hang the daemon — the in-band mechanism behind `job_kill`). **A disconnect is not a cancel**: a rebuild's activation stage restarts the dsh service, dropping the connection — treating that as cancel would kill the switch mid-activation and leave a partially activated system, so on peer loss the child keeps running detached to completion (daemon-side cap 6 hours, used automatically for rebuild commands). Access control at the socket file (owned by the dsh service user, `0600`). PATH merge order: inherited env first, explicit NixOS profile PATH second (template-unit systemd default PATH contains only base store paths).
@@ -68,7 +81,7 @@ The sudo daemon is a systemd socket-activated root executor (`nixkits-sudo-exec.
 
 `nixos_shell` recognises `nixos-rebuild` / `nixos apply` / `systemctl restart dsh` commands (with `sudo: true`) and wraps them in a `systemd-run --collect` transient unit (own cgroup): the call returns the unit name immediately (`detachedUnit` in the result). Reason: run through the daemon, the dsh restart or socket stop these commands trigger would kill the calling chain itself (the @ instance and its children share one cgroup, or the harness process hosts this very call), dying mid-activation, leaving the socket down, and losing the call result. Detached execution lets the process run to completion; follow progress via `nixos_cli op=journal unit=nixkits-rebuild-<id>` and verify via `nixos_cli op=generations`.
 
-Detached calls never claim the build outcome: they return `detached: true` + `detachedUnit` + `note` with `exitCode` `null` (systemd-run only hands off — a successful handoff is not a successful build); the real result must always be verified via journal/generations.
+(`nixos_apply`'s switch returns `unit`, not `detachedUnit`.) Detached calls never claim the build outcome: they return `detached: true` + `detachedUnit` + `note` with `exitCode` `null` (systemd-run only hands off — a successful handoff is not a successful build); the real result must always be verified via journal/generations.
 
 The module pairs this with stable mount points (see dsh.md): plugin package updates no longer change the dsh/sudo unit content, so an ordinary rebuild restarts nothing; plugin updates take effect via an explicit `systemctl restart dsh` (equally auto-detached), while the sudo executor spawns per connection and new connections use the new script automatically.
 

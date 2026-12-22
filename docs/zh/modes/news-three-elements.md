@@ -9,7 +9,7 @@
 | 项目 | 值 |
 |------|-----|
 | 模式 id | `news-three-elements` |
-| 分发方式 | **独立包** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`），模块把 `$out/share/dsh-agent-presets` 注册为 roster 的额外预设根 |
+| 分发方式 | **独立包** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`），以一条 `@deepseek-ai/dsh-agent-preset` patch 行（`preset.patch.yml`）并入 profile；preStart 把包内 `share/dsh-agent-presets/news-three-elements` 整体组装到 `$DSH_HOME/.agent-presets/news-three-elements/` |
 | 开启选项 | `nixkits.dsh.presets.newsThreeElements = true` |
 | 可选包覆盖 | `nixkits.dsh.presets.newsThreeElementsPackage`（默认 `pkgs.dsh-preset-news-three-elements`） |
 | 派生自 | 极简模式（随 dsh 分发的 `minimal` 预设） |
@@ -36,7 +36,7 @@
 | `tool-fs` / `tool-fs-search` / `tool-web` / `tool-skill` / `tool-ask-user` | dsh 内置 | 只读表面 |
 | `news-skill` / `news-opening` / `news-language` / `news-material` / `readonly-gate` | 本包 `plugins/*.js` | 在线抓取、开场问答、语言门、取材门（无检索即退稿）、只读守卫 |
 
-包内插件以**相对行名**（`./plugins/*.js`）挂载——组合的 `baseUrl` 即预设目录，且插件只依赖 Node 内置模块，故整目录放在 store 里也能解析，无需 node_modules。
+包内插件用相对 profile 的路径挂载（`../../.agent-presets/news-three-elements/plugins/*.js`）——dsh 0.2.0 的 `baseUrl` 是 profile 目录（不再是预设目录）；插件只依赖 Node 内置模块，整目录放在预置目录里即可解析，无需 node_modules。
 
 ## 安装
 
@@ -54,6 +54,6 @@
 
 ## 注意
 
-- **不复制、不落盘**：预设从包的 store 路径直接读取（`trust: system`），`$DSH_HOME/.agent-presets` 下**没有**它的副本；升级即换新，无需重新播种。配置根先于用户根被扫描，因此同名 id 以本包为准。
-- **要改动它**：用 roster 的 `copy()`（或手工复制目录）另存为一个新 id 的用户预设，改副本；直接放一份同名目录到用户根不会生效。
+- **整体重建，不是 seed-once**：preStart 把包内内容目录组装到 `$DSH_HOME/.agent-presets/news-three-elements/`（先 `rm -rf` 再复制，以包为唯一来源）；升级/激活即覆盖，手改会被覆盖。
+- **要改动它**：改包内 `preset.patch.yml` 与 `share/dsh-agent-presets/news-three-elements/` 源，或另存一个不同 id 的用户预设；直接改 `$DSH_HOME/.agent-presets/news-three-elements/` 会被下次激活覆盖。
 - 包内插件 `news-skill` 会向 `$DSH_HOME/.cache/news-three-elements/` 写入抓取到的技能包，这是它唯一的写操作。

@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""NixKits 预设派生漂移检查（dsh 0.2.0 格式）。
+"""NixKits 预设漂移与上游快照检查（dsh 0.2.0+ 格式）。
 
 dsh 0.2.0 起预设只有一种格式：profile patch 层里的一条
 `@deepseek-ai/dsh-agent-preset` 条目（`preset.patch.yml`）。0.1.x 的目录式
-`agent.cordis.yml` 已从仓库 HEAD 移除（两套格式不并存于 HEAD；旧格式的内容由
-`packages/dsh-nixos-shell-stable.nix` 钉住的 commit 提供）。本脚本检查：
+`agent.cordis.yml` 已从仓库 HEAD 移除；旧格式只存在于历史 rev（见 AGENTS.md）。
 
-- 维护模式的 `preset.patch.yml` 派生自 NixOS模式：`plugins:` 正文
-  == nixos 的 plugins 正文 + 固定追加块
-  （文件头里的 id/name/description/order 是每个预设各自的元数据，
-   由 preset.yml 与 IDS/ORDERS 常量分别核对，不参与字节派生）
-- 两预设**都不自带** `skills/` 副本：组合撰写技能改挂上游
-  `@deepseek-ai/dsh-agent-preset` 分发的那份（自带副本会与上游新版同名冲突，
-  2026-10-02 实测到我们那份落后一整个格式）
-- 每个预设的 `config.name` / `config.description` 与同目录 `preset.yml` 逐字一致
-- 新闻三要素模式（独立包）的预设头自洽（id/name/description/order）
-- 修改 nixos-mode 后必须同步 maintenance-mode（见 AGENTS.md「预设」一节）
+本脚本实际检查：
+
+- `nixos-mode` 与 `news-three-elements` 的 `preset.patch.yml` 头部元数据
+  （id/name/description/order 来自 `preset.yml` 与常量）与 order 互不冲突；
+- `nixos-mode` / `fuli-mode` 目录不得自带 `skills/` 副本（组合撰写技能挂上游）；
+- 上游 standard 预设插件 id 快照与当前安装的 dsh 是否一致、豁免表不得有墓碑。
+
+**狐莉模式正文不在这里比较**（2026-11-09 起）：成品由
+`packages/dsh-nixos-shell.nix` 的 `presetsDerived` 在构建期用 `lib/apply-overlay.py`
+从 `nixos-mode` + `fuli-mode/overlay.yml` 生成，仓库里没有可比成品。
 
 挂入 `nix flake check`（checks.preset-derivation），CI 每次 push 执行。
 """
@@ -27,61 +26,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRESETS = os.path.join(ROOT, "packages", "dsh-nixos-shell", "presets")
 NEWS = os.path.join(ROOT, "packages", "dsh-preset-news-three-elements")
 
-# 维护模式相对 nixos 模式的唯一允许差异（末尾追加块，含注释）。
-# 该块变更时同步更新此常量。
-PATCH_MAINTENANCE_DELTA = (
-    "\n"
-    "          # ── maintenance mode ─────────────────────────────────────────────────────────\n"
-    "\n"
-    "          # `maintenance-skills` registers the NixKits documentation/maintenance skills\n"
-    "          # as runtime skills (write-project-docs, write-maintenance-log, and every\n"
-    "          # translate-* language extension, auto-discovered) from the canonical repo\n"
-    "          # skills/ tree embedded in the package at build time — a fresh session always\n"
-    "          # gets the latest content — and installs the repository maintenance workflow\n"
-    "          # prompt section.  It publishes no services, so no realm is needed.\n"
-    "          - id: maintenance-skills\n"
-    "            name: '@kihara777/dsh-nixos-shell/maintenance-skills'\n"
-)
-
-# 逆向模式相对维护模式的唯一允许差异（末尾追加块，含注释）。
-# 该块变更时同步更新此常量。
-PATCH_REA_DELTA = (
-    "\n"
-    "\n"
-    "          # ── 逆向模式 ─────────────────────────────────────────────────────────────────\n"
-    "\n"
-    "          # `rea-mcp` bridges the REA (Reverse Engineer Anything) MCP server into THIS\n"
-    "          # session: one stdio connection per agent at `agent/session-start`, carrying\n"
-    "          # REA's full tool set (207 tools at 6.7.0) on that agent's scope. It publishes\n"
-    "          # no service, so no realm is needed.\n"
-    "          #\n"
-    "          # 为什么不是一条 `@deepseek-ai/dsh-mcp-client` 行（第一版，实测不行）：预设是\n"
-    "          # eager activation —— dsh 启动 4 秒后 `rea mcp` 就被 spawn，而工具注册落到\n"
-    "          # root scope。结果是**掌灯模式的会话**也背上 207 个 `mcp__rea__*`（会话请求头\n"
-    "          # 里 31 + 207 = 238 个工具）。「模式」的语义要求只有选它的会话才有这些工具。\n"
-    "          #\n"
-    "          # 工具是全量的：用上游 `createMcpToolDefinition`，把 MCP 的 inputSchema 原样\n"
-    "          # 交给注册表，不做「JSON Schema → dsh 简写 spec」的转换——那种转换器写歪了会\n"
-    "          # **静默拒掉合法调用**，是 207 个工具里最难查的一类错。\n"
-    "          #\n"
-    "          # `REA_BIN_PATH` 由 modules/dsh.nix 在启用本预设时导出（`pkgs.rea` 的路径），\n"
-    "          # 所以正文里没有 store 路径；变量缺席时退回 PATH 里的 `rea`。\n"
-    "          - id: rea-mcp\n"
-    "            name: '@kihara777/dsh-nixos-shell/rea-mcp'\n"
-)
-
 # 派生比较的分界行：`plugins:` 键之后到文件末尾就是插件行正文。
 PATCH_MARKER = "        plugins:"
 
 # 预设 id（roster 里的 id）与 `config.order`。内置预设 standard/ptc/minimal/cordis
 # 占 1–4，且 order 必须在 roster 里唯一：12 = Kitsunome 的掌灯模式、
-# 13 = 新闻三要素模式、14 = Ocean Spiral（均在别的仓库/包），故这里取 10/11/15。
+# 13 = 新闻三要素模式（均在别的仓库/包）；14/15 已空出（Ocean Spiral 已归档）。
+# 故这里取 10/11。
 PATCH_IDS = {"nixos-mode": "nixos", "fuli-mode": "fuli"}
 PATCH_ORDERS = {"nixos-mode": 10, "fuli-mode": 11}
-
-# 狐利模式 = NixOS模式正文 + 这两块（维护 + 逆向）。两块各自保留独立常量，
-# 是因为它们的注释各自解释一件事；合并成一个 delta 常量会让 diff 读不出「加了什么」。
-PATCH_FOXLI_DELTA = PATCH_MAINTENANCE_DELTA + PATCH_REA_DELTA
 BUILTIN_PRESET_ORDERS = {1, 2, 3, 4}
 
 # 独立包里的预设（新闻三要素模式）：只有元数据与 order 的核对，没有上游派生关系。

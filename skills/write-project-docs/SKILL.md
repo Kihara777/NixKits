@@ -12,7 +12,7 @@ description: 按 NixKits 风格为任意项目编写或重新生成完整的多�
 | 文件 | 内容 | 何时读 |
 |---|---|---|
 | **`SKILL.md`**（本文） | 编写规则、双语切换器、自动发现契约、技能文档同步规则 | 始终 |
-| [`templates.md`](templates.md) | 完整模板集：目录结构、模块文档模板、README 模板、维护日志模板 | 第一次搭建某类文档时 |
+| [`templates.md`](templates.md) | 完整模板集：目录结构、模块文档模板、README 模板 | 第一次搭建某类文档时 |
 
 ## 何时使用
 
@@ -116,7 +116,7 @@ submodule 都算），文档里必须能找到这条引用关系——否则维�
 - **语言切换器标签** — 统一用各语言 `display_name`（语言自称），自身不加链接
 - **中文标题 2 或 4 字词** — 优先简洁对称词汇（如 `组件`、`基本信息`）
 - **不生成目录** — 文档足够短，直接扫读
-- **目标行数 ~40-60 行** — 补丁/模块文档以 `rcc-fix.md`（39 行）为标杆
+- **目标行数 ~40-60 行** — 补丁/模块文档参考同仓现有例子（如 `docs/zh/rcc-fix.md`）的结构，不要硬编码行数
 - **标准节结构** — `基本信息` → `修正内容`/`功能` → `安装` → `注意`
 - **禁止反模式**：
 
@@ -184,11 +184,11 @@ submodule 都算），文档里必须能找到这条引用关系——否则维�
 | 新文件 → 自身 | 创建时已含完整切换器 |
 | 现有文件 → 新语言 | ⚠️ **易遗漏！** 需追加新语言链接到所有现有文件的切换器行 |
 
-**实施方法**：用 `sed` 匹配切换器行（以 `[中文]`/`[English]`/`[日本語]` 开头），追加新链接。**禁止用行号定位**（`sed '2s'` 可能命中空行而非切换器）。
+**实施方法**：用模式匹配切换器行（基语言是纯文本、其他语言是链接，不能只匹配 `[中文]`），追加新链接；语言集来自 `skills/translate-*/` 的 `display_name` 动态发现。**禁止用行号定位**（`sed '2s'` 可能命中空行而非切换器）。
 
 ```bash
-# 正确：模式匹配切换器行
-sed -i "/^\[中文\]\|^\[English\]\|^\[日本語\]/s|$| \| [新标签](path/file.md)|" docs/*/xxx.md
+# 正确：匹配行首任一语言显示名（纯文本基语言或链接），再追加新链接
+sed -i -E '/^(\[?(中文|English|日本語|偽中国語)\]?) \|/ s|$| | [新标签](path/file.md)|' docs/*/xxx.md
 
 # 错误：硬编码行号（切换器不一定在第 2 行）
 sed -i "2s|$| ...|" docs/*/xxx.md
@@ -307,21 +307,22 @@ Convert TWO sets of files:
    (Also check for any other *.en.md files at docs/ root level)
 ```
 
-父代理接收子代理输出后，必须执行全文件覆盖验证：
+父代理接收子代理输出后，必须执行**真实**的全文件覆盖验证（示例以 en 为例；按实际语言与仓库文件名替换，不要照抄例子里的 `NOTICE.en.md`）：
 ```bash
-# 源文件 × 目标文件 一一对应检查
-for src in docs/en/*.md docs/README.en.md docs/MAINTENANCE.en.md docs/NOTICE.en.md; do
-  name=$(basename "$src" | sed 's/\.en\.md$/.md/')
+fail=0
+for f in docs/en/*.md docs/README.en.md docs/MAINTENANCE.en.md; do
+  if [ ! -f "$f" ]; then echo "MISSING: $f"; fail=1; fi
 done
+[ "$fail" -eq 0 ] || exit 1
 ```
+（空循环或只做变量赋值不算校验；必须检查文件存在并对缺失非零退出。）
 
 ### 第 9 步：README 展示表同步
 
 新增磁贴/模块后，**所有语言版本**的 README 展示表都需要更新。检查清单：
-- [ ] zh/README.md 展示区
-- [ ] en/README.md (docs/README.en.md) 展示区
-- [ ] ja/README.md (docs/README.ja.md) 展示区
-- [ ] 每个新磁贴有对应的三语文档
+- [ ] 根 `README.md` 展示区（基准语言）
+- [ ] `docs/README.en.md`、`docs/README.ja.md`、`docs/README.pcn.md` 等**所有已注册语言**的展示区
+- [ ] 每个新磁贴有对应文档页，且语言集合与 `skills/translate-*/` 自动发现结果一致（当前四语；不要把「三语」写死）
 
 **README 节结构变更**：新增或移除 README 中的整节（如「规范」章节），必须同步所有语言版本。仅更新主语言会导致其他语言残留死节。
 

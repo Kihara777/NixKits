@@ -151,7 +151,7 @@ dsh のプラグインは `cordis.patch.yml` からランタイムにホット�
 
 プラグインパッケージは**安定マウントポイント**経由で読み込む：activation script が毎回の switch/boot で `/run/dsh/current`（dsh 本体とプラグイン木）と `/run/dsh/nixos-shell`（sudo 実行スクリプト）のシンボリックリンクを現在世代の store パスへ張り替える（GC 安全：リンク先は常に現在の toplevel 閉包内にあり、ロールバック時は旧世代のパスへ自動で戻る）。`dsh.service` と `nixkits-sudo@.service` のユニット定義はこれら安定パスのみを参照するため、**プラグインパッケージの更新でユニット内容は変わらない**——switch-to-configuration は dsh を再起動せず、sudo socket も stop/start しない。活性化は実行中のツール呼び出しを一切中断しない。
 
-トレードオフ：dsh は長寿命プロセスのため、プラグイン／プリセットパッケージの更新反映には明示的な再起動が必要——**まず `systemctl daemon-reload`、次に `systemctl restart dsh`**（`nixos_shell` は後者を一時ユニットへ自動分離し、再起動前に呼び出しが返る）。restart だけでは前世代の pre-start スクリプトが実行されることがあり、それこそが `cordis.patch.yml` を `$DSH_HOME` へコピーする工程（プリセットルートはそのファイルに書かれている）なので、「サービスは再起動したのにプリセットが古いまま」という症状になる。再起動後は `$DSH_HOME/profiles/<profile>/cordis.patch.yml` の store パスが実際に切り替わったか確認する。sudo 実行器は接続ごとに生成されるため、新規接続は自動的に新スクリプトを使用し、再起動は一切不要。
+トレードオフ：dsh は長寿命プロセスのため、プラグイン／プリセットパッケージの更新反映には明示的な再起動が必要——**まず `systemctl daemon-reload`、次に `systemctl restart dsh`**（`nixos_shell` は後者を一時ユニットへ自動分離し、再起動前に呼び出しが返る）。restart だけでは前世代の pre-start スクリプトが実行されることがあり、それこそが `cordis.patch.yml` を `$DSH_HOME` へコピーする工程（プリセットルートはそのファイルに書かれている）なので、「サービスは再起動したのにプリセットが古いまま」という症状になる。再起動後は**ユニット参照**を確認する：`systemctl show dsh.service -p ExecStartPre` の pre-start スクリプトが参照する store パスが現在の設定生成物と一致していること（`$DSH_HOME/profiles/<profile>/cordis.patch.yml` の内容を比べてはいけない——dsh は起動時にそれを書き換えるため、内容比較は偽陰性になるだけである）。sudo 実行器は接続ごとに生成されるため、新規接続は自動的に新スクリプトを使用し、再起動は一切不要。
 
 ## NixKits プラグイン
 
@@ -169,7 +169,7 @@ dsh のプラグインは `cordis.patch.yml` からランタイムにホット�
 | モード | id | 説明 | 配布方式 | 文書 |
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | 初期化時にホストが NixOS であることを検証（非 NixOS は一切の実行を拒否）；`nixos_shell` / `nixos_cli` と開発提示詞を読み込む | dsh-nixos-shell パッケージ内、**profile patch 行** | [modes/nixos.md](modes/nixos.md) |
-| 狐莉模式 | `fuli` | NixOS模式から派生し、**維護塊**（`write-project-docs` / `write-maintenance-log` / `nix-flake-update-check` / `nixkits-check-updates` / `translate-*` 技能と階層化維護作業流れ）と**逆向塊**（`rea-mcp` が本セッションへ REA の MCP サービスを橋渡しし、約 207 個の `mcp__rea__*` ツールを本セッション限定で公開）を追加 | dsh-nixos-shell パッケージ内、**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
+| 狐莉模式 | `fuli` | NixOS模式から派生し、**維護塊**（`maintenance-skills` が排除表以外を既定登録する保守・文書・更新確認技能と `translate-*`、階層化維護作業流れ）と**逆向塊**（`rea-mcp` が本セッションへ REA の MCP サービスを橋渡しし、約 207 個の `mcp__rea__*` ツールを本セッション限定で公開）を追加 | dsh-nixos-shell パッケージ内、**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
 | 新闻三要素模式 | `news-three-elements` | 極簡模式から派生した読み取り専用の創作モード：「新聞の三要素」= 必ず揃わねばならない三人の主角；素材優先（引き受けられない物のみ拒否）、素材共同創作は先に検索してから書き換える（検索なしは返稿）、オンライン技能包、開場問答、簡体中文以外は一律拒否 | **独立パッケージ** `dsh-preset-news-three-elements`、**profile patch 行 + 内容ディレクトリ** | [modes/news-three-elements.md](modes/news-three-elements.md) |
 
 ```nix
@@ -203,7 +203,7 @@ dsh 0.2.0 は Agent プリセットの担体を作り直し、**ディレクト�
 | roster 順序 | 無し | `config.order`（内蔵が 1–4、プリセット間で一意でなければならない） |
 | 宿主行 | `agent-presets`（複数形）とその `roots` 表 | `agent-preset-registry`；`default` は**その行の必須 config**、settings 側には `selectedDefault` だけが残る |
 
-**リポジトリ HEAD は新形式のみを保守する**：0.1.x の `agent.cordis.yml` は三つのプリセット全てから削除され、両形式は HEAD に併存しない——分岐するのは「取用点」だけである。stable チャネルのプリセット内容は `packages/dsh-nixos-shell-stable.nix` がピン留めした commit（`0175f85`、**両形式が併存した最後の commit**。0.1.x の利用者は rev で取る）から取り、alpha チャネルは HEAD に追随する。凍結の意味は「stable が更新されない」ではなく**更新時点が判定可能**であること：HEAD 上のプリセット変更はまず alpha チャネルで実走し、確認後に `pinnedRev` を一行だけ明示的に進める——HEAD とともに stable チャネルへ静かに流れ込むことはない。
+**リポジトリ HEAD は新形式のみを保守する**：0.1.x の `agent.cordis.yml` は三つのプリセット全てから削除され、両形式は HEAD に併存しない——分岐するのは「取用点」だけである。stable チャネルのプリセット内容は `packages/dsh-nixos-shell-stable.nix` がピン留めした commit（現在 `1e85409`、新形式。両形式が併存した旧 rev は `0175f85` で、0.1.x 利用者は必要ならその rev で取る）から取り、alpha チャネルは HEAD に追随する。凍結の意味は「stable が更新されない」ではなく**更新時点が判定可能**であること：HEAD 上のプリセット変更はまず alpha チャネルで実走し、確認後に `pinnedRev` を一行だけ明示的に進める——HEAD とともに stable チャネルへ静かに流れ込むことはない。
 
 モジュール側（`modules/dsh.nix`）の接線：
 

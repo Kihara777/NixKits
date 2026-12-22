@@ -17,7 +17,7 @@ description: 将 NixKits 技能安装或更新到编码助手目录（opencode�
 | OpenClaw | `~/.openclaw/skills/` |
 | 通用 | `~/.agents/skills/` |
 
-> **dsh 例外**：DeepSeek Harness 不再是安装目标。其 NixOS 场景能力（shell 执行、工具引导、sudo 守护、NixOS 诊断）已整合进 `nixos-shell` 插件（`@kihara777/dsh-nixos-shell`），经 `nixkits.dsh.plugins.packages` 声明式挂载。
+> **dsh 例外**：DeepSeek Harness 不再是安装目标。其 NixOS 场景能力整合进 `nixos-shell` 插件（`@kihara777/dsh-nixos-shell`）：自有工具 `nixos_shell` / `nixos_cli` / `nixos_apply`，并为每个工具内嵌适配层技能（`tool-skills/` 里的 `nixos-shell`、`nixos-cli`、`nixos-apply`）；泛用技能本体仍发布在本仓 `skills/` 并由 NixOS模式/狐莉模式预设分发。插件经 `nixkits.dsh.plugins.packages` 声明式挂载。
 
 ## 可用的技能
 
@@ -40,10 +40,12 @@ done
 当用户已位于 NixKits 源码目录内时：
 
 ```bash
-# 自动发现源码目录
-NIXKITS_DIR=$(pwd)
-# 或从 flake.nix 推断：
-[ -z "$NIXKITS_DIR" ] && NIXKITS_DIR=$(dirname "$(readlink -f flake.nix)" 2>/dev/null)
+# 自动发现 NixKits 仓库根（在子目录里运行也成立）；找不到就拒绝
+NIXKITS_DIR=$(git rev-parse --show-toplevel 2>/dev/null || true)
+if [ -z "$NIXKITS_DIR" ] || [ ! -f "$NIXKITS_DIR/flake.nix" ]; then
+  echo "不在 NixKits 源码目录内（找不到 flake.nix）" >&2
+  exit 1
+fi
 
 # 将技能复制到各已存在的助手目录
 for dir in ~/.opencode/skills ~/.codewhale/skills ~/.codex/skills ~/.openclaw/skills ~/.agents/skills; do
@@ -59,11 +61,15 @@ done
 当本地没有 NixKits 源码时：
 
 ```bash
-# 自动发现远程仓库 URL
+# 只有确认 origin 是 NixKits 时才复用；否则回退官方仓库（避免在别的 git 仓库里克隆错对象）
 REPO_URL=$(git remote get-url origin 2>/dev/null || echo "")
+case "$REPO_URL" in
+  *Kihara777/NixKits|*Kihara777/NixKits.git) ;;
+  *) REPO_URL="https://github.com/Kihara777/NixKits.git" ;;
+esac
 # 克隆到临时目录
 TMPDIR=$(mktemp -d)
-git clone ${REPO_URL:-https://github.com/Kihara777/NixKits.git} "$TMPDIR"
+git clone "$REPO_URL" "$TMPDIR"
 
 # 从克隆的源码安装
 for dir in ~/.opencode/skills ~/.codewhale/skills ~/.codex/skills ~/.openclaw/skills ~/.agents/skills; do
@@ -115,9 +121,11 @@ done
 | `README.md` + `docs/README.*.md` | 技能列表行（四语） |
 | `docs/<lang>/skills/<name>.md` | 文档页（改名用 `git mv`，四语都要） |
 | `develop/check-skill-registry.py` | 新名字必须被注入器认领，否则报「没有归属」 |
-| `packages/dsh-nixos-shell/lib/maintenance-skills.js` | 维护模式的 `registerSkill("<name>")` |
+| `packages/dsh-nixos-shell/lib/maintenance-skills.js` | 默认注册全部技能、只排除 `EXCLUDED` 集合（不再是逐个 `registerSkill`） |
+| `packages/dsh-nixos-shell.nix` | `nixosModeSkills` 白名单（随 nixos-mode 的 `skills-nixos/` 分发） |
+| `packages/dsh-nixos-shell/lib/tool-skills.js` + `tool-skills/<id>/SKILL.md` | 内嵌工具适配层技能的 `TOOL_SKILLS` 映射（`nixos_shell` / `nixos_cli` / `nixos_apply`） |
 | 其他技能里的引用 | `grep -rn "<旧名>" skills/`（适配层的「接口」表最容易漏） |
-| 预设文件 | `presets/*/preset.patch.yml` 里的技能名 |
+| 预设文件 | `packages/dsh-nixos-shell/presets/nixos-mode/preset.patch.yml` 里的插件行（狐莉模式的成品是构建期从 `fuli-mode/overlay.yml` 派生的） |
 
 **两条纪律**：
 

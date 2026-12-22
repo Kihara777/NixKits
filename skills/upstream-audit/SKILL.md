@@ -1,6 +1,6 @@
 ---
 name: upstream-audit
-description: 审计一个自建软件包能否安全地提交到上游 nixpkgs——**只读，到 dry-run 为止**。做四件事：先分流（首次贡献 vs 再次贡献 × 全新添加 vs 版本更新）、再评估可行性（是否已在 master、有无在途 PR、许可依据能否在**那个 tag 里**指认、维护意愿、依赖冲突）、再审计当前要求（by-name 结构、nixpkgs-vet 的 12 条检查与 3 条棘轮、meta 必填项、nixfmt、commit 前缀驱动 CI、名单 handle 必须匹配 commit 作者）、最后对着**一棵真的 nixpkgs 树**做 dry-run（构建成功不算数，要跑产物；并逐行通读要提交的那份 diff）。**本技能不执行任何写操作**：不 push、不建 PR、不以你的名义评论或回复——它产出「可提交/不可提交 + 证据」，提交动作属于另一层。
+description: 审计一个自建软件包能否安全地提交到上游 nixpkgs——**只读，到 dry-run 为止**。做四件事：先分流（首次贡献 vs 再次贡献 × 全新添加 vs 版本更新）、再评估可行性（是否已在 master、有无在途 PR、许可依据能否在**那个 tag 里**指认、维护意愿、依赖冲突）、再审计当前要求（by-name 结构、nixpkgs-vet 的 9 条有效性检查与 5 条棘轮、meta 必填项、nixfmt、commit 前缀驱动 CI、名单 handle 必须匹配 commit 作者）、最后对着**一棵真的 nixpkgs 树**做 dry-run（构建成功不算数，要跑产物；并逐行通读要提交的那份 diff）。**本技能不执行任何写操作**：不 push、不建 PR、不以你的名义评论或回复——它产出「可提交/不可提交 + 证据」，提交动作属于另一层。
 ---
 
 # 上游贡献审计（到 dry-run 为止）
@@ -119,7 +119,8 @@ gh api -X GET search/issues -f q="repo:NixOS/nixpkgs is:pr ${name}" --jq '.total
 ```
 
 **要按「上游项目名」而不是「我们的包名」搜。** 同一个软件的包名可能是别的写法——
-见过的实例：我们叫 `dsh`，nixpkgs 里三个在途 PR 都叫 `deepseek-harness`。
+历史实例：我们叫 `dsh`，nixpkgs 里三个在途 PR 叫 `deepseek-harness`。
+（2026-12-22 核实：`pkgs/by-name/de/deepseek-harness/package.nix` 已在 `nixos-unstable` 与 `master`；若目标包已被收录，按版本更新/跳过处理，不要再开新包 PR。）
 
 **④ 许可能指认吗？——必须是那个 tag 里的文件**
 
@@ -180,13 +181,16 @@ pkgs/by-name/<两字母小写前缀>/<包名>/package.nix
 
 **不需要改 `all-packages.nix`**。补丁文件**直接放包目录里**，不需要 `patches/` 子目录。
 
-`nixpkgs-vet` 在 CI 里强制 12 条检查
+`nixpkgs-vet` 在 CI 里强制 **9 条有效性检查**（6 条文件结构 + 1 条 Nix 解析 + 2 条 Nix 求值）
+与 **5 条棘轮（ratchet，只禁新增）**
 （出处：<https://github.com/NixOS/nixpkgs-vet/blob/master/README.md#validity-checks>）。
-其中三条是**棘轮（ratchet，只禁新增）**，新包必须满足：
+新包必须满足全部五条棘轮：
 
 - 用 `pkgs.callPackage` 的新顶层包**必须**走 package directory，进去就不能搬回类别目录；
 - 新顶层包必须 `strictDeps = true`，且不能回退成 `false`；
-- 新顶层包必须 `__structuredAttrs = true`，且不能回退成 `false`。
+- 新顶层包必须 `__structuredAttrs = true`，且不能回退成 `false`；
+- 新顶层包的 `meta.license` 不得使用 list（只写单个 license）；
+- 新顶层包不得启用 `dontCargoUseSystemLibs`。
 
 **`__structuredAttrs` 到底改了什么 —— 实测过的 A/B**：
 
@@ -382,7 +386,7 @@ the attribute name is the file name without the `.nix` extension"），
 **规矩**：披露里的名字**问一下，不要自己挑**。
 三个来源（提示词、仓库文档、界面）可能给三个不同的串，而**只有一个是写给人看的**。
 
-> 这条与第 3.5 节的逐行四问是同一族：**我写的字要经得起别人按字面读。**
+> 这条与第 3.5 节「逐行通读」的逐行四问是同一族：**我写的字要经得起别人按字面读。**
 > 披露的价值全在准确——写错名字的披露，比不写更难看。
 
 **执行方式要分两层说，别合成一句「没人看」**：
@@ -585,7 +589,7 @@ NIXPKGS_PATH=/path/to/that/same/tree nix build --impure --no-link --print-out-pa
 nix run <nixpkgs-path>#nixfmt -- --check /tmp/draft/package.nix   # 退出码 0 = 已符合
 ```
 
-by-name 的结构检查要**人肉对照**第 2.1 节那 12 条
+by-name 的结构检查要**人肉对照**第 2.1 节那 9 条有效性检查与 5 条棘轮
 （本地跑 `./ci/nixpkgs-vet.sh master` 需要完整 nixpkgs 仓与 base 分支，草稿阶段不划算）。
 
 ### 3.4 把 dry-run 产物留在仓库里
@@ -735,7 +739,7 @@ nixpkgs-review rev "$HEAD" --no-shell
 
 ---
 
-## 第 3.5 步：预演 PR（在 fork 内建，不碰上游）
+## 第 4 步：预演 PR（在 fork 内建，不碰上游）
 
 第 3 步的 dry-run 证明「包能构建、产物能跑」。这一步证明另一件事：
 **这个改动作为 PR 是干净的**——一个文件、一个 commit、可合并。

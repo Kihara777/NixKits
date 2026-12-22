@@ -1,6 +1,6 @@
 ---
 name: nixkits-package-upstream
-description: NixKits 的 nixpkgs 上游贡献适配层——在通用技能 upstream-audit 之上，补充本仓特有的环节：13 个包的可行性台账（谁已进 nixpkgs、谁有在途 PR、谁不值得提）、许可缺口的处置、四语文档与语言切换器、维护日志补录、新技能登记进 README 与自检，以及本仓历史上写错过的「nixpkgs 已不再提供 X」这类过期自述的更正。依赖 upstream-audit。
+description: NixKits 的 nixpkgs 上游贡献适配层——在通用技能 upstream-audit 之上，补充本仓特有的只读审计环节：可行性台账（谁已进 nixpkgs、谁有在途 PR、谁不值得提）、许可缺口的处置、四语文档与语言切换器、维护日志补录、新技能登记进 README 与自检，以及本仓历史上写错过的「nixpkgs 已不再提供 X」这类过期自述的更正。依赖 upstream-audit；写操作不在本层。
 ---
 
 # NixKits 上游贡献适配层
@@ -18,7 +18,7 @@ description: NixKits 的 nixpkgs 上游贡献适配层——在通用技能 upst
 通用方法（评估六问、by-name 与 nixpkgs-vet 要求、dry-run 四层判据、AI 政策、陷阱清单）
 在那边；这里只写 **NixKits 特有**的东西。
 
-开工前先读通用技能。**顺序不能换**：评估 → 审计 → dry-run → 实操。
+开工前先读通用技能。**顺序不能换**：评估 → 审计 → dry-run；提交/排练 PR 的写操作属于私有提交层，不随本仓库分发。
 
 ---
 
@@ -36,19 +36,22 @@ description: NixKits 的 nixpkgs 上游贡献适配层——在通用技能 upst
 
 ## 第 1 步：可行性台账（2026-10-10 取证）
 
-**不要重新从零评估——先读这份台账与 [`UPSTREAM-AUDIT.md`](../../UPSTREAM-AUDIT.md)，
-再只更新变化的部分。** 取证基线是 nixpkgs master `78f093ad1`（2026-10-10T03:06Z）。
+**不要重新从零评估——先读这份台账，再只更新变化的部分。** 台账基线是 nixpkgs master
+`78f093ad1`（2026-10-10T03:06Z）；其中 `dsh` 与 `obs-bilibili-stream` 两项已按 2026-12-22
+的取证更新（其余项复核前仍按原记录看）。一次性审计文档 `UPSTREAM-AUDIT.md` 已于
+2026-10-10 移出本仓、放在维护者私有仓库 `Kitsunome/audit/`（不随本仓库分发），
+**不要在这里引用不存在的文件**；本仓只保留方法与台账摘要。
 
 | 包 | 在 nixpkgs 里 | 结论 |
 |---|---|---|
 | blender-mcp | 没有 | **推荐**，许可已查实、测试已打通 |
-| obs-bilibili-stream | 没有 | **已提交 PR #574725**（2026-10-16，CI 全绿待审）。首投 #572912 因身份规则被关闭，见下 |
+| obs-bilibili-stream | **已在**（`pkgs.obs-studio-plugins.obs-bilibili-stream`） | 不再提交新包；PR #574725 已合并，本仓 2026-10-21 已退役（见 `docs/zh/obs-bilibili-stream.md`） |
 | opencode-telegram | 没有 | 可做，先摘掉 riscv64 那段 |
 | ruyi | 没有 | 需评估，426 行补丁要先静态化 |
 | kitsfmt | 没有 | 暂缓，上游仓 404 |
 | codewhale | 没有 | 不推荐（主发行是预编译二进制） |
 | godot-ai | 没有 | 不推荐（钉死 14 个精确运行时版本） |
-| dsh | 没有 | **停止**（nixpkgs 里叫 `deepseek-harness`，已有 3 个在途 PR） |
+| dsh | **已在**（`deepseek-harness`，0.3.0-rc.4） | 不再提交新包（2026-12-22 实测 `nixos-unstable` 与 `master` 均有 `pkgs/by-name/de/deepseek-harness`）；后续按版本更新/差异评估 |
 | mcp-searxng | **已在** | 不提交新包 |
 
 **三条最容易踩的**：
@@ -64,8 +67,8 @@ description: NixKits 的 nixpkgs 上游贡献适配层——在通用技能 upst
 - `kitsfmt` 的 `meta.homepage` 指向本仓，而 `github.com/Kihara777/kitsfmt` 返回 404。
   先给它建独立仓库与 tag。
 
-**台账要更新时**：把新的取证基线与日期写进 `UPSTREAM-AUDIT.md`，
-不要在技能里堆历史。**技能记方法，审计文档记那一时刻的事实。**
+**台账要更新时**：把新的取证基线与日期记入维护者私有审计文档（`Kitsunome/audit/`，
+不随本仓分发），并在本表只更新结论与日期。**技能记方法，审计文档记那一时刻的事实。**
 
 ---
 
@@ -116,32 +119,12 @@ add-on 的 `blender_manifest.toml` 也声明了。
 **不要复制 nixpkgs 树，也不要对它 chmod。** 用 `builtins.getFlake "path:…"` 直接读。
 （本仓踩过：`chmod -R u+w` 顺着符号链接打到了 nix store 里的真实目录。）
 
-### 2.4 排练：先在我们自己的 fork 里开一条 PR
+### 2.4 排练与提交：不在本层
 
-**正式提交上游之前，先在 `Kihara777/nixpkgs` 里把整条流程走一遍。**
-好处是它**完全不动上游**，却能把「PR 模板合不合规、diff 干不干净、CI 会不会红、
-机器人打什么标签」全部量出来。
-
-```bash
-# 1) 切到你的账号（推 Kihara777/nixpkgs 必须用 Kihara777；GrG41 只有 pull 权）
-gh auth switch --user Kihara777
-
-# 2) fork 的 master 先快进到上游 master —— 否则 PR 的 diff 会混进几千个上游提交
-git -C /path/to/bare-nixpkgs.git push https://github.com/Kihara777/nixpkgs.git \
-  <upstream-master-sha>:refs/heads/master
-
-# 3) 推分支 + 开 fork 内 PR（base 也选 master）
-gh pr create --repo Kihara777/nixpkgs --base master --head <分支> \
-  --title "<包名>: init at <版本>" --body-file upstream/<包名>/pr-body.md
-
-# 4) 做完立刻切回 GrG41 —— 我的账号只用于 PR 之外的测试操作
-gh auth switch --user GrG41
-```
-
-**注意 `nixpkgs-review` 审不了 fork 里的 PR**（它把 PR 号硬查在 `NixOS/nixpkgs`）。
-fork PR 用 `rev` + head sha，见通用技能 §3.6。
-
-**这条 PR 之后不必关闭**：它是排练的记录，留着比删掉有信息量。
+正式提交上游前的 fork 排练（`git push` / `gh pr create` / `gh auth switch` / `nixpkgs-review`）
+属于本机私有提交层（不随本仓库分发）；`upstream-audit` 与本适配层都**只读**，只产出
+「可提交/不可提交 + 证据 + 草稿」。草稿仍放 `upstream/<包名>/`（`package.nix`、`build.nix`、
+`pr-body.md`），交给有授权的提交层执行；**不要在本层执行写操作**。
 
 ---
 
@@ -180,15 +163,12 @@ grep -c '^## 20' MAINTENANCE.md docs/MAINTENANCE.*.md   # 条目数必须相等
 改动涉及文档或技能时，**对着「被提交的那棵树」**验一遍（不是对着工作树）：
 
 ```bash
-for c in check-doc-links.py check-doc-counts.py check-doc-versions.py \
-         check-maintenance-log.py check-session-sources.py check-workflows.py \
-         check-preset-bundle.py check-preset-derivation.py; do
-  python3 develop/$c || echo "FAIL: $c"
-done
+bash develop/precheck.sh [commit]   # 默认 HEAD；临时 worktree 跑全部自检（10 个 python + 3 个 node + module-eval）
 ```
 
 工作树一致而**提交的那一部分**不一致，是踩过的坑：
-跨语言文件必须**整组提交**，不能按文件分批。
+跨语言文件必须**整组提交**，不能按文件分批。`precheck.sh` 会自动覆盖
+`check-skill-registry.py` / `check-selftests.py` 等全部当前检查项，不要只跑旧清单里的 8 个。
 
 ---
 

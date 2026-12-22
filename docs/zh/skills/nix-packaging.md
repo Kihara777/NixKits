@@ -27,7 +27,7 @@
 - hash 两段式（`lib.fakeHash` → 读 `got:` → 回填 → **再构建验收**）
 - vendored lock 的生成（npm，`--legacy-peer-deps` 是陷阱）
 - wrapper 何时需要
-- 本仓约定（`__structuredAttrs` 与交叉编译冲突）与六条实测陷阱
+- 本仓约定（`__structuredAttrs` 与交叉编译/autoPatchelfHook 例外）与七条实测陷阱
 
 ## 不覆盖
 

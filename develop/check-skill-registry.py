@@ -7,15 +7,18 @@
 于是它们**一次都没有被注册过**，任何 session 都加载不到，而我当时也没发现：
 我一直在用 bash 直接读 SKILL.md 绕过去。
 
-`develop/` 下九个检查器没有一个盯着「技能目录 ↔ 注入清单」是否一致，
-所以它安静地躺了两天。这个检查补的就是那一格。
+当时 `develop/` 下九个检查器没有一个盯着「技能目录 ↔ 注入清单」是否一致，
+所以它安静地躺了两天。这个检查补的就是那一格（2026-10-21 起 `maintenance-skills.js`
+改为默认注册 `skills-embedded/` 并跳过 `EXCLUDED`，判据也相应更新）。
 
 判据（每个 `skills/<name>/` 至少要命中一条）：
 
-  1. 某个 `.js` 里出现 `registerSkill("<name>")`     —— 运行时注册
-  2. 某个 `.nix` 里出现 `"<name>"` 列表项             —— 构建期复制进预设
+  1. 默认被注册：不在 `maintenance-skills.js` 的 `EXCLUDED` 排除表里（或旧式 JS 的 `registerSkill("<name>")`）
+  2. 某个 `.nix` 里出现 `"<name>"` 列表项             —— 构建期复制进预设（`nixosModeSkills`）
   3. `<name>` 匹配 `translate-*`                      —— 自动发现
   4. 在下面的 NOT_INJECTED 表里，**且写明理由**       —— 有意不注入
+
+（内嵌工具适配层技能由 `lib/tool-skills.js` 的 `TOOL_SKILLS` 单独覆盖，不放在 `skills/` 目录里。）
 
 第 4 条要写理由，是为了让「忘了」和「决定不」在文件里长得不一样。
 

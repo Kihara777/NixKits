@@ -17,7 +17,7 @@ description: 按统一规范撰写或更新 MAINTENANCE.md 维护日志。支持
    如 `~/.opencode/skills/`；两处都扫，扫不到则退回读取仓库现有的语言清单
    ——**不要当成"没有扩展语言"**）
 2. **读取** — 解析各 SKILL.md frontmatter 中的 `language_code` / `display_name` / `base_language` 字段
-3. **注册** — 自动将发现的语言扩展纳入多语同步流程。各翻译技能的 SKILL.md 正文中定义翻译规则（词典、语序调整、假名剥离）和列名映射表（TITLE / SUBTITLE / SUMMARY 等多语对照）。
+3. **注册** — 自动将发现的语言扩展纳入多语同步流程。各翻译技能的 SKILL.md 正文定义翻译规则（词典、语序调整、假名剥离）；列名/表头映射表由本技能「多语映射表」一节维护。
 
 ## 入口
 
@@ -267,7 +267,7 @@ anchor '2026-10-18T08:22:45+09:00'   # → 2026-10-18t0822450900
 > # 都用不带前缀的 slug —— 链接写不带前缀的那个。
 > ```
 >
-> 本仓历史条目（如 `#2026-10-08t1638010900`）用的正是删除式写法，与实测一致。
+> 本仓历史条目（如 `## 2026-10-18T08:30:12+09:00` → `#2026-10-18t0830120900`）用的正是删除式写法，与实测一致。
 
 > 给不出精确锚点时，退化为「日志文件链接 + 条目标题文本」。**不要**编造锚点——
 > 死锚点比没有锚点更糟。生成后按上面的 `curl | grep` 实际核一次。
@@ -304,7 +304,7 @@ TZ='Asia/Tokyo' date '+%Y-%m-%dT%H:%M:%S+09:00'
 **禁止**：
 - 使用 `T00:00:00` 占位符
 - 凭记忆或估算填写时间
-- 使用非 JST 时区（除非 commit 原始时区非 JST）
+- 使用非 JST 时区：**标题统一换算为 JST `+09:00`**（`develop/check-maintenance-log.py` 固定要求该结尾）
 
 **业务逻辑**：维护日志的时间戳在后续审计、关联 git history、跨语言同步校验中作为唯一标识使用。占位时间破坏了时间线的完整性，且人工填写在多任务并行时极易出错。即使当时记得，延迟提交后时间也会偏移。
 
@@ -322,26 +322,27 @@ grep 'T00:00:00' MAINTENANCE.md && echo "ERROR: placeholder found" || echo "OK"
 
 ### 行文标准
 
-- **语言**：中文（`MAINTENANCE.md`）、英文（`docs/MAINTENANCE.en.md`）、日文（`docs/MAINTENANCE.ja.md`）
-- **标题**：zh `# 维护日志`、en `# Maintenance Log`、ja `# メンテナンスログ`
-- **摘要**：以粗体 `**摘要**`（en: `**Summary**`, ja: `**概要**`）开头——**只有清单一种排版**（见「摘要**是摘要**」一节）：
+- **语言**：中文（`MAINTENANCE.md`）、英文（`docs/MAINTENANCE.en.md`）、日文（`docs/MAINTENANCE.ja.md`）、pcn（`docs/MAINTENANCE.pcn.md`）
+- **标题**：zh `# 维护日志`、en `# Maintenance Log`、ja `# メンテナンスログ`、pcn `# 維護記録`
+- **摘要**：以粗体 `**摘要**`（en: `**Summary**`, ja: `**概要**`, pcn: `**摘要**`）开头——**只有清单一种排版**（见「摘要**是摘要**」一节）：
   - 格式固定为「**一句话概括**」+ 空行 + 若干 `- ` 项，项数按「几件事」定，**1 项也合规**
   - 概括行的形状：`<包名> <版本号> — <一句话简述>`（多个包用「；」分隔）/ 新增包 `<包名> <版本号> — 新包` / 无版本变更的修复 `fix(<包名>): <简述>`；**概括行不列举细节**
   - 项：一项一件事；项内允许顿号列举与从句（不强制断句），但一项里不许塞两件互不相干的事；**不写 commit id**（提交照旧列在提交表里）
   - 长度预算＝概括行与全部项的**合计**（zh ≤ 400 字符）
-- **提交表**：表头 `| 提交 | 说明 |`（en: `| Commit | Description |`, ja: `| コミット | 説明 |`）
+- **提交表**：表头 `| 提交 | 说明 |`（en: `| Commit | Description |`, ja: `| コミット | 説明 |`, pcn: `| 提交 | 説明 |`）
   - 关联提交按时间升序排列
   - commit id 使用短格式（7 位）
-- **软件版本表**：表头 `| 软件名 | 旧版本 | 新版本 |`（en: `| Package | Old | New |`, ja: `| パッケージ | 旧 | 新 |`）
+- **软件版本表**：表头 `| 软件名 | 旧版本 | 新版本 |`（en: `| Package | Old | New |`, ja: `| パッケージ | 旧 | 新 |`, pcn: `| 軟件名 | 舊版本 | 新版本 |`）
   - 已有软件更新：`| pkg | old | new |`
   - 首次添加：新旧版本列合并为一列，`| pkg | 新增 v<version> |`
   - hash 行以 `| 　 | <hash类型> | <旧值> → <新值> |` 缩进
+- **说明块**：需要补充说明时用**单行**引用块，标记用本语（zh/pcn `> **说明**`、en `> **Note**`、ja `> **説明**`）；每条最多一行，不得混用他语标记（`check-maintenance-log.py` 强制检查）
 
 ### 统一规则
 
 | 规则 | 说明 |
 |------|------|
-| **LIFO** | 最新记录插入文件顶部（紧随 `---` 分隔线） |
+| **LIFO** | 最新记录插入文件顶部（紧随语言切换器与空行之后的第一个 `##` 条目之前；当前日志没有 `---` 分隔线） |
 | **仅记录实质变更** | 无实际软件/配置变更时不写入 |
 | **省略无变更信息** | 构建验证结果不记录；未变化的 hash 不标出 |
 | **新包合并列** | 首次添加时旧版本列留空或合并 |
@@ -367,7 +368,7 @@ git log --oneline --since="<时间范围>"
 
 ### 第 3 步：生成维护记录
 
-按格式规范生成新条目，插入到 `MAINTENANCE.md` 顶部（第一个 `---` 分隔线之后）。
+按格式规范生成新条目，插入到 `MAINTENANCE.md` 顶部（语言切换器/空行之后的第一个条目之前；不要找不存在的 `---` 分隔线）。
 
 ### 第 4 步：多语同步
 
@@ -376,13 +377,23 @@ git log --oneline --since="<时间范围>"
 #### 4a. 发现已注册语言
 
 ```bash
-# 基准语言 + 基础扩展
+# 基准语言 + 基础扩展；仓库内扫 skills/translate-*，已安装到助手目录时扫 <助手目录>/skills/translate-*
 BASE_LANGS="zh en ja"
-
-for skill in skills/translate-*/SKILL.md; do
-  lang=$(sed -n '/^language_code:/s/.*: *//p' "$skill")
-  EXTRA_LANGS="$EXTRA_LANGS $lang"
+EXTRA_LANGS=""
+for base in skills "$HOME/.opencode/skills" "$HOME/.codewhale/skills" "$HOME/.codex/skills" "$HOME/.openclaw/skills" "$HOME/.agents/skills"; do
+  for skill in "$base"/translate-*/SKILL.md; do
+    [ -f "$skill" ] || continue
+    lang=$(sed -n '/^language_code:/s/.*: *//p' "$skill")
+    [ -n "$lang" ] && EXTRA_LANGS="$EXTRA_LANGS $lang"
+  done
 done
+# 两处都没有扫到扩展语言时，退回现有文档的语言清单（不要当成“没有扩展语言”）
+if [ -z "$EXTRA_LANGS" ]; then
+  for f in docs/MAINTENANCE.*.md; do
+    lang=$(basename "$f" .md | sed 's/^MAINTENANCE\.//')
+    EXTRA_LANGS="$EXTRA_LANGS $lang"
+  done
+fi
 ```
 
 #### 4b. 逐语言翻译并写入
@@ -431,9 +442,10 @@ done
 
 #### 多语映射表
 
-> ⚠️ `SUBTITLE` 行里的 `<项目名>` / `<project>` / `<プロジェクト名>` / `<計画名>`
-> 是**占位符**——首次在本仓库使用时，替换为当前仓库的实际名称。直接照抄会把
-> 别的项目名写进你的日志。
+> ⚠️ `SUBTITLE` 行仅是旧模板兼容项：**当前四语日志头部都没有副标题行**
+> （`MAINTENANCE.md` 标题后直接是语言切换器与条目），`check-maintenance-log.py` 也不要求它；
+> 不要为新条目强行添加。若某仓库确实使用，`<项目名>` / `<project>` / `<プロジェクト名>` /
+> `<計画名>` 是占位符，须替换为实际名称。
 
 | 标记 | zh | en | ja | pcn |
 |------|----|----|-----|-----|

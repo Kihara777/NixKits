@@ -16,9 +16,9 @@
 
 ## Features
 
-- **Survey first (read-only)**: `df`/`du`, journal usage, Nix store closure and generations, `nix-collect-garbage --dry-run`, Trash, caches, downloads, generated project outputs
+- **Survey first (read-only)**: `df`/`du`, journal usage, Nix store closure and generations, Trash, caches, downloads, generated project outputs
 - **Interactive questions before every key operation**: `ask_user_question` multi-select for cleanup scope (path, estimated free space, risk), then a second confirmation with exact paths/commands; unselected items are never touched
-- **dey-run preview mode**: read-only survey, selectable preview scope and estimated reclaimable space; no deletion, vacuum, GC or modification
+- **dey-run preview mode**: read-only survey, selectable preview scope and estimated reclaimable space; no deletion, vacuum, GC or modification (`nix-collect-garbage --dry-run` is not strictly read-only and is forbidden in preview)
 - **Safety boundaries**: path validation inside expected roots, no symlink traversal, no source/material/unselected deletion; explains Nix pitfalls (`nix store optimise` only deduplicates; `nixos generation delete --all -y` loses rollback points, needs root, and frees nothing until GC)
 - **Detailed report**: before/after `df` and inode usage, per-item before/freed/result/verification, retained items, risks/failures, commands and exit codes, follow-ups
 

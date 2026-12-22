@@ -37,7 +37,7 @@ DeepSeek Harness (DSH) components are listed separately from software (mounting 
 
 | Plugin | Description | Docs |
 |--------|-------------|------|
-| dsh-nixos-shell | Consolidated NixOS operations (shell execution, tool bootstrap, sudo daemon routing, NixOS diagnostics) | [docs/en/dsh-nixos-shell.md](en/dsh-nixos-shell.md) |
+| dsh-nixos-shell | Consolidated NixOS operations (`nixos_shell` executor / tool bootstrap / sudo-daemon routing, `nixos_cli` read-only diagnostics, `nixos_apply` two-stage config apply, plus embedded tool-adapter skills for its three tools) | [docs/en/dsh-nixos-shell.md](en/dsh-nixos-shell.md) |
 | dsh-api-balance | API usage balance — adds a 「Usage / Balance」 tab switch to the webui usage ring (left of the send button): account balance, today / this-month / 30-day consumption with charts; the platform token is auto-scanned from local browser sessions by default (manual connect as fallback). **Moved to its [own repository](https://github.com/Kihara777/dsh-api-balance); this repo keeps a thin wrapper package for declarative installation** | [docs/en/dsh-api-balance.md](en/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini multimodal delegation — after user approval, hands text/image/audio/video/PDF understanding, image/video/music generation, and 3D (Gemini subagent + Blender) to Google Gemini / AI Studio. **Moved to its [own repository](https://github.com/Kihara777/dsh-gemini-api); this repo keeps a thin wrapper package for declarative installation** | [docs/en/dsh-gemini-api.md](en/dsh-gemini-api.md) |
 
@@ -47,7 +47,7 @@ Agent presets (session shapes) sit at the same level as plugins, each with its o
 
 | Mode | id | Description | Distribution | Doc |
 |------|-----|------|---------|------|
-| NixOS模式 | `nixos` | Verifies a NixOS host at init (refuses everything otherwise); loads `nixos_shell`/`nixos_cli` plus the NixOS development guidance | inside the dsh-nixos-shell package, patch row | [docs/en/modes/nixos.md](en/modes/nixos.md) |
+| NixOS模式 | `nixos` | Verifies a NixOS host at init (refuses everything otherwise); loads `nixos_shell`/`nixos_cli`/`nixos_apply`, three embedded tool-adapter skills plus the NixOS development guidance | inside the dsh-nixos-shell package, patch row | [docs/en/modes/nixos.md](en/modes/nixos.md) |
 | 狐莉模式 | `fuli` | Derived from NixOS模式; **the boundary of what is released to the community** — injects the maintenance/documentation/update-check/upstream-contribution/self-maintenance skills plus the layered maintenance prompts, and bridges REA's MCP server into this session through `rea-mcp` (about 207 `mcp__rea__*` tools, visible only to this session) | inside the dsh-nixos-shell package, patch row | [docs/en/modes/fuli.md](en/modes/fuli.md) |
 | 新闻三要素模式 | `news-three-elements` | **read-only** creation mode derived from minimal mode: the "three elements of news" are the three protagonists who must all appear, material comes first (only what cannot be tied back is refused), co-created material is searched and re-skinned (no search, no dispatch), it fetches the skill package online, opens with a three-way picker, and refuses anything not written in Simplified Chinese | **standalone package** `dsh-preset-news-three-elements` | [docs/en/modes/news-three-elements.md](en/modes/news-three-elements.md) |
 
@@ -97,17 +97,18 @@ For AI coding assistants:
 | news-three-elements | Fabricate Russian-style news flashes — the "three elements of news" are Bulannikov, Yudintsev and Buyanov, the three protagonists who must all appear (game-mechanic jokes + a material-first refusal service) | [docs/en/skills/news-three-elements.md](en/skills/news-three-elements.md) |
 | nix-flake-update-check | **Generic**: check upstream updates in any nix flake repo and upgrade (per-builder hash flows / flake.lock / patch-embedded versions / nixpkgs drift traps) | [docs/en/skills/nix-flake-update-check.md](en/skills/nix-flake-update-check.md) |
 | nixkits-check-updates | NixKits update adapter layer: four-language docs, plugin inventory, maintenance log, historical incident lessons (depends on nix-flake-update-check) | [docs/en/skills/nixkits-check-updates.md](en/skills/nixkits-check-updates.md) |
-| nixkits-package-upstream | NixKits upstream-contribution adapter layer: feasibility ledger for 13 packages, licence-gap handling, four-language sync (depends on upstream-audit) | [docs/en/skills/nixkits-package-upstream.md](en/skills/nixkits-package-upstream.md) |
+| nixkits-package-upstream | NixKits upstream-contribution adapter layer (read-only): feasibility ledger, licence-gap handling, four-language sync (depends on upstream-audit) | [docs/en/skills/nixkits-package-upstream.md](en/skills/nixkits-package-upstream.md) |
 | nixkits-skills | NixKits skill installer (local/online) | [docs/en/skills/nixkits-skills.md](en/skills/nixkits-skills.md) |
 | upstream-audit | **Generic**: submit a self-packaged piece of software upstream to nixpkgs (assess → audit → dry-run → act; covers the AI contribution policy and by-name requirements) | [docs/en/skills/upstream-audit.md](en/skills/upstream-audit.md) |
 | nixos-modern-cli | NixOS modern CLI guide (for AI models) | [docs/en/skills/nixos-modern-cli.md](en/skills/nixos-modern-cli.md) |
-| agent-self-maintenance | Five mechanisms for agent self-maintenance: journal gate, catchup, facts, self-observation, selfcheck receipt | [docs/en/skills/agent-self-maintenance.md](en/skills/agent-self-maintenance.md) |
+| agent-self-maintenance | Six mechanisms for agent self-maintenance: journal gate, catchup, facts, self-observation, selfcheck receipt, long-task outcome (stay-or-not) | [docs/en/skills/agent-self-maintenance.md](en/skills/agent-self-maintenance.md) |
 | nix-packaging | Packaging from scratch: four-layer acceptance, source routing, two-stage hashes, repo conventions and traps | [docs/en/skills/nix-packaging.md](en/skills/nix-packaging.md) |
 | recover-nixos-config | Recover deleted /etc/nixos config from Nix store | [docs/en/skills/recover-nixos-config.md](en/skills/recover-nixos-config.md) |
 | translate-pseudocn | Pseudo-Chinese translation (kana stripping + word order conversion from Japanese) | [docs/en/skills/translate-pseudocn.md](en/skills/translate-pseudocn.md) |
 | write-maintenance-log | Write MAINTENANCE.md entries per NixKits spec (software updates + bug fixes) | [docs/en/skills/write-maintenance-log.md](en/skills/write-maintenance-log.md) |
 | write-project-docs | Write multilingual documentation for any project in NixKits style | [docs/en/skills/write-project-docs.md](en/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | Design NixOS specialisation faces and tune llama.cpp on unified-memory devices | [docs/en/skills/nixos-specialisation-tuning.md](en/skills/nixos-specialisation-tuning.md) |
+| nixos-garbage-cleanup | NixOS disk cleanup: default keywords run interactive survey/multi-select/confirm/detailed report; prefixing a default keyword with 模拟/只读/测试 or using `dey-run` runs a read-only preview | [docs/en/skills/nixos-garbage-cleanup.md](en/skills/nixos-garbage-cleanup.md) |
 
 ## Deprecated
 

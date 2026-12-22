@@ -9,7 +9,7 @@
 | Item | Value |
 |------|-------|
 | Mode id | `news-three-elements` |
-| Distribution | **standalone package** `dsh-preset-news-three-elements` (`packages/dsh-preset-news-three-elements.nix`); the module registers its `$out/share/dsh-agent-presets` as an extra preset root of the roster |
+| Distribution | **standalone package** `dsh-preset-news-three-elements` (`packages/dsh-preset-news-three-elements.nix`), merged into the profile as one `@deepseek-ai/dsh-agent-preset` patch row (`preset.patch.yml`); preStart assembles the package's `share/dsh-agent-presets/news-three-elements` into `$DSH_HOME/.agent-presets/news-three-elements/` |
 | Enable option | `nixkits.dsh.presets.newsThreeElements = true` |
 | Optional package override | `nixkits.dsh.presets.newsThreeElementsPackage` (defaults to `pkgs.dsh-preset-news-three-elements`) |
 | Derived from | minimal mode (the `minimal` preset shipped with dsh) |
@@ -36,7 +36,7 @@
 | `tool-fs` / `tool-fs-search` / `tool-web` / `tool-skill` / `tool-ask-user` | dsh built-in | the read-only surface |
 | `news-skill` / `news-opening` / `news-language` / `news-material` / `readonly-gate` | this package's `plugins/*.js` | online fetching, opening picker, language gate, sourcing gate (no search, no dispatch), read-only guard |
 
-The package's plugins are mounted by **relative row names** (`./plugins/*.js`) — a composition's `baseUrl` is the preset directory, and the plugins import nothing but Node builtins, so the whole directory keeps resolving after being placed in the store, with no node_modules needed.
+The package's plugins are mounted by paths relative to the profile (`../../.agent-presets/news-three-elements/plugins/*.js`) — in dsh 0.2.0 `baseUrl` is the profile directory, not the preset directory; the plugins import nothing but Node builtins, so the assembled directory resolves without node_modules.
 
 ## Install
 
@@ -54,6 +54,6 @@ Once `nix flake check` passes and `nixos apply` completes, 新闻三要素模式
 
 ## Notes
 
-- **No copy, no seeding**: the preset is read straight from the package's store path (`trust: system`), and there is **no** copy of it under `$DSH_HOME/.agent-presets` — an upgrade is the update, no re-seeding needed. Config roots are scanned before user roots, so a same-id entry resolves to this package.
-- **To change it**: use the roster's `copy()` (or copy the directory by hand) to save it as a new user preset id, and edit the copy; dropping a same-named directory into the user root does not take effect.
+- **Wholesale rebuild, not seed-once**: preStart assembles the package's content directory into `$DSH_HOME/.agent-presets/news-three-elements/` (rm -rf then copy; the package is the single source); upgrades/activation overwrite it, and manual edits are overwritten.
+- **To change it**: edit the package's `preset.patch.yml` and `share/dsh-agent-presets/news-three-elements/` sources, or save a user preset with a different id; editing `$DSH_HOME/.agent-presets/news-three-elements/` directly is overwritten on the next activation.
 - The package's `news-skill` plugin writes the fetched skill package to `$DSH_HOME/.cache/news-three-elements/` — its only write operation.

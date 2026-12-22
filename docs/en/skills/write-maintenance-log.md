@@ -23,7 +23,7 @@ Language extension skills are discovered via the `translate-*` naming convention
   - The **item count must match across languages** — one item short is a missed translation, one extra is padding
 - **The shape rules are pinned as CI assertions** (`develop/check-maintenance-log.py`, run by `nix flake check`): **at least one `- ` item per summary** (a prose summary fails), zh summary ≤ 400 characters in total, matching item counts across languages, and note blocks that are single-line with an in-language marker. **Translations have no length gate** — Chinese, English and Japanese differ in information density (measured literal ratios, median: en 1.87, ja 1.17, pcn 1.03), so they are judged by a density-matched ratio
 - **Writes cross-repository chained-update records**: the main repo's entry records only the thin-wrapper coordinate change (`rev` / hash) and **links to the corresponding entry section in the sub-repo**; the sub-repo's entry records its own full version change — the two differ and are not duplicates
-  - Anchor derivation: ISO 8601 timestamp **lowercased → every character except `-` `_` replaced with `-`** (so `:` and `+` each become one `-`, existing `-` are kept)
+  - Anchor derivation: ISO 8601 timestamp **lowercased → delete every non-alphanumeric character except `-` `_`** (so `:` and `+` disappear and the time joins, existing `-` are kept; e.g. `2026-09-17T11:21:34+09:00` → `2026-09-17t1121340900`)
 - Sync across all available languages (auto-discovered via translate-* skills)
 - Auto-extracts summary from preceding skill (update check; nixkits-check-updates for NixKits) or git commit message
 - Unified format: ISO 8601 precise time, LIFO order, omit unchanged hashes
