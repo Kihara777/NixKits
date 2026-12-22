@@ -10,7 +10,7 @@
 - `site/index.json` api-balance 作者 `狐莉和小爪` 変更；四語 plugin docs 作者行 與 無障礙声明 link 追加；unstable rev/hash `bb7f077` 追従。判据：`nix flake check`・`nix build .#dsh-api-balance-unstable` 通過。
 
 | 提交 | 説明 |
-------|------|
+|------|------|
 | `3db5042` | chore(dsh-api-balance): 作者/無障礙 docs 與 索引 作者；unstable bb7f077 |
 
 ## 2026-12-23T06:25:00+09:00
