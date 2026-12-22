@@ -17,7 +17,7 @@ Gemini マルチモーダル委譲プラグイン（DeepSeek Harness）——ユ
 | ソースリポジトリ | <https://github.com/Kihara777/dsh-gemini-api> |
 | パッケージ名 | `@kihara777/dsh-gemini-api`（npm 未公開。配布は GitHub ソース + NixKits） |
 | 種別 | DSH プリセットプラグイン（ツール + 内蔵スキル） |
-| バージョン | `1.0.0` |
+| バージョン | `1.1.0` |
 | ライセンス | MITNC-1.0 |
 | NixKits 側の役割 | 薄いラッパーパッケージ（宣言的インストール用）、ソースは持たない |
 
@@ -56,3 +56,4 @@ dsh plugin --profile web add github:Kihara777/dsh-gemini-api
 - `gemini_delegate`：ユーザー同意後に Gemini 4 サブエージェントを起動（3D は Blender スクリプト）。二次確認を省略できるのはこの子だけ
 - 認可：ルート呼び出しは `askTimed`（120 秒 pending は送信なし）、エラー分類と有界リトライ、JSONL 使用台帳と設定可能な予算ガード
 - 内蔵 `gemini-multimodal` スキル：トリガー、同意、失敗、結果評価
+- DSH ネイティブ設定ページ：索引 / `dsh plugin add` の profile 級インストール後、Web の **プラグイン → Gemini API** で API キー・モデル・エンドポイントを設定（volatile で即時反映、プリセット級マウントでは非表示）

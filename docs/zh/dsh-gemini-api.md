@@ -17,7 +17,7 @@ Gemini 多模态委派插件（DeepSeek Harness）——经用户同意后，把
 | 源码仓库 | <https://github.com/Kihara777/dsh-gemini-api> |
 | 包名 | `@kihara777/dsh-gemini-api`（暂不发布 npm；渠道为 GitHub 源码 + NixKits） |
 | 类型 | DSH 预设插件（工具 + 内置技能） |
-| 版本 | `1.0.0` |
+| 版本 | `1.1.0` |
 | 许可 | MITNC-1.0 |
 | NixKits 侧角色 | 薄封装包（提供声明式安装），不承载源码 |
 
@@ -56,3 +56,4 @@ dsh plugin --profile web add github:Kihara777/dsh-gemini-api
 - `gemini_delegate`：用户同意后启动 Gemini 4 子代理（3D 走 Blender 脚本）；仅该子代理可免二次确认
 - 授权：主代理调用经 `askTimed` 提问（120 秒 pending 不外发）；错误分类与有界重试；JSONL 用量账本与可配置预算守卫
 - 内置 `gemini-multimodal` 技能：触发、确认、失败与结果评估
+- DSH 原生设置页：经索引 / `dsh plugin add` 作为 profile 级插件行安装后，在 Web 的 **插件 → Gemini API** 页配置 API 密钥、模型与端点（volatile 热更新；掌灯预设挂载不显示）

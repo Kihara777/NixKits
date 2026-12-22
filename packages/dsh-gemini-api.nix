@@ -14,7 +14,7 @@
 # dsh-skill）在运行时从宿主 dsh 树解析，因此不需要 npm 依赖树或 lockfile。
 stdenv.mkDerivation (finalAttrs: {
   pname = "dsh-gemini-api";
-  version = "1.0.0";
+  version = "1.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -22,8 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-gemini-api";
-    rev = "31718fcfec7525fc9620d6e8a9db1fdb2cd9357e";
-    hash = "sha256-qbQLFgP+Py+/99yHU1eM70N/5Ij9HRb8Jxlrjx35LR4=";
+    rev = "a8e46e51a5e4f3313d022feef5c3439a2cd1c0a9";
+    hash = "sha256-5iJ+BlXytFzl8rV9DycOJ1pRDGtVFlLe956h10QYZxg=";
   };
 
   dontBuild = true;
@@ -44,10 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
   installCheckPhase = ''
     runHook preInstallCheck
     pkgdir="$out/lib/node_modules/@kihara777/dsh-gemini-api"
-    for f in package.json cordis.patch.yml lib/index.js lib/register.js lib/gemini-api.js skills/gemini-multimodal/SKILL.md locale/zh.json locale/en.json docs/DETAIL.md icon.svg; do
+    for f in package.json cordis.patch.yml lib/index.js lib/client.js lib/config.js lib/register.js lib/gemini-api.js skills/gemini-multimodal/SKILL.md locale/zh.json locale/en.json docs/DETAIL.md icon.svg; do
       [ -e "$pkgdir/$f" ] || { echo "产物缺件：$f" >&2; exit 1; }
     done
-    echo "产物自检通过：插件入口、技能、locale 与文档齐备"
+    echo "产物自检通过：插件入口、浏览器设置页、技能、locale 与文档齐备"
     runHook postInstallCheck
   '';
 

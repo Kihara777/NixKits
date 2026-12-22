@@ -17,7 +17,7 @@ Gemini multi-modal 委譲 plugin（DeepSeek Harness）——利用者 同意後�
 | source repo | <https://github.com/Kihara777/dsh-gemini-api> |
 | package 名 | `@kihara777/dsh-gemini-api`（npm 未公開；配布 GitHub source + NixKits） |
 | 種別 | DSH preset plugin（tool + 内蔵 skill） |
-| 版 | `1.0.0` |
+| 版 | `1.1.0` |
 | license | MITNC-1.0 |
 | NixKits 役割 | 薄 wrapper package（宣言的 install 提供）。source 保持 不 |
 
@@ -55,3 +55,4 @@ dsh plugin --profile web add github:Kihara777/dsh-gemini-api
 - `gemini_delegate`：利用者 同意後 Gemini 4 subagent 起動（3D Blender script）；二次確認 省略 可 該子 限
 - 認可：root 呼出 `askTimed`（120 秒 pending 送信 無）、錯誤分類 與 有界 retry、JSONL 使用賬本 與 設定可能 予算 guard
 - 内蔵 `gemini-multimodal` skill：trigger、同意、失敗、結果評価
+- DSH native 設定 page：索引 / `dsh plugin add` 之 profile 級 install 後、Web 之 **插件 → Gemini API** 頁 中 API 密鑰・model・endpoint 設定（volatile 即時反映；預設級掛載 非表示）

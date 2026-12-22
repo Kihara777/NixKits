@@ -17,7 +17,7 @@ Gemini multimodal delegation plugin for DeepSeek Harness — sends multimodal ta
 | Source repository | <https://github.com/Kihara777/dsh-gemini-api> |
 | Package name | `@kihara777/dsh-gemini-api` (not published to npm; channels are GitHub source + NixKits) |
 | Type | DSH preset plugin (tools + embedded skill) |
-| Version | `1.0.0` |
+| Version | `1.1.0` |
 | License | MITNC-1.0 |
 | Role in NixKits | Thin wrapper package for declarative installation; does not host source |
 
@@ -56,3 +56,4 @@ Update both when upgrading; the general flow is in the `nix-flake-update-check` 
 - `gemini_delegate`: ask the user, then start a Gemini 4 subagent (3D via Blender scripts); only that child skips a second consent prompt
 - Authorization: root calls use `askTimed` (120s pending sends nothing); error taxonomy and bounded retries; JSONL usage ledger and configurable budget guards
 - Built-in `gemini-multimodal` skill: triggers, consent, failures, and result evaluation
+- DSH-native settings page: after a profile-level install (plugin index / `dsh plugin add`), configure the API key, models and endpoint on **Plugins → Gemini API** in Web (volatile live updates; preset mounts show no page)
