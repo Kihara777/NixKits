@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T04:15:00+09:00
+
+**概要**：dsh-api-balance-unstable を 0.3.0-rc.4.1 へ（main 9e76399）
+
+- `packages/dsh-api-balance-unstable.nix`：版 0.3.0-rc.4.1、rev `9e76399…`、src/npmDeps hash 回填；npm パッケージは peerDependencies 形態（出力は空 node_modules のみ、認証情報は宿主提供）；判据：`nix build .#dsh-api-balance-unstable` と `nix flake check` 全通過。安定版は新バージョン公開まで npm 0.3.0-rc.4 固定のまま。
+
+| コミット | 説明 |
+|------|------|
+| `cf95c45` | chore(dsh-api-balance): unstable を 0.3.0-rc.4.1 へ |
+
 ## 2026-12-23T00:18:00+09:00
 
 **概要**：dsh-api-balance-unstable を main 7522e49（起動失敗の即時報告）へ更新

@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T04:15:00+09:00
+
+**Summary**: dsh-api-balance-unstable to 0.3.0-rc.4.1 (main 9e76399)
+
+- `packages/dsh-api-balance-unstable.nix`: version 0.3.0-rc.4.1, rev `9e76399…`, src/npmDeps hashes backfilled; npm package is peerDependencies-based (output keeps only an empty node_modules; credentials come from the host); criteria: `nix build .#dsh-api-balance-unstable` and `nix flake check` pass. Stable remains pinned to npm 0.3.0-rc.4 until the new release is published.
+
+| Commit | Description |
+|------|------|
+| `cf95c45` | chore(dsh-api-balance): unstable to 0.3.0-rc.4.1 |
+
 ## 2026-12-23T00:18:00+09:00
 
 **Summary**: dsh-api-balance-unstable tracks main 7522e49 (fail-fast startup errors)
