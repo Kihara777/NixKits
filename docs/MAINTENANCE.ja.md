@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T23:35:00+09:00
+
+**概要**：dsh-api-balance 安定版を npm 0.3.0-rc.4 に固定し、main からビルドする -unstable を追加
+
+- `packages/dsh-api-balance.nix` を fetchurl npm tarball に変更（sha256 はレジストリと一致確認）；`dsh-api-balance-unstable.nix` を追加し main commit を固定；flake 出力と 2 アーキ workflow；docs/zh/en/ja/pcn 更新；判据：3 ビルド/チェック全通過
+
+| コミット | 説明 |
+|------|------|
+| `a8221c5` | feat(dsh-api-balance): 安定版 npm 固定 + main ビルド unstable |
+
 ## 2026-12-22T21:14:00+09:00
 
 **概要**：dsh-api-balance 0.1.76 追従（英日の内側音色タブ重複ラベル修正）

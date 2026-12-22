@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T23:35:00+09:00
+
+**摘要**：dsh-api-balance 稳定包锁定 npm 0.3.0-rc.4，新增 -unstable 从 main 构建
+
+- `packages/dsh-api-balance.nix` 改为 fetchurl npm tarball（sha256 已核对注册表一致）；新增 `dsh-api-balance-unstable.nix` 固定 main commit 构建；flake 输出与两架构 workflow；docs/zh/en/ja/pcn 更新；判据：`nix build .#dsh-api-balance`、`nix build .#dsh-api-balance-unstable`、`nix flake check` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `a8221c5` | feat(dsh-api-balance): 稳定包锁 npm 0.3.0-rc.4，新增 -unstable 从 main 构建 |
+
 ## 2026-12-22T21:14:00+09:00
 
 **摘要**：dsh-api-balance 0.1.76 跟进（英日内层音色标签重名修复）

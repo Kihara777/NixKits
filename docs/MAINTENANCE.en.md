@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T23:35:00+09:00
+
+**Summary**: dsh-api-balance stable wrapper pinned to npm 0.3.0-rc.4; new -unstable builds from main
+
+- `packages/dsh-api-balance.nix` now fetchurls the npm tarball (sha256 verified against registry); new `dsh-api-balance-unstable.nix` pins a main commit; flake output + two workflows; docs/zh/en/ja/pcn updated; criteria: `nix build .#dsh-api-balance`, `nix build .#dsh-api-balance-unstable`, `nix flake check` pass
+
+| Commit | Description |
+|------|------|
+| `a8221c5` | feat(dsh-api-balance): stable npm-pinned wrapper + main-built unstable |
+
 ## 2026-12-22T21:14:00+09:00
 
 **Summary**: dsh-api-balance 0.1.76 follow-up (inner voice tab duplicate label fix)
