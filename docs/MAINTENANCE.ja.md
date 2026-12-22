@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T21:07:00+09:00
+
+**概要**：dsh-api-balance 0.1.75 追従（エラーマップ/tr 遮蔽修正）
+
+- 薄ラッパー rev 4bbc3de、版 0.1.75、src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全通過
+
+| コミット | 説明 |
+|------|------|
+| `e9e53d8` | chore(dsh-api-balance): 0.1.75（エラーマップ/tr 遮蔽修正） |
+
 ## 2026-12-22T20:57:00+09:00
 
 **概要**：dsh-api-balance 0.1.74 追従（クライアント硬编码整理 + サーバーエラー三言語化）

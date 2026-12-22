@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T21:07:00+09:00
+
+**摘要**：dsh-api-balance 0.1.75 跟进（错误映射/tr 遮蔽修复）
+
+- 薄封装 rev 4bbc3de、版本 0.1.75；src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `e9e53d8` | chore(dsh-api-balance): 0.1.75（错误映射/tr 遮蔽修复） |
+
 ## 2026-12-22T20:57:00+09:00
 
 **摘要**：dsh-api-balance 0.1.74 跟进（客户端硬编码清理 + 服务端错误三语映射）
