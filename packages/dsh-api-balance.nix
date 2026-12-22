@@ -18,7 +18,7 @@
 # in the `nix-flake-update-check` skill.
 buildNpmPackage (finalAttrs: {
   pname = "dsh-api-balance";
-  version = "0.1.72";
+  version = "0.1.73";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -26,8 +26,8 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-api-balance";
-    rev = "0de358e608a37ab71095a9ddc146c2d841e84738";
-    hash = "sha256-E2GmZJUrdBPpK0HyIxVDK8xhxwAe7U1fOp3bxByP7vk=";
+    rev = "4bed1be27aecc63926a32d693debb2ab520af884";
+    hash = "sha256-iBQ+Mq/lVcmZYlLkysw4FiFHC/SugsQxuVwSterfSx8=";
   };
 
   # dsh ecosystem packages declare peers against same-release prereleases;
@@ -38,7 +38,7 @@ buildNpmPackage (finalAttrs: {
   # Pure JS plugin (lib/index.js + lib/client.js committed); no build script.
   dontNpmBuild = true;
 
-  npmDepsHash = "sha256-Yks2/kh2D4JDxtNlq1YO9BsufuvI5VMzVfslXeGbJKU=";
+  npmDepsHash = "sha256-uCTBtIjA97M+qUrMs2Moy8X5amMlHpqFYhHmuyTiv2M=";
 
   meta = {
     description = "API 用量余额插件 for the DeepSeek Harness — webui 用量显示旁添加「用量 / 开销」标签切换，开销视图展示当前 API KEY 的账户余额信息（DeepSeek /user/balance）";
