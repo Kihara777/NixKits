@@ -19,7 +19,10 @@ DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量
 | 稳定版 | `0.3.0-rc.4`（版本与 release tag 跟随当前 DSH 版本） |
 | 类型 | DSH Host + Client 插件 |
 | 许可 | MITNC-1.0 |
+| 作者 | 狐莉和小爪 |
 | NixKits 侧角色 | 薄封装：稳定包锁 npm tarball；unstable 包从 GitHub `main` 构建 |
+
+无障碍声明见 [插件仓库 README](https://github.com/Kihara777/dsh-api-balance#无障碍声明)。
 
 ## 安装
 
