@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T06:45:00+09:00
+
+**概要**：dsh-api-balance の作者を狐莉和小爪に変更、アクセシビリティ声明を追加；索引の作者も更新
+
+- `site/index.json` の api-balance 作者を `狐莉和小爪` に変更；四言語プラグイン docs に作者行とアクセシビリティ声明リンクを追加；unstable rev/hash を `bb7f077` へ。判据：`nix flake check`・`nix build .#dsh-api-balance-unstable` 通過。
+
+| コミット | 説明 |
+|------|------|
+| `3db5042` | chore(dsh-api-balance): 作者/アクセシビリティ docs と索引作者；unstable bb7f077 |
+
 ## 2026-12-23T06:25:00+09:00
 
 **概要**：dsh-api-balance unstable を 73a1216 に追従

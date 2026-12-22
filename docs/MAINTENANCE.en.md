@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T06:45:00+09:00
+
+**Summary**: dsh-api-balance author set to 狐莉和小爪 with accessibility statement; index author updated
+
+- `site/index.json` api-balance author is now `狐莉和小爪`; four-language plugin docs gain the author row and accessibility statement link; unstable rev/hash track `bb7f077`. Criteria: `nix flake check` and `nix build .#dsh-api-balance-unstable` pass.
+
+| Commit | Description |
+|------|------|
+| `3db5042` | chore(dsh-api-balance): author/accessibility docs and index author; unstable bb7f077 |
+
 ## 2026-12-23T06:25:00+09:00
 
 **Summary**: dsh-api-balance unstable tracks 73a1216

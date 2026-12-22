@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T06:45:00+09:00
+
+**摘要**：dsh-api-balance 作者改狐莉和小爪、补无障碍声明；索引作者更新
+
+- `site/index.json` 的 api-balance 作者改为 `狐莉和小爪`；四语插件文档补作者行与无障碍声明链接；unstable rev/hash 跟到 `bb7f077`。判据：`nix flake check`、`nix build .#dsh-api-balance-unstable` 通过。
+
+| 提交 | 说明 |
+|------|------|
+| `3db5042` | chore(dsh-api-balance): 作者/无障碍文档与索引作者；unstable bb7f077 |
+
 ## 2026-12-23T06:25:00+09:00
 
 **摘要**：dsh-api-balance unstable 跟进 73a1216
