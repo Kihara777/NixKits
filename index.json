@@ -21,6 +21,13 @@
           "en": "Multimodal",
           "zh": "多模态"
         }
+      },
+      "preset": {
+        "title": {
+          "en": "Agent presets",
+          "zh": "Agent 预设",
+          "ja": "Agent プリセット"
+        }
       }
     }
   },
@@ -51,6 +58,44 @@
           "publishTimestamp": 1797948954,
           "source": {
             "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@kihara777/dsh-preset-news-three-elements",
+      "title": {
+        "en": "News Three Elements mode",
+        "zh": "新闻三要素模式",
+        "ja": "ニュース三要素モード"
+      },
+      "description": {
+        "en": "Agent preset for the News Three Elements read-only newsroom mode: online skill package, three-way opening picker, Simplified-Chinese and sourcing gates, read-only guard.",
+        "zh": "新闻三要素模式 Agent 预设：只读创作模式，在线技能包、开场三选一、简体中文门与取材门、只读守卫。",
+        "ja": "ニュース三要素モードの Agent プリセット：閲覧専用の創作モード、オンライン技能パッケージ、開始時の三択、簡体中文ゲートと取材ゲート、閲覧専用ガード。"
+      },
+      "icon": "https://raw.githubusercontent.com/Kihara777/NixKits/4dbd8afd56b6bfd050ad3d8326b4029b609bbac5/packages/dsh-preset-news-three-elements/icon.svg",
+      "author": "Kihara777",
+      "homepage": "https://github.com/Kihara777/NixKits/tree/main/packages/dsh-preset-news-three-elements",
+      "repository": {
+        "url": "https://github.com/Kihara777/NixKits",
+        "directory": "packages/dsh-preset-news-three-elements"
+      },
+      "metadata": {
+        "category": "preset"
+      },
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1797977778,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Kihara777/NixKits",
+            "commit": "4dbd8afd56b6bfd050ad3d8326b4029b609bbac5",
+            "path": "packages/dsh-preset-news-three-elements"
           },
           "engines": {
             "dsh": "^0.3.0-rc.4"
