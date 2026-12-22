@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:05:26+09:00
+
+**概要**：dsh-voice から extraModelVersions を削除；公式モデル 7 バリアントのハッシュ回填；dsh-api-balance を 85434af へ追従
+
+- 公式量子化バリアントはプラグイン側のプリセット（HF URL/sha256 内蔵）から必要時にダウンロード；モジュールは既定モデル・キャッシュディレクトリ・環境変数のみ保持
+- breeze-tts-model の 7 バリアントに sha256 を回填（公式 tree API の lfs.oid；q8_0 は実機検証値と一致）；判据：`nix flake check` 全通過、`nix build .#dsh-api-balance` 成功
+
+| コミット | 説明 |
+|------|------|
+| `0619904` | refactor(dsh-voice): extraModelVersions を削除しバリアントはプラグイン预设へ |
+| `4f4c063` | fix(breeze-tts-model): 公式 7 バリアントの sha256 を回填 |
+| `32d29f4` | chore(dsh-api-balance): 薄ラッパー 85434af 追従 |
+
 ## 2026-12-22T17:52:00+09:00
 
 **概要**：ゴミ掃除技能の dry-run 入口を「模擬/只読/測試 + 既定キーワード」に拡張

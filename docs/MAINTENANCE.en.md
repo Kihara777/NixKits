@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:05:26+09:00
+
+**Summary**: dsh-voice removes extraModelVersions; official model hashes filled; dsh-api-balance follows 85434af
+
+- Official quantization variants are now preset in the plugin (built-in HF URLs/sha256) and downloaded on demand; the module keeps only the default model, cache dir, and env vars
+- Filled sha256 for all seven breeze-tts-model variants (official tree API lfs.oid; q8_0 matches the locally verified file). Criteria: `nix flake check` passes, `nix build .#dsh-api-balance` succeeds
+
+| Commit | Description |
+|------|------|
+| `0619904` | refactor(dsh-voice): drop extraModelVersions; plugin presets handle variants |
+| `4f4c063` | fix(breeze-tts-model): fill official sha256 for seven variants |
+| `32d29f4` | chore(dsh-api-balance): wrapper bump to 85434af |
+
 ## 2026-12-22T17:52:00+09:00
 
 **Summary**: garbage-cleanup dry-run entry now accepts 模拟/只读/测试 prefixed default keywords

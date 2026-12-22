@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:05:26+09:00
+
+**摘要**：dsh-voice 移除 extraModelVersions；官方模型 7 分支 hash 回填；dsh-api-balance 跟进 85434af
+
+- 官方量化分支改为插件预设（内置 HF URL/sha256）按需下载；模块只保留默认模型、模型缓存目录与环境变量
+- 补全 breeze-tts-model 7 档 sha256（官方 tree API lfs.oid；q8_0 与本机实测一致）；判据：`nix flake check` 全过、`nix build .#dsh-api-balance` 成功
+
+| 提交 | 说明 |
+|------|------|
+| `0619904` | refactor(dsh-voice): 移除 extraModelVersions，量化分支由插件预设下载 |
+| `4f4c063` | fix(breeze-tts-model): 回填官方 7 个量化分支的 sha256 |
+| `32d29f4` | chore(dsh-api-balance): 薄封装跟进 85434af |
+
 ## 2026-12-22T17:52:00+09:00
 
 **摘要**：垃圾清理技能 dry-run 入口扩展为「模拟/只读/测试 + 默认关键词」

@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T18:05:26+09:00
+
+**摘要**：dsh-voice extraModelVersions 削除；公式 model 7 variant hash 回填；dsh-api-balance 85434af 追従
+
+- 公式量化 variant 插件 预设（HF URL/sha256 内蔵）按需 download；模塊 既定 model・cache 目録・環境変数 限 保持
+- breeze-tts-model 7 variant sha256 回填（公式 tree API lfs.oid；q8_0 実機検証値 一致）；判据：`nix flake check` 全過、`nix build .#dsh-api-balance` 成功
+
+| 提交 | 説明 |
+|------|------|
+| `0619904` | refactor(dsh-voice): extraModelVersions 削除、variant 插件预设 download |
+| `4f4c063` | fix(breeze-tts-model): 公式 7 variant sha256 回填 |
+| `32d29f4` | chore(dsh-api-balance): 薄 wrapper 85434af 追従 |
+
 ## 2026-12-22T17:52:00+09:00
 
 **摘要**：塵掃除技能 dry-run 入口 拡張为「模擬/只読/測試 + 既定关键词」
