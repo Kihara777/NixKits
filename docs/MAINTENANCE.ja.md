@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T20:27:00+09:00
+
+**概要**：dsh-api-balance 0.1.73 追従（音声設定 4 サブタブ）
+
+- 薄ラッパー rev 4bed1be、版 0.1.73、src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全通過
+
+| コミット | 説明 |
+|------|------|
+| `2e6a6cd` | chore(dsh-api-balance): 0.1.73（音声設定 4 サブタブ） |
+
 ## 2026-12-22T20:12:00+09:00
 
 **概要**：dsh-api-balance 0.1.72 追従（可視音声設定の三言語化）

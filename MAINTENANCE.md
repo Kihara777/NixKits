@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T20:27:00+09:00
+
+**摘要**：dsh-api-balance 0.1.73 跟进（语音设置四子标签）
+
+- 薄封装 rev 4bed1be、版本 0.1.73；src 与 npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `2e6a6cd` | chore(dsh-api-balance): 0.1.73（语音设置四子标签） |
+
 ## 2026-12-22T20:12:00+09:00
 
 **摘要**：dsh-api-balance 0.1.72 跟进（可见语音设置三语化）
