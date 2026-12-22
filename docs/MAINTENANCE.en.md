@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T05:15:00+09:00
+
+**Summary**: dsh-voice gains devMode; unstable tracks 99d17b9
+
+- `modules/dsh-voice.nix` adds `services.dsh-voice.devMode` (default true; false writes plugin config `devMode: false` to force-disable developer mode); unstable rev/hash updated. Criteria: `nix build .#dsh-api-balance-unstable` and `nix flake check` pass.
+
+| Commit | Description |
+|------|------|
+| `63b91be` | feat(dsh-voice): devMode declarative switch; unstable to 99d17b9 |
+
 ## 2026-12-23T05:00:00+09:00
 
 **Summary**: add NixKits DSH plugin index and gh-pages publishing

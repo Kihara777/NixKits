@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T05:15:00+09:00
+
+**摘要**：dsh-voice devMode 追加；unstable 99d17b9 追従
+
+- `modules/dsh-voice.nix` 追加 `services.dsh-voice.devMode`（既定 true、false 時 plugin 設定 `devMode: false` 書 開発者 mode 強制無効）；unstable rev/hash 更新。判据：`nix build .#dsh-api-balance-unstable`・`nix flake check` 通過。
+
+| 提交 | 説明 |
+|------|------|
+| `63b91be` | feat(dsh-voice): devMode 宣言 switch；unstable 99d17b9 追従 |
+
 ## 2026-12-23T05:00:00+09:00
 
 **摘要**：追加 NixKits DSH 插件索引 與 gh-pages 発布

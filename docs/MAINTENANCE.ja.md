@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T05:15:00+09:00
+
+**概要**：dsh-voice に devMode 追加；unstable を 99d17b9 へ
+
+- `modules/dsh-voice.nix` に `services.dsh-voice.devMode`（既定 true、false でプラグイン設定 `devMode: false` を書き開発者モードを強制無効化）；unstable の rev/hash を更新。判据：`nix build .#dsh-api-balance-unstable`・`nix flake check` 通過。
+
+| コミット | 説明 |
+|------|------|
+| `63b91be` | feat(dsh-voice): devMode 宣言スイッチ；unstable を 99d17b9 へ |
+
 ## 2026-12-23T05:00:00+09:00
 
 **概要**：NixKits DSH プラグイン索引と gh-pages 公開を追加
