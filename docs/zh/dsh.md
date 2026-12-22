@@ -210,9 +210,9 @@ NixKits 以 DSH 插件索引 format 1 发布可直接安装的 DSH bundle：
 > （模块并进 `$DSH_HOME/profiles/<profile>/cordis.patch.yml`），插件行正文**逐字**取自该包里的
 > `preset.patch.yml`。0.1.x 的两种旧路（`nixosMode`/`maintenanceMode` 的 seed-once 目录复制、
 > `newsThreeElements` 的额外 roster root）都已随上游删除——`roots` 机制整体不存在了。
-> 新闻三要素模式是唯一仍需内容目录的：它的插件是预设自带的文件（不是 npm 包），模块把它组装到
+> 新闻三要素模式是唯一仍需内容目录的：它的插件是预设自带的文件，模块把它组装到
 > `$DSH_HOME/.agent-presets/news-three-elements/`（整体重建、非 seed-once），patch 行以相对
-> 路径引用。各模式的行为、组合结构与维护规则见上表文档。
+> 路径引用。（2026-12-23 起同一包目录也可作 DSH bundle 经插件索引安装，自带插件行改用包内子路径导出名——两条路线择一。）各模式的行为、组合结构与维护规则见上表文档。
 
 > **部署侧还有两个不随本仓分发的模式**：私有模式 A（order 12）与 私有模式 B
 > （order 14）。它们的内容源在私有仓（Kitsunome），但 0.2.0 的形态与上面三个

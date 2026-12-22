@@ -196,7 +196,7 @@ NixKits は直接インストール可能な DSH bundle を format 1 の DSH プ
 }
 ```
 
-> **0.2.0 以降、配布方式はただ一つ**：各モードは一本の `@deepseek-ai/dsh-agent-preset` patch 行であり（モジュールが `$DSH_HOME/profiles/<profile>/cordis.patch.yml` へ差し込む）、プラグイン行の本文はそのパッケージの `preset.patch.yml` から**逐字**取る。0.1.x の二経路（`nixosMode`/`maintenanceMode` の seed-once ディレクトリ複製、`newsThreeElements` の roster 追加根）は上流の変更とともに消えた——`roots` 機構自体が存在しない。内容ディレクトリを要するのは新闻三要素模式だけである：そのプラグインは npm パッケージではなくプリセット同梱のファイルなので、モジュールが `$DSH_HOME/.agent-presets/news-three-elements/` へ組み立て（整体再構築、seed-once ではない）、patch 行は相対経路で参照する。各モードの挙動・組合構造・保守規則は上表の文書を参照。
+> **0.2.0 以降、配布方式はただ一つ**：各モードは一本の `@deepseek-ai/dsh-agent-preset` patch 行であり（モジュールが `$DSH_HOME/profiles/<profile>/cordis.patch.yml` へ差し込む）、プラグイン行の本文はそのパッケージの `preset.patch.yml` から**逐字**取る。0.1.x の二経路（`nixosMode`/`maintenanceMode` の seed-once ディレクトリ複製、`newsThreeElements` の roster 追加根）は上流の変更とともに消えた——`roots` 機構自体が存在しない。内容ディレクトリを要するのは新闻三要素模式だけである：そのプラグインはプリセット同梱のファイルなので、モジュールが `$DSH_HOME/.agent-presets/news-three-elements/` へ組み立て（整体再構築、seed-once ではない）、patch 行は相対経路で参照する。（2026-12-23 以降は同じパッケージディレクトリをプラグイン索引からインストール可能な DSH bundle としても使える——内蔵プラグイン行はパッケージのサブパス export 名になる。二経路はどちらか一方。）各モードの挙動・組合構造・保守規則は上表の文書を参照。
 
 > **本リポジトリが配布しないモードが展開側に二つある**：私有モード A（私有モード A、order 12）と 私有モード B（私有モード B、order 14）。内容の出所は私有リポジトリ（Kitsunome）だが、0.2.0 の形態は上の三つと全く同じ——patch 行一本 + `$DSH_HOME/.agent-presets/<id>/` へ組み立てた内容ディレクトリで、錨は `new URL('../../.agent-presets/<id>/', baseUrl)`（**私有モード B がリポジトリに入ったのは 2026-10-02**、それ以前は展開副本が唯一の実体で、リポジトリも播種も無かった）。両者の一致性検査もそちら側にある：该侧的派生检查脚本。
 
