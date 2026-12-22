@@ -55,7 +55,7 @@ NixKits は二つのラッパーパッケージを提供します：
 
 > ⚠️ **方式 A と併用しない**——同じ entry id を重複登録してしまう。
 
-`services.dsh-voice` は環境変数の注入に加え、DSH 起動時に `~/.config/dsh-api-balance/config.json`（`source: "nixos"`、権限 0600）を宣言的に生成してプラグインの音声設定として使います。通常の Linux ユーザーは同じスキーマを手書きできます。NixOS の外部サービスモードでは音声状態・朗読・クローン音色だけを表示し、モデル既定は `services.dsh-voice.breeze.model` で決まります。
+`services.dsh-voice` は環境変数の注入に加え、DSH 起動時に `~/.config/dsh-api-balance/config.json`（`source: "nixos"`、権限 0600）を宣言的に生成してプラグインの音声設定として使います。`services.dsh-voice.devMode = false` は `devMode: false` を書き込み、プラグインの隠し開発者モードを強制無効化します（既定 true）。通常の Linux ユーザーは同じスキーマを手書きできます。NixOS の外部サービスモードでは音声状態・朗読・クローン音色だけを表示し、モデル既定は `services.dsh-voice.breeze.model` で決まります。
 
 ## ラッパーの更新
 

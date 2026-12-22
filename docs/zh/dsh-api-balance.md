@@ -55,7 +55,7 @@ NixKits 提供两个封装包：
 
 > ⚠️ **不要与方式 A 同时使用**——两者注册同一 entry id 会重复。
 
-`services.dsh-voice` 除注入环境变量外，还会在 DSH 启动时声明式生成 `~/.config/dsh-api-balance/config.json`（`source: "nixos"`，权限 0600）作为插件的语音配置；普通 Linux 用户可手写同一 schema。NixOS 外部服务模式下插件只显示语音状态、朗读与克隆音色，模型默认由 `services.dsh-voice.breeze.model` 决定。
+`services.dsh-voice` 除注入环境变量外，还会在 DSH 启动时声明式生成 `~/.config/dsh-api-balance/config.json`（`source: "nixos"`，权限 0600）作为插件的语音配置；`services.dsh-voice.devMode = false` 会写入 `devMode: false` 强制禁用插件隐藏开发者模式（默认 true）；普通 Linux 用户可手写同一 schema。NixOS 外部服务模式下插件只显示语音状态、朗读与克隆音色，模型默认由 `services.dsh-voice.breeze.model` 决定。
 
 ## 封装更新方式
 

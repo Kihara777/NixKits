@@ -55,7 +55,7 @@ NixKits provides two wrapper packages:
 
 > ⚠️ **Do not combine with route A** — both register the same entry id and would duplicate it.
 
-Besides injecting environment variables, `services.dsh-voice` declaratively generates `~/.config/dsh-api-balance/config.json` (`source: "nixos"`, mode 0600) when DSH starts as the plugin voice configuration; ordinary Linux users can hand-write the same schema. In NixOS external-service mode the plugin shows only voice status, playback and cloned voice; the model default comes from `services.dsh-voice.breeze.model`.
+Besides injecting environment variables, `services.dsh-voice` declaratively generates `~/.config/dsh-api-balance/config.json` (`source: "nixos"`, mode 0600) when DSH starts as the plugin voice configuration; `services.dsh-voice.devMode = false` writes `devMode: false` to force-disable the plugin hidden developer mode (default true); ordinary Linux users can hand-write the same schema. In NixOS external-service mode the plugin shows only voice status, playback and cloned voice; the model default comes from `services.dsh-voice.breeze.model`.
 
 ## Updating the wrappers
 
