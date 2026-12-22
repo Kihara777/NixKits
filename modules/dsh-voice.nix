@@ -57,6 +57,7 @@ let
   # 用户目录文件；普通 Linux 用户也可以手写同一份 schema（env 仍兼容且优先）。
   pluginConfig = {
     source = "nixos";
+    devMode = cfg.devMode;
     voice = {
       endpoint = "http://127.0.0.1:${toString cfg.breeze.port}";
       id = cfg.voiceId;
@@ -188,6 +189,16 @@ in
       description = ''
         已注册的音色 id（Breeze `--voices-dir` 里的 .breeze 文件）。
         设了它就不必每次传参考音频——参考已经编码进那个文件。
+      '';
+    };
+
+    devMode = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        是否允许用量环插件的隐藏开发者模式（关于页连续点击版本号解锁）。
+        false 会写入配置文件的 `devMode: false`，强制禁用开发者模式；
+        此时连续点击版本号只会给出提示。
       '';
     };
 
