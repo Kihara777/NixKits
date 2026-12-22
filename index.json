@@ -37,7 +37,7 @@
         "zh": "在 WebUI 用量圆环弹出面板显示余额、用量明细、图表、服务状态，支持本地 Breeze 语音与模型/克隆音色设置。"
       },
       "icon": "https://raw.githubusercontent.com/Kihara777/dsh-api-balance/main/assets/icon-180.png",
-      "author": "Kihara777",
+      "author": "狐莉和小爪",
       "homepage": "https://github.com/Kihara777/dsh-api-balance#readme",
       "repository": {
         "url": "https://github.com/Kihara777/dsh-api-balance"
