@@ -168,7 +168,7 @@ NixKits publishes directly installable DSH bundles as a format-1 DSH plugin inde
 
 - URL: <https://kihara777.github.io/NixKits/index.json> (source `site/index.json`; published to gh-pages by `.github/workflows/publish-plugin-index.yml` on pushes to main)
 - Usage: enable the experimental Custom plugin indexes bundle in DSH → Plugins → Discover → Add index source → enter the URL above
-- Listed: `@kihara777/dsh-api-balance` (published npm version) and `@kihara777/dsh-gemini-api` (commit-pinned GitHub version)
+- Listed: `@kihara777/dsh-api-balance` (published npm version), `@kihara777/dsh-gemini-api` (commit-pinned GitHub version) and `@kihara777/dsh-preset-news-three-elements` (commit-pinned GitHub version; the bundle form of News Three Elements mode)
 - Only bundles declaring `dsh.bundle` and installable by the DSH plugin manager are listed; plugins injected only through `nixkits.dsh.plugins.packages` / the NixOS module (`dsh-nixos-shell`, `dsh-webauthn-host`, `dsh-ajar-plugin`, …) are not in the index.
 
 ## Modes
@@ -179,7 +179,7 @@ A "mode" is a dsh **Agent preset**: each mode is one session shape with its own 
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | validates the NixOS host at initialization (non-NixOS denies all execution); loads `nixos_shell` / `nixos_cli` and the development prompts | inside the dsh-nixos-shell package, as a **profile patch row** | [modes/nixos.md](modes/nixos.md) |
 | 狐莉模式 | `fuli` | derived from NixOS模式, then appends two blocks: **maintenance** (the maintenance/documentation/update-check skills that `maintenance-skills` registers by default minus the exclusion list, plus `translate-*` and the layered maintenance workflow) and **reverse** (`rea-mcp` bridges the REA MCP server into this session — the full ~207 `mcp__rea__*` tools, visible only to this session) | inside the dsh-nixos-shell package, as a **profile patch row** | [modes/fuli.md](modes/fuli.md) |
-| 新闻三要素模式 | `news-three-elements` | a read-only creation mode derived from minimal mode: the "three elements of news" are the three protagonists who must all appear; material comes first (only what cannot be tied back is refused), co-created material is searched and re-skinned (no search, no dispatch), online skill package, opening picker, anything not in Simplified Chinese refused | **standalone package** `dsh-preset-news-three-elements`, as a **profile patch row + content directory** | [modes/news-three-elements.md](modes/news-three-elements.md) |
+| 新闻三要素模式 | `news-three-elements` | a read-only creation mode derived from minimal mode: the "three elements of news" are the three protagonists who must all appear; material comes first (only what cannot be tied back is refused), co-created material is searched and re-skinned (no search, no dispatch), online skill package, opening picker, anything not in Simplified Chinese refused | **standalone package** `dsh-preset-news-three-elements`, as a **profile patch row + content directory**; the same directory is also a DSH bundle installable through the plugin index (`cordis.patch.yml`) | [modes/news-three-elements.md](modes/news-three-elements.md) |
 
 ```nix
 {

@@ -9,7 +9,7 @@
 | Item | Value |
 |------|-------|
 | Mode id | `news-three-elements` |
-| Distribution | **standalone package** `dsh-preset-news-three-elements` (`packages/dsh-preset-news-three-elements.nix`), merged into the profile as one `@deepseek-ai/dsh-agent-preset` patch row (`preset.patch.yml`); preStart assembles the package's `share/dsh-agent-presets/news-three-elements` into `$DSH_HOME/.agent-presets/news-three-elements/` |
+| Distribution | **standalone package** `dsh-preset-news-three-elements` (`packages/dsh-preset-news-three-elements.nix`), merged into the profile as one `@deepseek-ai/dsh-agent-preset` patch row (`preset.patch.yml`); preStart assembles the package's `share/dsh-agent-presets/news-three-elements` into `$DSH_HOME/.agent-presets/news-three-elements/`. **The same directory is also an installable DSH bundle through the NixKits plugin index** (`cordis.patch.yml`, internal plugins by package subpath exports) — pick one route |
 | Enable option | `nixkits.dsh.presets.newsThreeElements = true` |
 | Optional package override | `nixkits.dsh.presets.newsThreeElementsPackage` (defaults to `pkgs.dsh-preset-news-three-elements`) |
 | Derived from | minimal mode (the `minimal` preset shipped with dsh) |
@@ -36,9 +36,17 @@
 | `tool-fs` / `tool-fs-search` / `tool-web` / `tool-skill` / `tool-ask-user` | dsh built-in | the read-only surface |
 | `news-skill` / `news-opening` / `news-language` / `news-material` / `readonly-gate` | this package's `plugins/*.js` | online fetching, opening picker, language gate, sourcing gate (no search, no dispatch), read-only guard |
 
-The package's plugins are mounted by paths relative to the profile (`../../.agent-presets/news-three-elements/plugins/*.js`) — in dsh 0.2.0 `baseUrl` is the profile directory, not the preset directory; the plugins import nothing but Node builtins, so the assembled directory resolves without node_modules.
+On the declarative route the package's plugins are mounted by paths relative to the profile (`../../.agent-presets/news-three-elements/plugins/*.js`) — in dsh 0.2.0 `baseUrl` is the profile directory, not the preset directory; the plugins import nothing but Node builtins, so the assembled directory resolves without node_modules. The bundle route (`cordis.patch.yml`) spells those five rows as package subpath exports (`@kihara777/dsh-preset-news-three-elements/<id>`), which resolve once the plugin manager has installed the package into the profile's node_modules.
 
 ## Install
+
+Pick **one** route — enabling both collides on the same preset id `news-three-elements`:
+
+### Route A: DSH plugin index (bundle)
+
+Enable the experimental Custom plugin indexes bundle in DSH → Plugins → Discover → Add index source <https://kihara777.github.io/NixKits/index.json> → install `@kihara777/dsh-preset-news-three-elements`. 新闻三要素模式 then appears in the Agent preset list for new sessions.
+
+### Route B: NixOS declarative
 
 ```nix
 {
@@ -54,6 +62,7 @@ Once `nix flake check` passes and `nixos apply` completes, 新闻三要素模式
 
 ## Notes
 
+- **Two distribution routes**: `preset.patch.yml` (NixOS declarative) and `cordis.patch.yml` (bundle) differ only in the `name` of the five internal plugin rows; `develop/check-preset-derivation.py` verifies they stay aligned, and `package.json` declares `engines.dsh` as `^0.3.0-rc.4`.
 - **Wholesale rebuild, not seed-once**: preStart assembles the package's content directory into `$DSH_HOME/.agent-presets/news-three-elements/` (rm -rf then copy; the package is the single source); upgrades/activation overwrite it, and manual edits are overwritten.
 - **To change it**: edit the package's `preset.patch.yml` and `share/dsh-agent-presets/news-three-elements/` sources, or save a user preset with a different id; editing `$DSH_HOME/.agent-presets/news-three-elements/` directly is overwritten on the next activation.
 - The package's `news-skill` plugin writes the fetched skill package to `$DSH_HOME/.cache/news-three-elements/` — its only write operation.

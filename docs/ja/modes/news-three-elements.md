@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |------|-----|
 | モード id | `news-three-elements` |
-| 配布方式 | **独立パッケージ** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`）。`@deepseek-ai/dsh-agent-preset` patch 行（`preset.patch.yml`）1 本として profile へ併合し、preStart がパッケージ内 `share/dsh-agent-presets/news-three-elements` を `$DSH_HOME/.agent-presets/news-three-elements/` へ整体組立 |
+| 配布方式 | **独立パッケージ** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`）。`@deepseek-ai/dsh-agent-preset` patch 行（`preset.patch.yml`）1 本として profile へ併合し、preStart がパッケージ内 `share/dsh-agent-presets/news-three-elements` を `$DSH_HOME/.agent-presets/news-three-elements/` へ整体組立。**同一ディレクトリは NixKits プラグイン索引からインストール可能な DSH bundle でもある**（`cordis.patch.yml`、内蔵プラグインはパッケージのサブパス export 名）——二つの経路はどちらか一方のみ |
 | 有効化オプション | `nixkits.dsh.presets.newsThreeElements = true` |
 | パッケージ上書き（任意） | `nixkits.dsh.presets.newsThreeElementsPackage`（既定 `pkgs.dsh-preset-news-three-elements`） |
 | 派生元 | 極簡模式（dsh 同梱の `minimal` プリセット） |
@@ -36,9 +36,17 @@
 | `tool-fs` / `tool-fs-search` / `tool-web` / `tool-skill` / `tool-ask-user` | dsh 内蔵 | 読取専用サーフェス |
 | `news-skill` / `news-opening` / `news-language` / `news-material` / `readonly-gate` | 本パッケージ `plugins/*.js` | オンライン取得、開始時問答、言語ゲート、取材ゲート（検索が無ければ発稿不可）、読取専用ガード |
 
-パッケージ内プラグインは profile からの相対経路（`../../.agent-presets/news-three-elements/plugins/*.js`）でマウントする——dsh 0.2.0 の `baseUrl` はプロファイルディレクトリ（プリセットディレクトリではない）；プラグインは Node 組み込みモジュールのみに依存するため、組み立てたディレクトリで解決でき、node_modules は不要。
+宣言経路のパッケージ内プラグインは profile からの相対経路（`../../.agent-presets/news-three-elements/plugins/*.js`）でマウントする——dsh 0.2.0 の `baseUrl` はプロファイルディレクトリ（プリセットディレクトリではない）；プラグインは Node 組み込みモジュールのみに依存するため、組み立てたディレクトリで解決でき、node_modules は不要。bundle 経路（`cordis.patch.yml`）はこの 5 行をパッケージのサブパス export 名（`@kihara777/dsh-preset-news-three-elements/<id>`）にし、プラグインマネージャーが profile の node_modules へインストールしたあと解決される。
 
 ## インストール
+
+二つの経路は**どちらか一方**（両方有効にすると同じプリセット id `news-three-elements` が衝突する）：
+
+### 方式 A：DSH プラグイン索引（bundle）
+
+DSH で実験的「カスタム プラグイン索引」を有効化 → プラグイン → 発見 → 索引ソース <https://kihara777.github.io/NixKits/index.json> を追加 → `@kihara777/dsh-preset-news-three-elements` をインストール。新規セッションの Agent プリセット一覧に「新闻三要素模式」が現れる。
+
+### 方式 B：NixOS 宣言
 
 ```nix
 {
@@ -54,6 +62,7 @@
 
 ## 注意
 
+- **二つの配布経路**：`preset.patch.yml`（NixOS 宣言）と `cordis.patch.yml`（bundle）の本文は、内蔵 5 プラグイン行の `name` だけが異なる。`develop/check-preset-derivation.py` が一致を検査し、`package.json` の `engines.dsh` は `^0.3.0-rc.4` を宣言する。
 - **整体再構築で seed-once ではない**：preStart がパッケージ内の内容ディレクトリを `$DSH_HOME/.agent-presets/news-three-elements/` へ組み立てる（rm -rf 後にコピー、パッケージが唯一の出所）。更新/活性化で上書きされ、手編集も上書きされる。
 - **変更したい場合**：パッケージ内 `preset.patch.yml` と `share/dsh-agent-presets/news-three-elements/` の源を変更するか、別 id のユーザープリセットとして保存する；`$DSH_HOME/.agent-presets/news-three-elements/` を直接編集すると次の活性化で上書きされる。
 - パッケージ内プラグイン `news-skill` は取得した技能パッケージを `$DSH_HOME/.cache/news-three-elements/` へ書き込む——これが唯一の書込み操作である。

@@ -179,7 +179,7 @@ NixKits 以 DSH 插件索引 format 1 发布可直接安装的 DSH bundle：
 
 - 地址：<https://kihara777.github.io/NixKits/index.json>（源文件 `site/index.json`，push 到 main 后由 `.github/workflows/publish-plugin-index.yml` 发布到 gh-pages）
 - 用法：DSH 开启实验性「自定义插件索引」→ 插件 → 发现 → 添加索引源 → 填入上面的 URL
-- 收录：`@kihara777/dsh-api-balance`（npm 已发布版本）与 `@kihara777/dsh-gemini-api`（GitHub commit 钉住版本）
+- 收录：`@kihara777/dsh-api-balance`（npm 已发布版本）、`@kihara777/dsh-gemini-api`（GitHub commit 钉住版本）与 `@kihara777/dsh-preset-news-three-elements`（GitHub commit 钉住版本；新闻三要素模式的 bundle 形态）
 - 只收录声明 `dsh.bundle`、可由 DSH 插件管理器安装的 bundle；`dsh-nixos-shell`、`dsh-webauthn-host`、`dsh-ajar-plugin` 等由 `nixkits.dsh.plugins.packages` / NixOS 模块注入的插件不在索引中。
 
 ## 模式
@@ -190,7 +190,7 @@ NixKits 以 DSH 插件索引 format 1 发布可直接安装的 DSH bundle：
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | 初始化校验 NixOS 宿主（非 NixOS 拒绝一切执行）；加载 `nixos_shell` / `nixos_cli` 与开发提示词 | dsh-nixos-shell 包内，**profile patch 行** | [modes/nixos.md](modes/nixos.md) |
 | 狐莉模式 | `fuli` | 派生自 NixOS模式，再追加**维护块**（`maintenance-skills` 按排除表默认注册的维护/文档/更新检查技能与 `translate-*`、分层维护工作流）与**逆向块**（`rea-mcp` 在本会话内桥接 REA 的 MCP 服务，全量约 207 个 `mcp__rea__*` 工具，只对本会话可见） | dsh-nixos-shell 包内，**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
-| 新闻三要素模式 | `news-three-elements` | 派生自极简模式的只读创作模式：「新闻三要素」= 三位必须到齐的主角；素材优先（接不回来才拒）、素材共创先检索再改写（无检索即退稿）、在线技能包、开场问答、非简体中文一律拒绝 | **独立包** `dsh-preset-news-three-elements`，**profile patch 行 + 内容目录** | [modes/news-three-elements.md](modes/news-three-elements.md) |
+| 新闻三要素模式 | `news-three-elements` | 派生自极简模式的只读创作模式：「新闻三要素」= 三位必须到齐的主角；素材优先（接不回来才拒）、素材共创先检索再改写（无检索即退稿）、在线技能包、开场问答、非简体中文一律拒绝 | **独立包** `dsh-preset-news-three-elements`，**profile patch 行 + 内容目录**；同一目录亦可作 DSH bundle 经插件索引安装（`cordis.patch.yml`） | [modes/news-three-elements.md](modes/news-three-elements.md) |
 
 ```nix
 {
@@ -841,4 +841,3 @@ dsh 的设置菜单选项通过 `$DSH_HOME/settings.yaml` 文件备份 + 热加�
 | `max` | 最高档推理，质量最强 | **最贵**（输出 token 占比最大） |
 
 > `off` 映射为 `thinking:disabled` 是启用 FIM（Fill-In-The-Middle 补全）的前置条件（DeepSeek FIM 标注"仅非思考模式支持"）。上游 [FIM 补全 API](https://api-docs.deepseek.com/zh-cn/api/create-completion/) 的 `model` 只有 `deepseek-flash` 与 `deepseek-v4-pro` 两个取值，两者均为"仅非思考模式支持"。
-

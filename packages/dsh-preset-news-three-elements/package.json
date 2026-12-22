@@ -1,0 +1,40 @@
+{
+  "name": "@kihara777/dsh-preset-news-three-elements",
+  "version": "0.3.0",
+  "description": "新闻三要素模式 Agent 预设的 DSH 插件包：只读创作模式（在线技能包 / 开场三选一 / 简体中文门 / 取材门）",
+  "license": "MITNC-1.0",
+  "type": "module",
+  "homepage": "https://github.com/Kihara777/NixKits/tree/main/packages/dsh-preset-news-three-elements",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kihara777/NixKits.git",
+    "directory": "packages/dsh-preset-news-three-elements"
+  },
+  "exports": {
+    "./news-skill": "./plugins/news-skill.js",
+    "./news-opening": "./plugins/news-opening.js",
+    "./news-language": "./plugins/news-language.js",
+    "./news-material": "./plugins/news-material.js",
+    "./readonly-gate": "./plugins/readonly-gate.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "plugins/",
+    "bundled/",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=24",
+    "dsh": "^0.3.0-rc.4"
+  }
+}

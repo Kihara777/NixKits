@@ -133,6 +133,79 @@ def check_news(orders: list) -> None:
     )
 
 
+# 2026-12-23：新闻三要素模式同时以可安装的 DSH bundle 分发（NixKits 插件索引）。
+# `cordis.patch.yml` 是 bundle 路线的 patch，`preset.patch.yml` 是 NixOS 声明式
+# 路线的那一份——两份正文唯一允许的差别是 5 个自带插件行的 `name`：
+#   · NixOS 路线：相对 profile 目录的 `../../.agent-presets/news-three-elements/plugins/<id>.js`
+#   · bundle 路线：本包子路径导出 `@kihara777/dsh-preset-news-three-elements/<id>`
+# 两份都是手写源，不生成（bundle 需要仓库里就是安装态）；所以这里把「只差这一处」钉成判据。
+NEWS_PKG = "@kihara777/dsh-preset-news-three-elements"
+NEWS_PLUGIN_IDS = ("news-skill", "news-opening", "news-language", "news-material", "readonly-gate")
+
+
+def yaml_entry_body(text: str, path: str) -> str:
+    """取 patch 里 YAML 正文（`- insert:` 起）；两份文件的头注释可以不同。"""
+    marker = "- insert:"
+    if text.count(marker) != 1:
+        fail(f"{os.path.relpath(path, ROOT)} 里 `{marker}` 出现 {text.count(marker)} 次（要求恰好 1 次）")
+    return text.split(marker, 1)[1]
+
+
+def check_news_bundle() -> None:
+    """新闻三要素 bundle：manifest 齐备、与声明式 preset 正文只差插件名。"""
+    import json
+
+    preset_path = os.path.join(NEWS, "preset.patch.yml")
+    bundle_path = os.path.join(NEWS, "cordis.patch.yml")
+    preset_body = yaml_entry_body(read_text(preset_path), preset_path)
+    bundle_body = yaml_entry_body(read_text(bundle_path), bundle_path)
+
+    normalized = bundle_body
+    for key in NEWS_PLUGIN_IDS:
+        bundle_name = f"'{NEWS_PKG}/{key}'"
+        relative_name = f"'../../.agent-presets/news-three-elements/plugins/{key}.js'"
+        if bundle_name not in normalized:
+            fail(f"cordis.patch.yml 缺插件行名 `{bundle_name}`")
+        normalized = normalized.replace(bundle_name, relative_name)
+    if normalized != preset_body:
+        fail(
+            "cordis.patch.yml（bundle 路线）与 preset.patch.yml（NixOS 路线）的正文不一致："
+            "除 5 个自带插件行的 name 外，两份必须逐字相同（元数据、插件行、config 都要）。"
+        )
+    if "../../.agent-presets" in bundle_body:
+        fail("cordis.patch.yml 里出现了 `../../.agent-presets` 相对路径——bundle 路线解析不到那个目录")
+
+    manifest_path = os.path.join(NEWS, "package.json")
+    if not os.path.isfile(manifest_path):
+        fail("新闻三要素 bundle 缺 package.json")
+    manifest = json.loads(read_text(manifest_path))
+    if manifest.get("name") != NEWS_PKG:
+        fail(f"package.json 的 name 应为 {NEWS_PKG}，实得 {manifest.get('name')!r}")
+    patch = manifest.get("dsh", {}).get("bundle", {}).get("patch")
+    if patch != "./cordis.patch.yml":
+        fail(f"package.json 的 dsh.bundle.patch 应指向 ./cordis.patch.yml，实得 {patch!r}")
+    exports = manifest.get("exports", {})
+    for key in NEWS_PLUGIN_IDS:
+        target = exports.get(f"./{key}")
+        if target != f"./plugins/{key}.js":
+            fail(f"package.json exports 缺 `./{key}` → `./plugins/{key}.js`（实得 {target!r}）")
+        if not os.path.isfile(os.path.join(NEWS, f"plugins/{key}.js")):
+            fail(f"exports 指向的 plugins/{key}.js 不存在")
+    if "./locale/*.json" not in exports or "./icon" not in exports:
+        fail("package.json exports 必须导出 ./locale/*.json 与 ./icon（插件管理器显示元数据要读）")
+    if not str(manifest.get("engines", {}).get("dsh", "")).strip():
+        fail("package.json 缺 engines.dsh（DSH 版本兼容范围）")
+    for locale in ("zh", "en"):
+        locale_path = os.path.join(NEWS, "locale", f"{locale}.json")
+        if not os.path.isfile(locale_path):
+            fail(f"缺 locale/{locale}.json（插件管理器的标题/描述）")
+        meta = json.loads(read_text(locale_path)).get("meta", {})
+        if not meta.get("title") or not meta.get("description"):
+            fail(f"locale/{locale}.json 缺 meta.title 或 meta.description")
+    if not os.path.isfile(os.path.join(NEWS, "icon.svg")):
+        fail("缺 icon.svg")
+
+
 # ── 上游预设漂移（2026-11-02 加）─────────────────────────────────────────────
 #
 # 上面的派生检查管的是「我们和上游的关系有没有漂」；它**看不见上游加了什么**。
@@ -313,6 +386,7 @@ def main() -> None:
     orders: list = []
     check_patch_chain(orders)
     check_news(orders)
+    check_news_bundle()
     check_upstream_drift()
 
     # 组合撰写技能曾**自带副本**；2026-10-02 起改为挂上游随

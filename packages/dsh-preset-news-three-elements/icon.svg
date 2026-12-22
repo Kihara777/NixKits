@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="新闻三要素模式">
+  <rect width="64" height="64" rx="14" fill="#141414"/>
+  <rect x="13" y="16" width="38" height="34" rx="3" fill="#f5f2ea"/>
+  <rect x="17" y="20" width="30" height="5" rx="1" fill="#c8102e"/>
+  <circle cx="21" cy="35" r="3" fill="#141414"/>
+  <circle cx="32" cy="35" r="3" fill="#141414"/>
+  <circle cx="43" cy="35" r="3" fill="#141414"/>
+  <rect x="18" y="43" width="28" height="2" rx="1" fill="#141414"/>
+</svg>

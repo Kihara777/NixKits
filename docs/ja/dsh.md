@@ -168,7 +168,7 @@ NixKits は直接インストール可能な DSH bundle を format 1 の DSH プ
 
 - URL：<https://kihara777.github.io/NixKits/index.json>（ソース `site/index.json`、main への push で `.github/workflows/publish-plugin-index.yml` が gh-pages へ公開）
 - 使い方：DSH で実験的「カスタム プラグイン索引」を有効化 → プラグイン → 発見 → 索引ソース追加 → 上記 URL を入力
-- 収録：`@kihara777/dsh-api-balance`（npm 公開版）と `@kihara777/dsh-gemini-api`（GitHub commit 固定版）
+- 収録：`@kihara777/dsh-api-balance`（npm 公開版）、`@kihara777/dsh-gemini-api`（GitHub commit 固定版）と `@kihara777/dsh-preset-news-three-elements`（GitHub commit 固定版；新闻三要素模式の bundle 形態）
 - `dsh.bundle` を宣言し DSH プラグイン マネージャーでインストール可能な bundle のみ収録；`nixkits.dsh.plugins.packages` / NixOS モジュールで注入するだけの `dsh-nixos-shell`・`dsh-webauthn-host`・`dsh-ajar-plugin` などは索引に含まれません。
 
 ## モード
@@ -179,7 +179,7 @@ NixKits は直接インストール可能な DSH bundle を format 1 の DSH プ
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | 初期化時にホストが NixOS であることを検証（非 NixOS は一切の実行を拒否）；`nixos_shell` / `nixos_cli` と開発提示詞を読み込む | dsh-nixos-shell パッケージ内、**profile patch 行** | [modes/nixos.md](modes/nixos.md) |
 | 狐莉模式 | `fuli` | NixOS模式から派生し、**維護塊**（`maintenance-skills` が排除表以外を既定登録する保守・文書・更新確認技能と `translate-*`、階層化維護作業流れ）と**逆向塊**（`rea-mcp` が本セッションへ REA の MCP サービスを橋渡しし、約 207 個の `mcp__rea__*` ツールを本セッション限定で公開）を追加 | dsh-nixos-shell パッケージ内、**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
-| 新闻三要素模式 | `news-three-elements` | 極簡模式から派生した読み取り専用の創作モード：「新聞の三要素」= 必ず揃わねばならない三人の主角；素材優先（引き受けられない物のみ拒否）、素材共同創作は先に検索してから書き換える（検索なしは返稿）、オンライン技能包、開場問答、簡体中文以外は一律拒否 | **独立パッケージ** `dsh-preset-news-three-elements`、**profile patch 行 + 内容ディレクトリ** | [modes/news-three-elements.md](modes/news-three-elements.md) |
+| 新闻三要素模式 | `news-three-elements` | 極簡模式から派生した読み取り専用の創作モード：「新聞の三要素」= 必ず揃わねばならない三人の主角；素材優先（引き受けられない物のみ拒否）、素材共同創作は先に検索してから書き換える（検索なしは返稿）、オンライン技能包、開場問答、簡体中文以外は一律拒否 | **独立パッケージ** `dsh-preset-news-three-elements`、**profile patch 行 + 内容ディレクトリ**；同一ディレクトリは DSH bundle としてもプラグイン索引からインストール可能（`cordis.patch.yml`） | [modes/news-three-elements.md](modes/news-three-elements.md) |
 
 ```nix
 {

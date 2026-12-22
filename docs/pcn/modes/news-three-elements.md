@@ -9,7 +9,7 @@
 | 項目 | 値 |
 |------|-----|
 | 模式 id | `news-three-elements` |
-| 配布方式 | **独立包** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`）。`@deepseek-ai/dsh-agent-preset` patch 行（`preset.patch.yml`）一本 為 profile 併合、preStart 包内 `share/dsh-agent-presets/news-three-elements` 至 `$DSH_HOME/.agent-presets/news-three-elements/` 整体組立 |
+| 配布方式 | **独立包** `dsh-preset-news-three-elements`（`packages/dsh-preset-news-three-elements.nix`）。`@deepseek-ai/dsh-agent-preset` patch 行（`preset.patch.yml`）一本 為 profile 併合、preStart 包内 `share/dsh-agent-presets/news-three-elements` 至 `$DSH_HOME/.agent-presets/news-three-elements/` 整体組立。**同一目録 亦 NixKits 插件索引 従  install 可能 DSH bundle**（`cordis.patch.yml`、内蔵 plugin 包内 subpath export 名）——二経路 択一 |
 | 有効化選項 | `nixkits.dsh.presets.newsThreeElements = true` |
 | 包上書（任意） | `nixkits.dsh.presets.newsThreeElementsPackage`（既定 `pkgs.dsh-preset-news-three-elements`） |
 | 派生元 | 極簡模式（dsh 同梱 `minimal` 預設） |
@@ -36,9 +36,17 @@
 | `tool-fs` / `tool-fs-search` / `tool-web` / `tool-skill` / `tool-ask-user` | dsh 内蔵 | 読取専用 surface |
 | `news-skill` / `news-opening` / `news-language` / `news-material` / `readonly-gate` | 本包 `plugins/*.js` | online 取得、開始時問答、言語門、取材門（検索無 発稿不可）、読取専用 guard |
 
-包内 plugin profile 従 相対路（`../../.agent-presets/news-three-elements/plugins/*.js`）掛載——dsh 0.2.0 之 `baseUrl` 乃 profile 目録（預設目録 非）；plugin Node 組込 module 限定依存故、組立済目録 内 解決可能、node_modules 不要。
+宣言経路 包内 plugin profile 従 相対路（`../../.agent-presets/news-three-elements/plugins/*.js`）掛載——dsh 0.2.0 之 `baseUrl` 乃 profile 目録（預設目録 非）；plugin Node 組込 module 限定依存故、組立済目録 内 解決可能、node_modules 不要。bundle 経路（`cordis.patch.yml`） 此 5 行 包内 subpath export 名（`@kihara777/dsh-preset-news-three-elements/<id>`） 変更、plugin manager profile 之 node_modules 至 install 後 解決可能。
 
 ## 導入
+
+二経路**択一**（同時有効化 同一預設 id `news-three-elements` 衝突）：
+
+### 方式 A：DSH 插件索引（bundle）
+
+DSH 実験性「自定義插件索引」有効化 → 插件 → 発見 → 索引源 <https://kihara777.github.io/NixKits/index.json> 追加 → `@kihara777/dsh-preset-news-three-elements` install。新規 session 之 Agent 預設一覧 中 現「新聞三要素模式」。
+
+### 方式 B：NixOS 宣言
 
 ```nix
 {
@@ -54,6 +62,7 @@
 
 ## 注意
 
+- **二配布経路**：`preset.patch.yml`（NixOS 宣言） 與 `cordis.patch.yml`（bundle） 本文 内蔵 5 plugin 行 之 `name` 唯 差異。`develop/check-preset-derivation.py` 一致 検査、`package.json` 之 `engines.dsh` `^0.3.0-rc.4` 宣言。
 - **整体再構築、seed-once 非**：preStart 包内内容目録 `$DSH_HOME/.agent-presets/news-three-elements/` 組立（rm -rf 後 copy、包 唯 出所）。更新/活性化 上書、手編集 亦 上書。
 - **変更希望場合**：包内 `preset.patch.yml` 與 `share/dsh-agent-presets/news-three-elements/` 源 変更、或 別 id 利用者預設 保存；`$DSH_HOME/.agent-presets/news-three-elements/` 直接編集 次回活性化 上書 被。
 - 包内 plugin `news-skill` 取得技能包 `$DSH_HOME/.cache/news-three-elements/` 書込——此唯一書込操作。

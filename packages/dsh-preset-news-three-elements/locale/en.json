@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "News Three Elements mode",
+    "description": "Agent preset for the News Three Elements read-only newsroom mode: three fixed protagonists, a three-way opening picker, an online skill package fetched at session start, a Simplified-Chinese language gate, a sourcing gate and a read-only tool guard. After installation, choose “新闻三要素模式” (preset id `news-three-elements`) when starting a new session."
+  }
+}

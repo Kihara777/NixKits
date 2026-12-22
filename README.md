@@ -45,7 +45,7 @@ DeepSeek Harness（DSH）组件与软件独立展示（挂载方式见 [docs/zh/
 | dsh-api-balance | API 用量余额——webui 用量圆圈（发送按钮左侧）添加「用量 / 余额」标签切换，展示账户余额、当日 / 当月 / 30 日消耗与图表；平台令牌默认从本机浏览器登录态自动扫描获取（手动连接回退）。**已迁出为[独立仓库](https://github.com/Kihara777/dsh-api-balance)，本仓保留薄封装包（稳定版锁 npm、unstable 从 main 构建）以提供声明式安装** | [docs/zh/dsh-api-balance.md](docs/zh/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini 多模态委派——经用户同意后把文本/图片/音频/视频/PDF 的理解与图像/视频/音乐生成、3D（Gemini 子代理 + Blender）交给 Google Gemini / AI Studio。**已迁出为[独立仓库](https://github.com/Kihara777/dsh-gemini-api)，本仓保留薄封装包以提供声明式安装** | [docs/zh/dsh-gemini-api.md](docs/zh/dsh-gemini-api.md) |
 
-> **DSH 插件索引**：NixKits 的 DSH 插件以 format 1 索引接入 DSH 发现页：<https://kihara777.github.io/NixKits/index.json>（源文件 `site/index.json`，gh-pages 自动发布）。当前收录可直接安装的 bundle：`@kihara777/dsh-api-balance` 与 `@kihara777/dsh-gemini-api`；`dsh-nixos-shell` 等仅由 NixOS 模块注入的插件不在索引中。
+> **DSH 插件索引**：NixKits 的 DSH 插件以 format 1 索引接入 DSH 发现页：<https://kihara777.github.io/NixKits/index.json>（源文件 `site/index.json`，gh-pages 自动发布）。当前收录可直接安装的 bundle：`@kihara777/dsh-api-balance`、`@kihara777/dsh-gemini-api` 与 `@kihara777/dsh-preset-news-three-elements`（新闻三要素模式的 bundle 形态）；`dsh-nixos-shell` 等仅由 NixOS 模块注入的插件不在索引中。
 
 ## 模式
 
@@ -55,7 +55,7 @@ Agent 预设（会话形态）与插件同级，各自独立文档：
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | 初始化校验 NixOS 宿主（非 NixOS 拒绝一切请求）；加载 `nixos_shell`/`nixos_cli`/`nixos_apply`、三个内嵌工具适配技能与 NixOS 开发提示词 | dsh-nixos-shell 包内，patch 行 | [docs/zh/modes/nixos.md](docs/zh/modes/nixos.md) |
 | 狐莉模式 | `fuli` | 派生自 NixOS模式；**下放社区的能力边界**——注入维护/文档/更新检查/上游贡献/自我维护技能与分层维护工作流，并用 `rea-mcp` 在本会话内桥接 REA 的 MCP 服务（全量约 207 个 `mcp__rea__*` 工具，只对本会话可见） | dsh-nixos-shell 包内，patch 行 | [docs/zh/modes/fuli.md](docs/zh/modes/fuli.md) |
-| 新闻三要素模式 | `news-three-elements` | 派生自极简模式的**只读**创作模式：「新闻三要素」= 三位必须到齐的主角；素材优先（接不回来才拒）、素材共创先检索再改写（无检索即退稿）、在线抓取技能包、开场问答三选一、非简体中文一律拒绝 | **独立包** `dsh-preset-news-three-elements` | [docs/zh/modes/news-three-elements.md](docs/zh/modes/news-three-elements.md) |
+| 新闻三要素模式 | `news-three-elements` | 派生自极简模式的**只读**创作模式：「新闻三要素」= 三位必须到齐的主角；素材优先（接不回来才拒）、素材共创先检索再改写（无检索即退稿）、在线抓取技能包、开场问答三选一、非简体中文一律拒绝 | **独立包** `dsh-preset-news-three-elements`（亦可经插件索引作为 bundle 安装） | [docs/zh/modes/news-three-elements.md](docs/zh/modes/news-three-elements.md) |
 
 > 前两个（NixOS模式 / 狐莉模式）随 dsh-nixos-shell 包分发：`nixkits.dsh.presets.nixosMode` / `.fuliMode` 各把一份 `preset.patch.yml` 作为一条 patch 行并进 profile 的 `cordis.patch.yml`（dsh 0.2.0 起**不再复制目录**）；新闻三要素模式由独立包 `dsh-preset-news-three-elements` 分发，`nixkits.dsh.presets.newsThreeElements` 把它的 `share/dsh-agent-presets/news-three-elements` 组装到 `$DSH_HOME/.agent-presets/`，供该 patch 行的相对路径引用。详见 [docs/zh/dsh.md](docs/zh/dsh.md) 的「模式」章节。
 

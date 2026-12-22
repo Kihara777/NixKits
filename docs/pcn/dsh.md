@@ -168,7 +168,7 @@ NixKits 直接 install 可能 DSH bundle 以 format 1 DSH 插件索引 発布：
 
 - 地址：<https://kihara777.github.io/NixKits/index.json>（源 file `site/index.json`、main push 後 `.github/workflows/publish-plugin-index.yml` gh-pages 発布）
 - 用法：DSH 実験性「自定義插件索引」有効化 → 插件 → 発見 → 索引源追加 → 上記 URL 入力
-- 収録：`@kihara777/dsh-api-balance`（npm 公開版）與 `@kihara777/dsh-gemini-api`（GitHub commit 固定版）
+- 収録：`@kihara777/dsh-api-balance`（npm 公開版）、`@kihara777/dsh-gemini-api`（GitHub commit 固定版）與 `@kihara777/dsh-preset-news-three-elements`（GitHub commit 固定版；新聞三要素模式之 bundle 形態）
 - `dsh.bundle` 宣言、DSH 插件 manager install 可能 bundle 只 収録；`nixkits.dsh.plugins.packages` / NixOS module 注入専用 `dsh-nixos-shell`・`dsh-webauthn-host`・`dsh-ajar-plugin` 等 索引 対象外。
 
 ## 模式
@@ -179,7 +179,7 @@ NixKits 直接 install 可能 DSH bundle 以 format 1 DSH 插件索引 発布：
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | 初期化時 NixOS 宿主検証（非 NixOS 全実行拒否）；`nixos_shell` / `nixos_cli` 與開発 prompt 読込 | dsh-nixos-shell 包内、**profile patch 行** | [modes/nixos.md](modes/nixos.md) |
 | 狐莉模式 | `fuli` | NixOS模式派生、更 **維護塊**（`maintenance-skills` 排除表以外 既定登録 保守・文書・更新確認技能 與 `translate-*`、階層維護工作流）及 **逆向塊**（`rea-mcp` 本 session 内 REA 之 MCP 服務 橋渡、約 207 個 `mcp__rea__*` 工具 本 session 限定 公開）追加 | dsh-nixos-shell 包内、**profile patch 行** | [modes/fuli.md](modes/fuli.md) |
-| 新聞三要素模式 | `news-three-elements` | 極簡模式派生之読取専用創作模式：「新聞三要素」必到三人主人公、素材優先（接続不能時 唯拒否）、素材共創 検索後 書直（検索無 退稿）、online 技能包、開始時問答、簡体中文以外一律拒否 | **独立包** `dsh-preset-news-three-elements`、**profile patch 行 + 内容目録** | [modes/news-three-elements.md](modes/news-three-elements.md) |
+| 新聞三要素模式 | `news-three-elements` | 極簡模式派生之読取専用創作模式：「新聞三要素」必到三人主人公、素材優先（接続不能時 唯拒否）、素材共創 検索後 書直（検索無 退稿）、online 技能包、開始時問答、簡体中文以外一律拒否 | **独立包** `dsh-preset-news-three-elements`、**profile patch 行 + 内容目録**；同一目録 DSH bundle 為 插件索引 従 install 可能（`cordis.patch.yml`） | [modes/news-three-elements.md](modes/news-three-elements.md) |
 
 ```nix
 {

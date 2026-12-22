@@ -41,7 +41,7 @@ DeepSeek Harness（DSH）組件與軟体分開掲載（掛載方式 [docs/pcn/ds
 | dsh-api-balance | API 用量残高——webui 用量圓環（送信按鈕左）添加「用量 / 残高」標籤切替、残高・当日 / 当月 / 30 日消耗與図表表示。platform token 預設本機瀏覽器登録状態自動掃描取得（手動連接回退）。**独立[repo](https://github.com/Kihara777/dsh-api-balance) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持（安定版 npm 固定、unstable main 自 build）** | [docs/pcn/dsh-api-balance.md](pcn/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini multi-modal 委譲——利用者 同意後、text / image / audio / video / PDF 理解 與 image / video / music 生成、3D（Gemini subagent + Blender）Google Gemini / AI Studio 委譲。**独立[repo](https://github.com/Kihara777/dsh-gemini-api) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持** | [docs/pcn/dsh-gemini-api.md](pcn/dsh-gemini-api.md) |
 
-> **DSH 插件索引**：NixKits DSH 插件 format 1 索引 以 DSH 発見頁 接入：<https://kihara777.github.io/NixKits/index.json>（源 file `site/index.json`、gh-pages 自動発布）。当前収録 直接 install 可能 bundle：`@kihara777/dsh-api-balance` 與 `@kihara777/dsh-gemini-api`；`dsh-nixos-shell` 等 NixOS module 注入 専用 插件 索引 対象外。
+> **DSH 插件索引**：NixKits DSH 插件 format 1 索引 以 DSH 発見頁 接入：<https://kihara777.github.io/NixKits/index.json>（源 file `site/index.json`、gh-pages 自動発布）。当前収録 直接 install 可能 bundle：`@kihara777/dsh-api-balance`、`@kihara777/dsh-gemini-api` 與 `@kihara777/dsh-preset-news-three-elements`（新聞三要素模式之 bundle 形態）；`dsh-nixos-shell` 等 NixOS module 注入 専用 插件 索引 対象外。
 
 ## 模式
 
@@ -51,7 +51,7 @@ Agent 預設（session 形態）插件同等級、各自独立文書持：
 |------|-----|------|---------|------|
 | NixOS模式 | `nixos` | 初期化時 NixOS 宿主検証（非 NixOS 全請求拒否）；`nixos_shell`/`nixos_cli`/`nixos_apply`、3 個内嵌工具適応技能 與 NixOS 開発 prompt 読込 | dsh-nixos-shell 包内、patch 行 | [docs/pcn/modes/nixos.md](pcn/modes/nixos.md) |
 | 狐莉模式 | `fuli` | NixOS模式 派生；**共同体 下放 能力 之 境界**——保守／文書／更新確認／上流貢献／自己保守 各技能 與 二層 保守 prompt 注入、`rea-mcp` 経由 REA 之 MCP 服務器 本会話 接続（約 207 個 `mcp__rea__*`、本会話 只 可視） | dsh-nixos-shell 包内、patch 行 | [docs/pcn/modes/fuli.md](pcn/modes/fuli.md) |
-| 新聞三要素模式 | `news-three-elements` | 極簡模式派生之**読取専用**創作模式：「新聞三要素」必到三人主人公、素材優先（接続不能時 唯拒否）、素材共創 検索後 書直（検索無 退稿）、技能包 online 取得、開始時問答三択、簡体中文以外一律拒否 | **独立包** `dsh-preset-news-three-elements` | [docs/pcn/modes/news-three-elements.md](pcn/modes/news-three-elements.md) |
+| 新聞三要素模式 | `news-three-elements` | 極簡模式派生之**読取専用**創作模式：「新聞三要素」必到三人主人公、素材優先（接続不能時 唯拒否）、素材共創 検索後 書直（検索無 退稿）、技能包 online 取得、開始時問答三択、簡体中文以外一律拒否 | **独立包** `dsh-preset-news-three-elements`（插件索引 従 bundle 為 install 可能） | [docs/pcn/modes/news-three-elements.md](pcn/modes/news-three-elements.md) |
 
 > 前二（NixOS模式 / 狐莉模式）dsh-nixos-shell 包 同梱、`nixkits.dsh.presets.nixosMode` / `.fuliMode` 各 `preset.patch.yml` patch 行 為 profile 之 `cordis.patch.yml` 併合（dsh 0.2.0 以降 **目録 copy 無**）；新聞三要素模式 独立包 `dsh-preset-news-three-elements` 配布、`nixkits.dsh.presets.newsThreeElements` 該 `share/dsh-agent-presets/news-three-elements` `$DSH_HOME/.agent-presets/` 組立、該 patch 行 相対路径 解決 供。詳細 [docs/pcn/dsh.md](pcn/dsh.md) 「模式」節参照。
 
