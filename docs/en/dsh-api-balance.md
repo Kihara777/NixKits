@@ -69,5 +69,5 @@ Full feature documentation lives in the [new repository](https://github.com/Kiha
 - **Usage**: today / this-month / 30-day consumption (cost + tokens + per-model breakdown) with daily / monthly charts
 - **Status**: DeepSeek service status and incidents (failures fall back to this page automatically)
 - **Platform token**: auto-scanned from local browser sessions by default, manual connect as fallback
-- **Voice**: local Breeze-TTS; Model / Voice / Playback / Diagnostics sub-tabs, official quantization variants and cloned voice, peak/off-peak pricing alerts
+- **Voice**: local Breeze-TTS; on NixOS provided by this repo's `services.dsh-voice`, on non-NixOS Linux x64 the plugin can download and manage the Breeze runtime itself; Model / Voice / Playback / Diagnostics sub-tabs, official quantization variants and cloned voice, peak/off-peak pricing alerts
 - **UI enhancements**: languages (zh / en / ja), peak-hour red theme, content-fitted panel width, Enter-to-newline toggle, fullscreen toggle in the 「…」 menu, previous/next question buttons, etc.

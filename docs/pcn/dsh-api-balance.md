@@ -69,5 +69,5 @@ NixKits 二 wrapper package 提供：
 - **用量**：当日 / 当月 / 30 日 消費（金額 + token + model 別内訳）與 日別 / 月別 chart
 - **状態**：DeepSeek service 状態 與 event（失敗時 自動 此 page 落）
 - **platform token**：既定 本機瀏覽器 login 状態 自 自動 scan、手動接続 fallback
-- **音声**：本地 Breeze-TTS。「model / 音色 / 朗読 / 診断」4 子標籤、公式量化 variant 與 clone 音色、峰/谷課金通知
+- **音声**：本地 Breeze-TTS。NixOS 本 repo `services.dsh-voice` 提供、非 NixOS Linux x64 plugin 設定内 Breeze runtime download・托管 可。「model / 音色 / 朗読 / 診断」4 子標籤、公式量化 variant 與 clone 音色、峰/谷課金通知
 - **UI 強化**：多言語（zh / en / ja）、峰時赤 theme、内容 合 panel 幅、Enter 改行 switch、右上「…」menu fullscreen switch、前/次 質問 button 等
