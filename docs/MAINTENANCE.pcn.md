@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T18:25:00+09:00
+
+**摘要**：汎用技能・工具適応層・AGENTS.md・四語文書 陳腐化 全面監査 修復
+
+- NixOS 汎用技能：`nixos apply`/世代/包対応/`--no-link` 修正；garbage-cleanup 非只読取棚卸 除去；recover 選定 与 `git add` 修正；specialisation 工具境界 補
+- 更新/上流/包：flake.lock/CI/插件一覧/預設/子倉/本地配備 修正；nixpkgs-vet 9+5；`deepseek-harness` 収録済；書込動作 与 壊参照 除去；npm fixup；七罠
+- 文書/保守/翻訳/導入：pcn・説明 block・JST；切替器/検証/模板；pcn 語順 与 辞書 85→87；導入器 登録機構；五→六機構
+- 適応層/規範：tool-skills `unit`/apply-status/面検証；AGENTS overlay 派生・本地 git+file・13 checks/14 回；四語同期
+- 判据：`develop/precheck.sh` 全過（tool-skills-tests、module-eval 含）
+
+| 提交 | 説明 |
+|------|------|
+| `32dec2a` | fix(skills): 汎用技能 与 規範文書 陳腐化 全面監査・修復 |
+
 ## 2026-12-22T18:05:26+09:00
 
 **摘要**：dsh-voice extraModelVersions 削除；公式 model 7 variant hash 回填；dsh-api-balance 85434af 追従

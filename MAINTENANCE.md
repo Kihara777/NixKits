@@ -3,6 +3,20 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:25:00+09:00
+
+**摘要**：全面审计修复泛用技能、适配层与规范文档的过时内容
+
+- NixOS 技能：修 `nixos apply`/世代/包映射/`--no-link`；修 garbage-cleanup 盘点与 recover `git add`
+- 更新/上游/打包：修 CI/插件清单/预设/部署、nixpkgs-vet 9+5、去坏引用、npm fixup、七陷阱
+- 文档/维护/翻译/安装：补 pcn/说明块/JST、切换器/模板、词典 85→87、安装器注册、五→六机制
+- 适配层/规范：修 `unit`/apply-status；AGENTS 改 overlay 派生、本地 git+file、13 checks/14 跑；四语同步
+- 判据：`develop/precheck.sh` 全过（含 tool-skills-tests、module-eval）
+
+| 提交 | 说明 |
+|------|------|
+| `32dec2a` | fix(skills): 全面审计泛用技能与规范文档的过时内容 |
+
 ## 2026-12-22T18:05:26+09:00
 
 **摘要**：dsh-voice 移除 extraModelVersions；官方模型 7 分支 hash 回填；dsh-api-balance 跟进 85434af

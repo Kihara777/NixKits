@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:25:00+09:00
+
+**Summary**: Full audit and repair of stale generic skills, tool adapters, AGENTS.md and four-language docs
+
+- NixOS skills: fixed `nixos apply`/generations/package map/`--no-link`; garbage-cleanup dropped the non-read-only survey; recover fixed candidate selection and `git add`; specialisation notes tool boundaries
+- Update/upstream/packaging: flake.lock/CI/plugin inventory/preset/subproject/local deploy; nixpkgs-vet 9+5; `deepseek-harness` now present; removed write ops and dead reference; npm fixup; seven traps
+- Docs/maintenance/i18n/installer: pcn/note-block/JST rules; switcher/validation/templates; pcn word order and dictionary 85→87; installer registry; five→six mechanisms
+- Adapters/norms: tool-skills `unit`/apply-status/face validation; AGENTS overlay derivation, local git+file, 13 checks/14 runs; four languages synced
+- Criteria: `develop/precheck.sh` passes (including tool-skills-tests, module-eval)
+
+| Commit | Description |
+|------|------|
+| `32dec2a` | fix(skills): full audit and repair of stale generic skills and norm documents |
+
 ## 2026-12-22T18:05:26+09:00
 
 **Summary**: dsh-voice removes extraModelVersions; official model hashes filled; dsh-api-balance follows 85434af
