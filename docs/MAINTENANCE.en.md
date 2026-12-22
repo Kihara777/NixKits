@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T06:25:00+09:00
+
+**Summary**: dsh-api-balance unstable tracks 73a1216
+
+- Plugin 73a1216 trims the About page (no duplicate title/package/description/homepage; license shows MITNC-1.0) and includes trilingual docs/screenshots; unstable rev/hash updated. Criteria: `nix build .#dsh-api-balance-unstable` and `nix flake check` pass.
+
+| Commit | Description |
+|------|------|
+| `bc9dc27` | chore(dsh-api-balance): unstable to 73a1216 |
+
 ## 2026-12-23T05:50:00+09:00
 
 **Summary**: four-language dsh-api-balance docs note the declarative devMode switch

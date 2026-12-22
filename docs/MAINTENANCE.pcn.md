@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T06:25:00+09:00
+
+**摘要**：dsh-api-balance unstable 73a1216 追従
+
+- plugin 73a1216 概要頁 簡素化（重複 title/package/説明/homepage 削除、license MITNC-1.0 表示）、三語 docs/screenshots 含；unstable rev/hash 更新。判据：`nix build .#dsh-api-balance-unstable`・`nix flake check` 通過。
+
+| 提交 | 説明 |
+|------|------|
+| `bc9dc27` | chore(dsh-api-balance): unstable 73a1216 追従 |
+
 ## 2026-12-23T05:50:00+09:00
 
 **摘要**：dsh-api-balance 四語 docs devMode 宣言 switch 追記

@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T06:25:00+09:00
+
+**概要**：dsh-api-balance unstable を 73a1216 に追従
+
+- プラグイン 73a1216 は概要ページを簡素化（重複したタイトル/パッケージ/説明/ホームページを削除、ライセンスは MITNC-1.0 表示）し、三言語の docs/screenshots を含む；unstable の rev/hash を更新。判据：`nix build .#dsh-api-balance-unstable`・`nix flake check` 通過。
+
+| コミット | 説明 |
+|------|------|
+| `bc9dc27` | chore(dsh-api-balance): unstable を 73a1216 へ |
+
 ## 2026-12-23T05:50:00+09:00
 
 **概要**：dsh-api-balance 四言語 docs に devMode 宣言スイッチを追記

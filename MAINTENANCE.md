@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T06:25:00+09:00
+
+**摘要**：dsh-api-balance unstable 跟进 73a1216
+
+- 插件 73a1216 精简关于页（去重复标题/包名/简介/主页，许可显示 MITNC-1.0）并含三语文档截图；unstable rev/hash 更新。判据：`nix build .#dsh-api-balance-unstable`、`nix flake check` 通过。
+
+| 提交 | 说明 |
+|------|------|
+| `bc9dc27` | chore(dsh-api-balance): unstable 跟进 73a1216 |
+
 ## 2026-12-23T05:50:00+09:00
 
 **摘要**：dsh-api-balance 四语文档记录 devMode 声明式开关
