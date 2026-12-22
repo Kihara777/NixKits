@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:51:35+09:00
+
+**摘要**：nixos_apply 续跑消息中文化
+
+- 续跑执行请求改为中文，并按 nixos_apply 场景写明步骤：先 `nixos_cli(op="apply-status", unit=…)` 确认 `done … exit=0`、`op=journal` 查失败、`op=generations` 确认新代、回看被中断工具调用再续、子代理被打断需重新委派
+- 同步更新单测断言、nixos-apply 工具技能与四语 dsh-nixos-shell 文档；单测 13+8 通过
+
+| 提交 | 说明 |
+|------|------|
+| `803d0f0` | feat(dsh-nixos-shell): 续跑执行请求改为中文并针对 nixos_apply 场景优化 |
+| 本条目 | docs(MAINTENANCE): 记录续跑执行请求中文化 |
+
 ## 2026-12-23T08:41:00+09:00
 
 **摘要**：nixos_apply 重启后续跑（替代会话续跑插件）

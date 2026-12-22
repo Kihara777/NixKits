@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T08:51:35+09:00
+
+**摘要**：nixos_apply 続行 message 中文化
+
+- 続行要求 中文化、nixos_apply 場景 向 手順 明記：先 `nixos_cli(op="apply-status", unit=…)` `done … exit=0` 確認、失敗時 `op=journal` 原因調査、`op=generations` 新世代確認、中断 tool 呼出 結果 確認後 続行、中断 subagent 再委任
+- 単体 test 断言、nixos-apply tool 技能、四語 dsh-nixos-shell 文書 同期更新；単体 test 13+8 通過
+
+| 提交 | 説明 |
+|------|------|
+| `803d0f0` | feat(dsh-nixos-shell): 続行要求 中文化、nixos_apply 場景 最適化 |
+| 本条 | docs(MAINTENANCE): 続行要求 中文化 記録 |
+
 ## 2026-12-23T08:41:00+09:00
 
 **摘要**：nixos_apply 再起動後 続行（session 自動続行 插件 置換）

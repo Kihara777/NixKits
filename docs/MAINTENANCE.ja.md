@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:51:35+09:00
+
+**概要**：nixos_apply 継続メッセージの中国語化
+
+- 継続リクエストを中国語にし、nixos_apply の手順を明記：まず `nixos_cli(op="apply-status", unit=…)` で `done … exit=0` を確認、失敗時は `op=journal`、`op=generations` で新世代を確認、中断したツール呼び出しの結果を確認してから続行、中断した subagent は再委任
+- テスト断言、nixos-apply ツール技能、四語の dsh-nixos-shell 文書を同期更新；13+8 テスト通過
+
+| コミット | 説明 |
+|------|------|
+| `803d0f0` | feat(dsh-nixos-shell): 継続リクエストを中国語化し nixos_apply 向けに最適化 |
+| 本項目 | docs(MAINTENANCE): 継続リクエストの中国語化を記録 |
+
 ## 2026-12-23T08:41:00+09:00
 
 **概要**：nixos_apply 重启後の再開（セッション自動再開プラグインを置換）

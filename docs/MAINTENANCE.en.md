@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:51:35+09:00
+
+**Summary**: nixos_apply continuation message in Chinese
+
+- The continuation request is now Chinese and spells out the nixos_apply steps: first `nixos_cli(op="apply-status", unit=…)` for `done … exit=0`, `op=journal` on failure, `op=generations` to confirm the new generation, review interrupted tool calls before continuing, and re-delegate interrupted subagents
+- Updated test assertions, the nixos-apply tool skill and the four-language dsh-nixos-shell docs; 13+8 tests pass
+
+| Commit | Description |
+|------|------|
+| `803d0f0` | feat(dsh-nixos-shell): Chinese continuation request optimized for nixos_apply |
+| this entry | docs(MAINTENANCE): record the Chinese continuation request |
+
 ## 2026-12-23T08:41:00+09:00
 
 **Summary**: nixos_apply resumes the session after a restart (replaces session-auto-resume)
