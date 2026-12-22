@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T00:05:00+09:00
+
+**Summary**: dsh-api-balance-unstable tracks main 9f34f7c (plugin-managed Breeze runtime)
+
+- Updated `packages/dsh-api-balance-unstable.nix` (rev `9f34f7c…`, src hash backfilled); four-language docs note NixOS/non-NixOS voice paths; criteria: `nix build .#dsh-api-balance-unstable` and `nix flake check` pass. Plugin remains unreleased main (npm stable 0.3.0-rc.4 unchanged).
+
+| Commit | Description |
+|------|------|
+| `b6bb64e` | chore(dsh-api-balance): unstable track main 9f34f7c |
+
 ## 2026-12-22T23:38:00+09:00
 
 **Summary**: expose dsh-api-balance-unstable in overlay

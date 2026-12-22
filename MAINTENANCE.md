@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T00:05:00+09:00
+
+**摘要**：dsh-api-balance-unstable 跟进 main 9f34f7c（插件托管 Breeze 运行时）
+
+- 更新 `packages/dsh-api-balance-unstable.nix`（rev `9f34f7c…`，src hash 已回填），四语文档补 NixOS/非 NixOS 语音说明；判据：`nix build .#dsh-api-balance-unstable` 成功、`nix flake check` 全过。插件仍为未发布 main（npm 稳定包 0.3.0-rc.4 不变）。
+
+| 提交 | 说明 |
+|------|------|
+| `b6bb64e` | chore(dsh-api-balance): unstable 跟进 main 9f34f7c |
+
 ## 2026-12-22T23:38:00+09:00
 
 **摘要**：overlay 暴露 dsh-api-balance-unstable
