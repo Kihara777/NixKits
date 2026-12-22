@@ -12,7 +12,7 @@
 | Path | `skills/nixos-garbage-cleanup/SKILL.md` |
 | Injection | `nixosModeSkills` in `packages/dsh-nixos-shell.nix` (bundled at build time into `presets/nixos-mode/skills-nixos/`; shared by NixOS mode, maintenance mode and Fuli mode) |
 | Default entry keywords | `垃圾清理`, `清理垃圾`, `磁盘清理`, `清理磁盘`, `清理空间`, `磁盘满了` |
-| dey-run keywords | `dey-run` (alias `dry-run`) |
+| dey-run entry keywords | Prefix a default keyword with `模拟`, `只读`, or `测试` (e.g. `模拟垃圾清理` / `只读清理空间` / `测试磁盘清理`); or `dey-run` (alias `dry-run`) |
 
 ## Features
 
@@ -27,6 +27,6 @@
 | Scenario | Trigger |
 |------|------|
 | Interactive cleanup | User says `垃圾清理`, `磁盘满了`, `清理空间`, etc. |
-| Read-only preview | User says `dey-run` (or `dry-run`) |
+| Read-only preview | User says `模拟垃圾清理`, `只读清理空间`, `测试磁盘清理`, or `dey-run` (`dry-run`) |
 | Nix space investigation | Inspect store closure, generations, unreachable paths and GC estimate |
 | Post-cleanup audit | Needs a report of scope, freed space and retained items |

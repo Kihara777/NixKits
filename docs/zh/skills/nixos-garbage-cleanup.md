@@ -12,7 +12,7 @@
 | 路径 | `skills/nixos-garbage-cleanup/SKILL.md` |
 | 注入 | `packages/dsh-nixos-shell.nix` 的 `nixosModeSkills`（构建期同捆进 `presets/nixos-mode/skills-nixos/`，NixOS模式 / 维护模式 / 狐莉模式共用） |
 | 默认入口关键词 | `垃圾清理`、`清理垃圾`、`磁盘清理`、`清理磁盘`、`清理空间`、`磁盘满了` |
-| dey-run 入口关键词 | `dey-run`（别名 `dry-run`、`垃圾清理 dey-run`） |
+| dey-run 入口关键词 | 默认关键词前加「模拟」「只读」「测试」（如 `模拟垃圾清理` / `只读清理空间` / `测试磁盘清理`）；或 `dey-run`（别名 `dry-run`、`垃圾清理 dey-run`） |
 
 ## 功能
 
@@ -27,6 +27,6 @@
 | 场景 | 触发 |
 |------|------|
 | 交互式清理 | 用户说「垃圾清理」「磁盘满了」「清理空间」等 |
-| 只读预演 | 用户说 `dey-run`（或 `dry-run`） |
+| 只读预演 | 用户说 `模拟垃圾清理` / `只读清理空间` / `测试磁盘清理`，或 `dey-run`（`dry-run`） |
 | Nix 空间排查 | 需要看 store 闭包、世代、不可达路径与 GC 预估 |
 | 清理后审计 | 需要清理范围、释放量与保留项的执行报告 |
