@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:12:00+09:00
+
+**概要**：dsh-api-balance 0.3.0-rc.4.1 リリース、NixKits 安定版と索引を同期
+
+- npm `latest` が `0.3.0-rc.4.1` を配信（正式 GitHub Release、tarball shasum `767dd8…`）；安定版は npm tarball `0.3.0-rc.4.1` + `sha256-f6hU…` を固定、unstable は main `75601d8`（Breeze 非 NixOS コンテナ検証レポート含む）に追従。
+- `site/index.json` を版 `0.3.0-rc.4.1`・publishTimestamp `1797980810` に更新；四言語の安定版 docs/インストールコマンド同期。判据：`nix build .#dsh-api-balance`・`.#dsh-api-balance-unstable`・`nix flake check` 通過；ローカル `/etc/nixos` 再構築後 dsh active、プラグイン `0.3.0-rc.4.1` 稼働。
+
+| コミット | 説明 |
+|------|------|
+| `1c2abda` | feat(dsh-api-balance): 安定版 0.3.0-rc.4.1、索引・四言語 docs 同期 |
+| 本エントリ | docs(MAINTENANCE): dsh-api-balance 0.3.0-rc.4.1 リリース記録 |
+
 ## 2026-12-23T07:37:27+09:00
 
 **概要**：dsh-gemini-api 1.1.0 — DSH ネイティブなプラグイン設定ページ（volatile Config + Web フォーム + 認証情報キー）

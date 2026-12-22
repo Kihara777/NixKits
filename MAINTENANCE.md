@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:12:00+09:00
+
+**摘要**：dsh-api-balance 0.3.0-rc.4.1 发布，NixKits 稳定包与索引同步
+
+- npm `latest` 已发 `0.3.0-rc.4.1`（正式 GitHub Release，tarball shasum `767dd8…`）；稳定包改锁 npm tarball `0.3.0-rc.4.1` + `sha256-f6hU…`，unstable 跟 main `75601d8`（含 Breeze 非 NixOS 容器验证报告）。
+- `site/index.json` 版本改 `0.3.0-rc.4.1`、publishTimestamp `1797980810`；四语文档稳定版与安装命令同步；判据：`nix build .#dsh-api-balance`、`.#dsh-api-balance-unstable`、`nix flake check` 通过；本地 `/etc/nixos` 重建后 dsh active、运行插件 `0.3.0-rc.4.1`。
+
+| 提交 | 说明 |
+|------|------|
+| `1c2abda` | feat(dsh-api-balance): 稳定包升级 0.3.0-rc.4.1，索引与四语文档同步 |
+| 本条目 | docs(MAINTENANCE): 记录 dsh-api-balance 0.3.0-rc.4.1 发布 |
+
 ## 2026-12-23T07:37:27+09:00
 
 **摘要**：dsh-gemini-api 1.1.0 — DSH 原生插件设置页

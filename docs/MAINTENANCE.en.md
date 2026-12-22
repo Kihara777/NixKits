@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:12:00+09:00
+
+**Summary**: dsh-api-balance 0.3.0-rc.4.1 released; NixKits stable wrapper and index synced
+
+- npm `latest` now serves `0.3.0-rc.4.1` (formal GitHub Release, tarball shasum `767dd8…`); the stable wrapper pins the npm tarball `0.3.0-rc.4.1` + `sha256-f6hU…`, unstable tracks main `75601d8` (with the Breeze non-NixOS container validation report).
+- `site/index.json` version/timestamp updated to `0.3.0-rc.4.1` / `1797980810`; four-language stable docs/install commands synced. Criteria: `nix build .#dsh-api-balance`, `.#dsh-api-balance-unstable`, `nix flake check` pass; local `/etc/nixos` rebuilt and dsh active running plugin `0.3.0-rc.4.1`.
+
+| Commit | Description |
+|------|------|
+| `1c2abda` | feat(dsh-api-balance): stable wrapper to 0.3.0-rc.4.1, index and docs |
+| this entry | docs(MAINTENANCE): record dsh-api-balance 0.3.0-rc.4.1 release |
+
 ## 2026-12-23T07:37:27+09:00
 
 **Summary**: dsh-gemini-api 1.1.0 — DSH-native plugin settings page (volatile Config + Web form + credential key)
