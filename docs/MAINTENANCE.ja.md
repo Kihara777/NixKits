@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T19:13:00+09:00
+
+**概要**：dsh-api-balance 薄ラッパーを dca1fa5 へ追従（モデル表示ラベル修正）
+
+- rev dca1fa5、src hash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全通過
+
+| コミット | 説明 |
+|------|------|
+| `fd06ee1` | chore(dsh-api-balance): 薄ラッパー dca1fa5 追従 |
+
 ## 2026-12-22T19:00:12+09:00
 
 **概要**: release(dsh-gemini-api): 1.0.0（プラグイン 31718fc）

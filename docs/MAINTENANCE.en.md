@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T19:13:00+09:00
+
+**Summary**: dsh-api-balance wrapper follows dca1fa5 (current model label fix)
+
+- rev dca1fa5, src hash filled; criteria: `nix build .#dsh-api-balance` and `nix flake check` pass
+
+| Commit | Description |
+|------|------|
+| `fd06ee1` | chore(dsh-api-balance): wrapper follows dca1fa5 |
+
 ## 2026-12-22T19:00:12+09:00
 
 **Summary**: release(dsh-gemini-api): 1.0.0 (plugin 31718fc)

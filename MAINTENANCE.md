@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T19:13:00+09:00
+
+**摘要**：dsh-api-balance 薄封装跟进 dca1fa5（模型标签显示修复）
+
+- rev dca1fa5、src hash 已回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `fd06ee1` | chore(dsh-api-balance): 薄封装跟进 dca1fa5 |
+
 ## 2026-12-22T19:00:12+09:00
 
 **摘要**：release(dsh-gemini-api): 1.0.0（插件 31718fc）
