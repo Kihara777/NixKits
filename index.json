@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "title": {
+    "en": "NixKits DSH plugins",
+    "zh": "NixKits DSH 插件"
+  },
+  "description": {
+    "en": "DSH plugin bundles packaged and pinned by NixKits",
+    "zh": "NixKits 打包并钉住版本的 DSH 插件"
+  },
+  "metadata": {
+    "categories": {
+      "usage": {
+        "title": {
+          "en": "Usage",
+          "zh": "用量"
+        }
+      },
+      "multimodal": {
+        "title": {
+          "en": "Multimodal",
+          "zh": "多模态"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "@kihara777/dsh-api-balance",
+      "title": {
+        "en": "Usage ring",
+        "zh": "用量环",
+        "ja": "使用量リング"
+      },
+      "description": {
+        "en": "Shows DeepSeek account balance, usage breakdown, charts and service status in the webui usage ring popover, with local Breeze voice alerts and model/cloned-voice settings.",
+        "zh": "在 WebUI 用量圆环弹出面板显示余额、用量明细、图表、服务状态，支持本地 Breeze 语音与模型/克隆音色设置。"
+      },
+      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-api-balance/main/assets/icon-180.png",
+      "author": "Kihara777",
+      "homepage": "https://github.com/Kihara777/dsh-api-balance#readme",
+      "repository": {
+        "url": "https://github.com/Kihara777/dsh-api-balance"
+      },
+      "metadata": {
+        "category": "usage"
+      },
+      "versions": [
+        {
+          "version": "0.3.0-rc.4",
+          "publishTimestamp": 1797948954,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@kihara777/dsh-gemini-api",
+      "title": {
+        "en": "Gemini API",
+        "zh": "Gemini 多模态",
+        "ja": "Gemini マルチモーダル"
+      },
+      "description": {
+        "en": "Delegates multimodal tasks to Google Gemini / AI Studio after user approval — direct API tools plus a Gemini subagent delegation tool.",
+        "zh": "经用户同意后把多模态任务交给 Google Gemini / AI Studio——直接 API 工具加 Gemini 子代理委派工具。"
+      },
+      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-gemini-api/31718fcfec7525fc9620d6e8a9db1fdb2cd9357e/icon.svg",
+      "author": "Kihara777",
+      "homepage": "https://github.com/Kihara777/dsh-gemini-api#readme",
+      "repository": {
+        "url": "https://github.com/Kihara777/dsh-gemini-api"
+      },
+      "metadata": {
+        "category": "multimodal"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797933572,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Kihara777/dsh-gemini-api",
+            "commit": "31718fcfec7525fc9620d6e8a9db1fdb2cd9357e"
+          }
+        }
+      ]
+    }
+  ]
+}
