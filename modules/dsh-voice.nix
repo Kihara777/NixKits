@@ -36,13 +36,6 @@ let
   # **这不是设计偏好，是当时的约束。** 等 sudo 修好后可以改回 /var/lib。
   home = "/home/kix";
   dataDir = "${home}/.local/share/breeze-tts";
-  extraModelPaths = map (version:
-    let
-      pkg = pkgs.callPackage ../packages/breeze-tts-model.nix { modelVersion = version; };
-    in {
-      inherit version;
-      path = "${pkg}/share/breeze-tts/${pkg.passthru.modelFile}";
-    }) cfg.breeze.extraModelVersions;
   breezeRunner = pkgs.writeShellScript "breeze-tts-run" ''
     set -eu
     state=${lib.escapeShellArg "${dataDir}/selected-model"}
@@ -135,18 +128,6 @@ in
           注意：包内**只给 `q8_0` 钉了 hash**，其余档构建时会停在 mismatch
           并打印真值——那是故意的，抄来的 hash 错了也能构建成功，
           而错的内容只会表现为「音色有点怪」，只有听的人能发现。
-        '';
-      };
-      extraModelVersions = lib.mkOption {
-        type = lib.types.listOf (lib.types.enum [
-          "f16" "q8_0" "q8_0-dd2" "q8_0-dd4" "q6_k" "q4_k" "q4_k-dd2"
-        ]);
-        default = [ ];
-        description = ''
-          除默认 `modelVersion` 外，额外安装并允许在 dsh-api-balance 设置里切换的
-          量化档。默认空——每多一项都会把对应 GGUF 拉进系统闭包（数 GB）。
-          插件通过 `DSH_VOICE_MODELS` 读到这些选项，切换时写状态文件并重启
-          `breeze-tts`；也可在插件里填自定义 `.gguf` 路径。
         '';
       };
       model = lib.mkOption {
@@ -333,10 +314,6 @@ in
       DSH_VOICE_DEFAULT_MODEL = cfg.breeze.model;
       DSH_VOICE_MODEL_STATE = "${dataDir}/selected-model";
       DSH_VOICE_MODEL_DIRS = "${dataDir}/models";
-      DSH_VOICE_MODELS = builtins.toJSON (
-        [ { id = "default"; label = "NixOS 声明（${cfg.breeze.modelVersion}）"; path = cfg.breeze.model; } ]
-        ++ map (entry: { id = entry.version; label = entry.version; path = entry.path; }) extraModelPaths
-      );
     };
     # **插件读的是 DSH 服务的进程环境，不是登录 shell 的 sessionVariables**：
     # 2026-12-22 实测 dsh.service 的 environ 里原本没有 DSH_VOICE_ENDPOINT
@@ -351,10 +328,6 @@ in
       DSH_VOICE_DEFAULT_MODEL = cfg.breeze.model;
       DSH_VOICE_MODEL_STATE = "${dataDir}/selected-model";
       DSH_VOICE_MODEL_DIRS = "${dataDir}/models";
-      DSH_VOICE_MODELS = builtins.toJSON (
-        [ { id = "default"; label = "NixOS 声明（${cfg.breeze.modelVersion}）"; path = cfg.breeze.model; } ]
-        ++ map (entry: { id = entry.version; label = entry.version; path = entry.path; }) extraModelPaths
-      );
     };
 
     # ── Breeze web UI 的局域网入口（2026-11-27 她要求的「前端服务代理」）──
