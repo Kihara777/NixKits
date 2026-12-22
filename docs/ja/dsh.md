@@ -162,6 +162,15 @@ dsh のプラグインは `cordis.patch.yml` からランタイムにホット�
 | dsh-nixos-shell | NixOS シナリオ能力の統合：`nixos_shell` 実行器（PATH 注入 / `nix shell` ツールブートストラップ / sudo デーモンルーティング）+ `nixos_cli` 読み取り専用診断；NixOS模式 / 狐莉模式の 2 つの Agent プリセットを同梱 | [dsh-nixos-shell.md](dsh-nixos-shell.md) |
 | dsh-api-balance | webui 用量パネルの「用量 / 残高」切替：アカウント残高、日 / 月 / 30 日間の消費チャートと音声放送（音声パック形式ガイドを含む） | [dsh-api-balance.md](dsh-api-balance.md) |
 
+### プラグイン索引
+
+NixKits は直接インストール可能な DSH bundle を format 1 の DSH プラグイン索引として公開しています：
+
+- URL：<https://kihara777.github.io/NixKits/index.json>（ソース `site/index.json`、main への push で `.github/workflows/publish-plugin-index.yml` が gh-pages へ公開）
+- 使い方：DSH で実験的「カスタム プラグイン索引」を有効化 → プラグイン → 発見 → 索引ソース追加 → 上記 URL を入力
+- 収録：`@kihara777/dsh-api-balance`（npm 公開版）と `@kihara777/dsh-gemini-api`（GitHub commit 固定版）
+- `dsh.bundle` を宣言し DSH プラグイン マネージャーでインストール可能な bundle のみ収録；`nixkits.dsh.plugins.packages` / NixOS モジュールで注入するだけの `dsh-nixos-shell`・`dsh-webauthn-host`・`dsh-ajar-plugin` などは索引に含まれません。
+
 ## モード
 
 「モード」とは dsh の **Agent プリセット**である：各モードは一つのセッション形態であり、固有のアイデンティティ提示詞・道具面・提示詞節を持つ。プラグインと同じ階層に並び、それぞれ独立した文書を持ち、互いに影響しない：

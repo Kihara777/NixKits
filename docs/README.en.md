@@ -41,6 +41,8 @@ DeepSeek Harness (DSH) components are listed separately from software (mounting 
 | dsh-api-balance | API usage balance — adds a 「Usage / Balance」 tab switch to the webui usage ring (left of the send button): account balance, today / this-month / 30-day consumption with charts; the platform token is auto-scanned from local browser sessions by default (manual connect as fallback). **Moved to its [own repository](https://github.com/Kihara777/dsh-api-balance); this repo keeps thin wrapper packages for declarative installation (stable pins the npm tarball, unstable builds from main)** | [docs/en/dsh-api-balance.md](en/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini multimodal delegation — after user approval, hands text/image/audio/video/PDF understanding, image/video/music generation, and 3D (Gemini subagent + Blender) to Google Gemini / AI Studio. **Moved to its [own repository](https://github.com/Kihara777/dsh-gemini-api); this repo keeps a thin wrapper package for declarative installation** | [docs/en/dsh-gemini-api.md](en/dsh-gemini-api.md) |
 
+> **DSH plugin index**: NixKits DSH plugins are published as a format-1 index for the DSH Discover tab: <https://kihara777.github.io/NixKits/index.json> (source `site/index.json`, published to gh-pages automatically). Currently lists the directly installable bundles `@kihara777/dsh-api-balance` and `@kihara777/dsh-gemini-api`; `dsh-nixos-shell` and other plugins injected only by the NixOS module are not in the index.
+
 ## Modes
 
 Agent presets (session shapes) sit at the same level as plugins, each with its own dedicated doc:

@@ -162,6 +162,15 @@ Plugins developed in this repo for dsh are **not expanded in this document** —
 | dsh-nixos-shell | Consolidated NixOS scenario capabilities: the `nixos_shell` executor (PATH injection / `nix shell` tool bootstrap / sudo-daemon routing) + `nixos_cli` read-only diagnostics; ships the NixOS mode / 狐莉模式 Agent presets | [dsh-nixos-shell.md](dsh-nixos-shell.md) |
 | dsh-api-balance | 「Usage / Balance」 tab switch in the webui usage panel: account balance, daily / monthly / 30-day consumption charts and voice broadcast (incl. the voice-pack format guide) | [dsh-api-balance.md](dsh-api-balance.md) |
 
+### Plugin index
+
+NixKits publishes directly installable DSH bundles as a format-1 DSH plugin index:
+
+- URL: <https://kihara777.github.io/NixKits/index.json> (source `site/index.json`; published to gh-pages by `.github/workflows/publish-plugin-index.yml` on pushes to main)
+- Usage: enable the experimental Custom plugin indexes bundle in DSH → Plugins → Discover → Add index source → enter the URL above
+- Listed: `@kihara777/dsh-api-balance` (published npm version) and `@kihara777/dsh-gemini-api` (commit-pinned GitHub version)
+- Only bundles declaring `dsh.bundle` and installable by the DSH plugin manager are listed; plugins injected only through `nixkits.dsh.plugins.packages` / the NixOS module (`dsh-nixos-shell`, `dsh-webauthn-host`, `dsh-ajar-plugin`, …) are not in the index.
+
 ## Modes
 
 A "mode" is a dsh **Agent preset**: each mode is one session shape with its own identity prompt, tool surface, and prompt sections. They sit at the same level as plugins, each with its own dedicated doc, and do not affect one another:

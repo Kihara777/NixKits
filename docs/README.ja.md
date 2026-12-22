@@ -41,6 +41,8 @@ DeepSeek Harness（DSH）コンポーネントはソフトウェアと分けて�
 | dsh-api-balance | API 使用量残高——webui の使用量リング（送信ボタン左）に「用量 / 残高」タブ切替を追加。残高・当日 / 当月 / 30 日消費とチャートを表示。プラットフォームトークンはデフォルトで本機ブラウザのログイン状態から自動スキャン取得（手動接続はフォールバック）。**独立[リポジトリ](https://github.com/Kihara777/dsh-api-balance)へ移転済み。本リポジトリは宣言的インストール用の薄いラッパーパッケージ（安定版は npm 固定、unstable は main からビルド）を保持** | [docs/ja/dsh-api-balance.md](ja/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini マルチモーダル委譲——ユーザー同意後にテキスト/画像/音声/動画/PDF の理解、画像/動画/音楽生成、3D（Gemini サブエージェント + Blender）を Google Gemini / AI Studio へ委譲。**独立[リポジトリ](https://github.com/Kihara777/dsh-gemini-api)へ移転済み。本リポジトリは宣言的インストール用の薄いラッパーパッケージを保持** | [docs/ja/dsh-gemini-api.md](ja/dsh-gemini-api.md) |
 
+> **DSH プラグイン索引**：NixKits の DSH プラグインは format 1 の索引として DSH の Discover ページから利用できます：<https://kihara777.github.io/NixKits/index.json>（ソース `site/index.json`、gh-pages へ自動公開）。現在収録している直接インストール可能な bundle は `@kihara777/dsh-api-balance` と `@kihara777/dsh-gemini-api`。`dsh-nixos-shell` など NixOS モジュールでのみ注入するプラグインは索引に含まれません。
+
 ## モード
 
 Agent プリセット（セッション形態）はプラグインと同級で、それぞれ独立したドキュメントを持つ：

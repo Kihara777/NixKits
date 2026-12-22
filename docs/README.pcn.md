@@ -41,6 +41,8 @@ DeepSeek Harness（DSH）組件與軟体分開掲載（掛載方式 [docs/pcn/ds
 | dsh-api-balance | API 用量残高——webui 用量圓環（送信按鈕左）添加「用量 / 残高」標籤切替、残高・当日 / 当月 / 30 日消耗與図表表示。platform token 預設本機瀏覽器登録状態自動掃描取得（手動連接回退）。**独立[repo](https://github.com/Kihara777/dsh-api-balance) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持（安定版 npm 固定、unstable main 自 build）** | [docs/pcn/dsh-api-balance.md](pcn/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini multi-modal 委譲——利用者 同意後、text / image / audio / video / PDF 理解 與 image / video / music 生成、3D（Gemini subagent + Blender）Google Gemini / AI Studio 委譲。**独立[repo](https://github.com/Kihara777/dsh-gemini-api) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持** | [docs/pcn/dsh-gemini-api.md](pcn/dsh-gemini-api.md) |
 
+> **DSH 插件索引**：NixKits DSH 插件 format 1 索引 以 DSH 発見頁 接入：<https://kihara777.github.io/NixKits/index.json>（源 file `site/index.json`、gh-pages 自動発布）。当前収録 直接 install 可能 bundle：`@kihara777/dsh-api-balance` 與 `@kihara777/dsh-gemini-api`；`dsh-nixos-shell` 等 NixOS module 注入 専用 插件 索引 対象外。
+
 ## 模式
 
 Agent 預設（session 形態）插件同等級、各自独立文書持：

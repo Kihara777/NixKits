@@ -162,6 +162,15 @@ dsh 插件 `cordis.patch.yml` runtime hot reload（再起動不要）。`nixkits
 | dsh-nixos-shell | NixOS 場景能力統合：`nixos_shell` 実行器（PATH 注入 / `nix shell` 工具引導 / sudo 守護路由）+ `nixos_cli` 読取専用診断；NixOS模式 / 狐莉模式二 Agent 預設同梱 | [dsh-nixos-shell.md](dsh-nixos-shell.md) |
 | dsh-api-balance | webui 用量面板「用量 / 残高」切替：勘定残高、日 / 月 / 30 日内消耗図表與音声放送（音声 pack 形式指南含） | [dsh-api-balance.md](dsh-api-balance.md) |
 
+### 插件索引
+
+NixKits 直接 install 可能 DSH bundle 以 format 1 DSH 插件索引 発布：
+
+- 地址：<https://kihara777.github.io/NixKits/index.json>（源 file `site/index.json`、main push 後 `.github/workflows/publish-plugin-index.yml` gh-pages 発布）
+- 用法：DSH 実験性「自定義插件索引」有効化 → 插件 → 発見 → 索引源追加 → 上記 URL 入力
+- 収録：`@kihara777/dsh-api-balance`（npm 公開版）與 `@kihara777/dsh-gemini-api`（GitHub commit 固定版）
+- `dsh.bundle` 宣言、DSH 插件 manager install 可能 bundle 只 収録；`nixkits.dsh.plugins.packages` / NixOS module 注入専用 `dsh-nixos-shell`・`dsh-webauthn-host`・`dsh-ajar-plugin` 等 索引 対象外。
+
 ## 模式
 
 「模式」即 dsh 之 **Agent 預設**：各模式 = 一 session 形態、専用身份 prompt・工具面・prompt 節具備。插件同等級、各自独立文書持、相互影響無：
