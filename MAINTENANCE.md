@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:35:00+09:00
+
+**摘要**：dsh-api-balance 修复 DSH 0.3 播报按钮消失
+
+- 修复助理操作栏 slot 结构变化导致朗播按钮消失；unstable 跟 main `86bf871`（`npm test` 101 项、WCAG 95 状态 0 违规）；npm 未发新版（latest 仍 rc.4.1），待下一修订。
+
+| 提交 | 说明 |
+|------|------|
+| `46d5bf1` | chore(dsh-api-balance): unstable 跟进 86bf871（播报按钮修复） |
+
 ## 2026-12-23T08:12:00+09:00
 
 **摘要**：dsh-api-balance 0.3.0-rc.4.1 发布，NixKits 稳定包与索引同步

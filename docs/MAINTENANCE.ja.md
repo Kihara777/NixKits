@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:35:00+09:00
+
+**概要**：dsh-api-balance、DSH 0.3 の朗読ボタン消失を修正
+
+- アシスタント操作バーの slot 構造変更で消えた朗読ボタンを修正；unstable は main `86bf871` に追従（`npm test` 101 項、WCAG 95 状態 0 違反）；npm 新規リリースは未実施（latest は rc.4.1 のまま）、次の改訂待ち。
+
+| コミット | 説明 |
+|------|------|
+| `46d5bf1` | chore(dsh-api-balance): unstable を 86bf871 へ（朗読ボタン修正） |
+
 ## 2026-12-23T08:12:00+09:00
 
 **概要**：dsh-api-balance 0.3.0-rc.4.1 リリース、NixKits 安定版と索引を同期

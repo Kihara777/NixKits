@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:35:00+09:00
+
+**Summary**: dsh-api-balance fixes disappearing read-aloud button on DSH 0.3
+
+- Fixed the assistant action bar slot structure change that removed read-aloud buttons; unstable tracks main `86bf871` (`npm test` 101, WCAG 95 states 0 violations); no new npm release yet (latest stays rc.4.1), awaiting next revision.
+
+| Commit | Description |
+|------|------|
+| `46d5bf1` | chore(dsh-api-balance): unstable tracks 86bf871 (read-aloud button fix) |
+
 ## 2026-12-23T08:12:00+09:00
 
 **Summary**: dsh-api-balance 0.3.0-rc.4.1 released; NixKits stable wrapper and index synced

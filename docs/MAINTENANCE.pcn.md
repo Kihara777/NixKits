@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T08:35:00+09:00
+
+**摘要**：dsh-api-balance DSH 0.3 朗読 button 消失 修正
+
+- assistant 操作 bar slot 構造変更 起因 朗読 button 消失 修正；unstable main `86bf871` 追従（`npm test` 101 項、WCAG 95 状態 0 違反）；npm 新版 未発（latest rc.4.1 仍）、次修訂 待。
+
+| 提交 | 説明 |
+|------|------|
+| `46d5bf1` | chore(dsh-api-balance): unstable 86bf871 追従（朗読 button 修正） |
+
 ## 2026-12-23T08:12:00+09:00
 
 **摘要**：dsh-api-balance 0.3.0-rc.4.1 发布、NixKits 安定版 與 索引 同期
