@@ -338,6 +338,22 @@ in
         ++ map (entry: { id = entry.version; label = entry.version; path = entry.path; }) extraModelPaths
       );
     };
+    # **插件读的是 DSH 服务的进程环境，不是登录 shell 的 sessionVariables**：
+    # 2026-12-22 实测 dsh.service 的 environ 里原本没有 DSH_VOICE_ENDPOINT
+    # （插件只是靠默认值 8605 碰巧正确），所以这里必须显式注入 dsh 服务。
+    nixkits.dsh.environment = lib.mkIf (cfg.breeze.enable && (config.nixkits.dsh.enable or false)) {
+      DSH_VOICE_ENDPOINT = "http://127.0.0.1:${toString cfg.breeze.port}";
+      DSH_VOICE_AUTO = if cfg.autoSpeak then "1" else "0";
+      DSH_VOICE_ID = cfg.voiceId;
+      DSH_VOICE_SERVICE = "breeze-tts";
+      DSH_VOICE_DEFAULT_MODEL = cfg.breeze.model;
+      DSH_VOICE_MODEL_STATE = "${dataDir}/selected-model";
+      DSH_VOICE_MODEL_DIRS = "${dataDir}/models";
+      DSH_VOICE_MODELS = builtins.toJSON (
+        [ { id = "default"; label = "NixOS 声明（${cfg.breeze.modelVersion}）"; path = cfg.breeze.model; } ]
+        ++ map (entry: { id = entry.version; label = entry.version; path = entry.path; }) extraModelPaths
+      );
+    };
 
     # ── Breeze web UI 的局域网入口（2026-11-27 她要求的「前端服务代理」）──
     #
