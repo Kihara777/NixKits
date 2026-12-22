@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T20:57:00+09:00
+
+**Summary**: dsh-api-balance 0.1.74 follow-up (client hardcoded strings + server error i18n)
+
+- Wrapper rev 41c61eb, version 0.1.74, src/npmDepsHash filled; criteria: `nix build .#dsh-api-balance` and `nix flake check` pass
+
+| Commit | Description |
+|------|------|
+| `2f97e39` | chore(dsh-api-balance): 0.1.74 (localization fixes) |
+
 ## 2026-12-22T20:27:00+09:00
 
 **Summary**: dsh-api-balance 0.1.73 follow-up (four voice settings sub-tabs)

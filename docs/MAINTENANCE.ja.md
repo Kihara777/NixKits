@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T20:57:00+09:00
+
+**概要**：dsh-api-balance 0.1.74 追従（クライアント硬编码整理 + サーバーエラー三言語化）
+
+- 薄ラッパー rev 41c61eb、版 0.1.74、src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全通過
+
+| コミット | 説明 |
+|------|------|
+| `2f97e39` | chore(dsh-api-balance): 0.1.74（ローカライズ修正） |
+
 ## 2026-12-22T20:27:00+09:00
 
 **概要**：dsh-api-balance 0.1.73 追従（音声設定 4 サブタブ）

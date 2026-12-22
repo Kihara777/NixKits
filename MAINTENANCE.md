@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T20:57:00+09:00
+
+**摘要**：dsh-api-balance 0.1.74 跟进（客户端硬编码清理 + 服务端错误三语映射）
+
+- 薄封装 rev 41c61eb、版本 0.1.74；src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `2f97e39` | chore(dsh-api-balance): 0.1.74（本地化修复） |
+
 ## 2026-12-22T20:27:00+09:00
 
 **摘要**：dsh-api-balance 0.1.73 跟进（语音设置四子标签）
