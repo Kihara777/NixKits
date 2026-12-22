@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T19:00:12+09:00
+
+**Summary**: release(dsh-gemini-api): 1.0.0 (plugin 31718fc)
+
+- Package version `0.1.0` → `1.0.0`; source rev `31718fc`; four-language pages synced
+- Verified: consent accept/decline/pending, production `gemini_delegate`, cancellation, 3D, large Files API, generation options/budget/ledger; 68 unit tests; GitHub Release v1.0.0
+- Checks: `nix build .#dsh-gemini-api` succeeds (1.0.0), doc-versions and selftests pass
+
+| Commit | Description |
+|------|------|
+| `f243b82` | release: dsh-gemini-api 1.0.0 (follow 31718fc) |
+
 ## 2026-12-22T18:40:14+09:00
 
 **Summary**: fix(dsh-gemini-api): delegate cancellation (signal abort returns ABORTED immediately)

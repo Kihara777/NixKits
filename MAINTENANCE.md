@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T19:00:12+09:00
+
+**摘要**：release(dsh-gemini-api): 1.0.0（插件 31718fc）
+
+- 包版本 `0.1.0` → `1.0.0`；源码 rev `31718fc`；四语页版本同步
+- 验收：同意卡接受/拒绝/pending、生产 `gemini_delegate`、取消路径、3D、大文件 Files API、生成参数/预算/账本；68 项单测；GitHub Release v1.0.0
+- 判据：`nix build .#dsh-gemini-api` 成功（1.0.0）、doc-versions 与 selftest 通过
+
+| 提交 | 说明 |
+|------|------|
+| `f243b82` | release: dsh-gemini-api 1.0.0（跟进 31718fc） |
+
 ## 2026-12-22T18:40:14+09:00
 
 **摘要**：fix(dsh-gemini-api): delegate 取消修复（signal 中止立即 ABORTED）

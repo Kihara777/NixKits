@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T19:00:12+09:00
+
+**概要**: release(dsh-gemini-api): 1.0.0（プラグイン 31718fc）
+
+- パッケージ版 `0.1.0` → `1.0.0`、ソース rev `31718fc`、四語ページの版を同期
+- 検証：同意カードの受理/拒否/pending、本番 `gemini_delegate`、キャンセル、3D、大容量 Files API、生成パラメータ/予算/台帳。単体テスト 68 件。GitHub Release v1.0.0
+- 判据：`nix build .#dsh-gemini-api` 成功（1.0.0）、doc-versions と selftest 通過
+
+| コミット | 説明 |
+|------|------|
+| `f243b82` | release: dsh-gemini-api 1.0.0（31718fc に追従） |
+
 ## 2026-12-22T18:40:14+09:00
 
 **概要**: fix(dsh-gemini-api): delegate のキャンセル修正（signal 中断で即 ABORTED）
