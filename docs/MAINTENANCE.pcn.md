@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T08:58:00+09:00
+
+**摘要**：dsh-api-balance UI tab/button 與 朗読修正 同期
+
+- unstable main `cae40de` 追従（Interface 可用/棄用 tab、24px 固定高 button、Developer 診断→音声、DSH 0.3 朗読 button 修正）；
+- 判据：`npm test` 104 項、WCAG 95 状態 0 違反、実 session 検証済；npm 新版 未発（latest rc.4.1）。
+
+| 提交 | 説明 |
+|------|------|
+| `8fd4c6d` | chore(dsh-api-balance): unstable cae40de 追従（UI tab/button） |
+
 ## 2026-12-23T08:51:35+09:00
 
 **摘要**：nixos_apply 続行 message 中文化

@@ -3,6 +3,17 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:58:00+09:00
+
+**摘要**：dsh-api-balance 界面标签/按钮样式与播报修复同步
+
+- unstable 跟 main `cae40de`（界面可用/弃用内标签、按钮固定 24px 高度折叠文字、开发者排查改语音；播报按钮适配 DSH 0.3）；
+- 判据：`npm test` 104 项、WCAG 95 状态 0 违规、真实会话验证过；npm 未发新版（latest rc.4.1），待下一修订。
+
+| 提交 | 说明 |
+|------|------|
+| `8fd4c6d` | chore(dsh-api-balance): unstable 跟进 cae40de（界面标签与按钮样式） |
+
 ## 2026-12-23T08:51:35+09:00
 
 **摘要**：nixos_apply 续跑消息中文化

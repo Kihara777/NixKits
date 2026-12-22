@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T08:58:00+09:00
+
+**Summary**: dsh-api-balance UI tabs/buttons and read-aloud fix synced
+
+- unstable tracks main `cae40de` (Interface Available/Deprecated tabs, fixed 24px folding buttons, Developer Debug→Voice; DSH 0.3 read-aloud button fix);
+- Criteria: `npm test` 104 pass, WCAG 95 states 0 violations, verified in a live session; no new npm release yet (latest rc.4.1).
+
+| Commit | Description |
+|------|------|
+| `8fd4c6d` | chore(dsh-api-balance): unstable tracks cae40de (UI tabs/buttons) |
+
 ## 2026-12-23T08:51:35+09:00
 
 **Summary**: nixos_apply continuation message in Chinese
