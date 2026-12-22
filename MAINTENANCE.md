@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T23:38:00+09:00
+
+**摘要**：overlay 暴露 dsh-api-balance-unstable
+
+- `overlays/default.nix` 补 `dsh-api-balance-unstable`（与 flake 双落点同步）；判据：`nix flake check` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `22f47a6` | fix(overlay): 暴露 dsh-api-balance-unstable 给 pkgs |
+
 ## 2026-12-22T23:35:00+09:00
 
 **摘要**：dsh-api-balance 稳定包锁定 npm 0.3.0-rc.4，新增 -unstable 从 main 构建

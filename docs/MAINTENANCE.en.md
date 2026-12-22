@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T23:38:00+09:00
+
+**Summary**: expose dsh-api-balance-unstable in overlay
+
+- Added `dsh-api-balance-unstable` to `overlays/default.nix` (synced with flake output); criteria: `nix flake check` passes
+
+| Commit | Description |
+|------|------|
+| `22f47a6` | fix(overlay): expose dsh-api-balance-unstable |
+
 ## 2026-12-22T23:35:00+09:00
 
 **Summary**: dsh-api-balance stable wrapper pinned to npm 0.3.0-rc.4; new -unstable builds from main

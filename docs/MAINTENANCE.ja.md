@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T23:38:00+09:00
+
+**概要**：overlay に dsh-api-balance-unstable を公開
+
+- `overlays/default.nix` に `dsh-api-balance-unstable` を追加（flake 出力と同期）；判据：`nix flake check` 全通過
+
+| コミット | 説明 |
+|------|------|
+| `22f47a6` | fix(overlay): dsh-api-balance-unstable を公開 |
+
 ## 2026-12-22T23:35:00+09:00
 
 **概要**：dsh-api-balance 安定版を npm 0.3.0-rc.4 に固定し、main からビルドする -unstable を追加
