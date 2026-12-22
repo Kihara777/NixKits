@@ -38,7 +38,7 @@ DeepSeek Harness（DSH）組件與軟体分開掲載（掛載方式 [docs/pcn/ds
 | 插件 | 説明 | 文書 |
 |------|------|------|
 | dsh-nixos-shell | NixOS 操作統合（`nixos_shell` 実行器 / 工具引導 / sudo 守護路由、`nixos_cli` 只読取診断、`nixos_apply` 二段階設定適用、加 3 工具向 内嵌工具適応技能） | [docs/pcn/dsh-nixos-shell.md](pcn/dsh-nixos-shell.md) |
-| dsh-api-balance | API 用量残高——webui 用量圓環（送信按鈕左）添加「用量 / 残高」標籤切替、残高・当日 / 当月 / 30 日消耗與図表表示。platform token 預設本機瀏覽器登録状態自動掃描取得（手動連接回退）。**独立[repo](https://github.com/Kihara777/dsh-api-balance) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持** | [docs/pcn/dsh-api-balance.md](pcn/dsh-api-balance.md) |
+| dsh-api-balance | API 用量残高——webui 用量圓環（送信按鈕左）添加「用量 / 残高」標籤切替、残高・当日 / 当月 / 30 日消耗與図表表示。platform token 預設本機瀏覽器登録状態自動掃描取得（手動連接回退）。**独立[repo](https://github.com/Kihara777/dsh-api-balance) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持（安定版 npm 固定、unstable main 自 build）** | [docs/pcn/dsh-api-balance.md](pcn/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini multi-modal 委譲——利用者 同意後、text / image / audio / video / PDF 理解 與 image / video / music 生成、3D（Gemini subagent + Blender）Google Gemini / AI Studio 委譲。**独立[repo](https://github.com/Kihara777/dsh-gemini-api) 移転 済。本 repo 宣言的 install 用 薄 wrapper package 保持** | [docs/pcn/dsh-gemini-api.md](pcn/dsh-gemini-api.md) |
 
 ## 模式

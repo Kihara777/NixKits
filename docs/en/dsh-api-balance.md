@@ -1,44 +1,47 @@
-# dsh-api-balance
+# Usage ring (dsh-api-balance)
 
 [中文](../zh/dsh-api-balance.md) | English | [日本語](../ja/dsh-api-balance.md)  | [偽中国語](../pcn/dsh-api-balance.md)
 
-API usage-balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab switch to the popup panel on the webui usage ring (the context-used display left of the send button).
+API usage and balance plugin "Usage ring" for DeepSeek Harness — shows account balance, usage breakdown, charts and service status in the webui usage ring popover, with local Breeze voice alerts.
 
 > **This project has moved to its own repository**: <https://github.com/Kihara777/dsh-api-balance>
 >
-> It is a **platform-agnostic DSH plugin** (not NixOS-specific), so it is distributed independently and published to npm.
-> **The full documentation (four languages) lives in the new repository**: <https://github.com/Kihara777/dsh-api-balance#文档>
+> The full four-language documentation lives in the new repository: <https://github.com/Kihara777/dsh-api-balance#文档>
 >
-> This page keeps only the one section unique to NixKits — **declarative installation**.
+> This page keeps only the two sections unique to NixKits — **declarative installation** and **wrapper updates**.
 
-## Info
+## Basic Info
 
 | Item | Value |
 |------|-------|
 | Source repository | <https://github.com/Kihara777/dsh-api-balance> |
 | npm name | `@kihara777/dsh-api-balance` |
+| Stable version | `0.3.0-rc.4` (version and release tag follow the current DSH release) |
 | Type | DSH Host + Client plugin |
 | License | MITNC-1.0 |
-| Role in NixKits | Thin wrapper package (provides declarative installation); carries no source |
+| Role in NixKits | Thin wrappers: stable pins the npm tarball; unstable builds from GitHub `main` |
 
 ## Install
 
 ### Route A: `dsh plugin add` (native DSH)
 
 ```bash
-dsh plugin --profile web add github:Kihara777/dsh-api-balance
-# or from npm
-dsh plugin --profile web add @kihara777/dsh-api-balance
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4   # npm (recommended)
+dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main (unstable)
 ```
 
-### Route B: declarative (NixOS module — unique to this page)
+### Route B: declarative (NixOS module)
 
-NixKits keeps a thin `pkgs.dsh-api-balance` wrapper (building from the new repository's source) so NixOS users can install declaratively — the version is pinned by Nix, updates with system generations, and is reproducible:
+NixKits provides two wrapper packages:
+
+- `pkgs.dsh-api-balance`: the **stable** package, pinned to the published npm tarball (`0.3.0-rc.4`), reproducible.
+- `pkgs.dsh-api-balance-unstable`: the **unstable** package, built from a pinned commit on the plugin repository's `main` branch, not npm; intended for local use / early adoption.
 
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    package = pkgs.dsh-api-balance;
+    package = pkgs.dsh-api-balance;            # stable (npm-pinned)
+    # package = pkgs.dsh-api-balance-unstable; # unstable (built from GitHub main)
     id = "api-balance";
     name = "@kihara777/dsh-api-balance";
     # config (optional):
@@ -52,9 +55,11 @@ NixKits keeps a thin `pkgs.dsh-api-balance` wrapper (building from the new repos
 
 > ⚠️ **Do not combine with route A** — both register the same entry id and would duplicate it.
 
-## Updating the thin wrapper
+## Updating the wrappers
 
-`packages/dsh-api-balance.nix` pins one `rev` of the new repository plus two hashes (source and `npmDepsHash`). Upgrades must update all three; the general flow is in the `nix-flake-update-check` skill.
+- `packages/dsh-api-balance.nix`: stable wrapper; pins the npm tarball `version`, URL and `hash` (currently `0.3.0-rc.4`). Update all three together.
+- `packages/dsh-api-balance-unstable.nix`: unstable wrapper; pins a `rev` on the plugin's `main` branch plus the source `hash` and `npmDepsHash`. Update all three together.
+- General flow: `nix-flake-update-check` skill. Local use defaults to the unstable package.
 
 ## Feature overview
 
@@ -62,6 +67,7 @@ Full feature documentation lives in the [new repository](https://github.com/Kiha
 
 - **Balance**: DeepSeek's official `GET /user/balance` (API key auth)
 - **Usage**: today / this-month / 30-day consumption (cost + tokens + per-model breakdown) with daily / monthly charts
+- **Status**: DeepSeek service status and incidents (failures fall back to this page automatically)
 - **Platform token**: auto-scanned from local browser sessions by default, manual connect as fallback
-- **Voice**: voice packs + TTS (browser built-in / custom API), with automatic peak/off-peak billing notices
-- **UI enhancements**: peak-hour red marking, question-window scroll fixes, the Enter-to-newline toggle, a fullscreen toggle in the header 「…」 menu (fullscreen also folds the icon strip away, with an edge handle to pull it back), previous/next message buttons in the conversation that appear while scrolling and fade when idle, and more
+- **Voice**: local Breeze-TTS; Model / Voice / Playback / Diagnostics sub-tabs, official quantization variants and cloned voice, peak/off-peak pricing alerts
+- **UI enhancements**: languages (zh / en / ja), peak-hour red theme, content-fitted panel width, Enter-to-newline toggle, fullscreen toggle in the 「…」 menu, previous/next question buttons, etc.

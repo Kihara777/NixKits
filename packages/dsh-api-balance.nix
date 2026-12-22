@@ -1,47 +1,44 @@
 {
   lib,
-  buildNpmPackage,
-  fetchFromGitHub,
+  stdenv,
+  fetchurl,
 }:
 
-# Thin wrapper around the independently maintained dsh-api-balance plugin.
+# Stable wrapper for dsh-api-balance ("用量环") — locked to the published
+# npm package (version follows the current DSH release; see the release
+# branch/tag in the plugin repository).  The unstable wrapper lives in
+# packages/dsh-api-balance-unstable.nix and builds from GitHub main instead.
 #
-# The plugin's source of truth is its own repository
-# (https://github.com/Kihara777/dsh-api-balance) — it is a platform-agnostic
-# DSH plugin rather than a NixOS-specific one, so it is distributed on its own
-# and published to npm.  NixKits keeps this wrapper only so the `nixkits.dsh`
-# module can offer declarative installation (version pinned by Nix, updated
-# with system generations, reproducible) alongside the plugin's native
-# `dsh plugin add` route.
-#
-# Bumping `version` means bumping `rev` and both hashes; the general flow is
-# in the `nix-flake-update-check` skill.
-buildNpmPackage (finalAttrs: {
+# The npm tarball is pure JS with no install/build scripts.  Its only runtime
+# dependency (@deepseek-ai/dsh-credentials) is resolved from the host dsh
+# node_modules tree once the NixKits dsh module injects this package there.
+stdenv.mkDerivation (finalAttrs: {
   pname = "dsh-api-balance";
-  version = "0.1.76";
+  version = "0.3.0-rc.4";
 
   strictDeps = true;
   __structuredAttrs = true;
 
-  src = fetchFromGitHub {
-    owner = "Kihara777";
-    repo = "dsh-api-balance";
-    rev = "13b00e1562a4e7e83cb6ac9056b7823bdf981079";
-    hash = "sha256-KS3sGbY7crYW+dv/i+IIKEuj/AtEloWD/9wISRIAi+A=";
+  src = fetchurl {
+    url = "https://registry.npmjs.org/@kihara777/dsh-api-balance/-/dsh-api-balance-0.3.0-rc.4.tgz";
+    hash = "sha256-SJ8Y8jNuej4WEC3dQ9iUz4hjhSuFJve74VWaTDavR0Y=";
   };
 
-  # dsh ecosystem packages declare peers against same-release prereleases;
-  # the plugin resolves those peers from the host dsh tree at runtime.
-  # Lock generation and install both need the legacy resolver.
-  npmFlags = [ "--legacy-peer-deps" ];
+  # npm tarball extracts to package/.  No npm install: the tarball is
+  # already the built package, and runtime dsh-* deps come from the host.
+  sourceRoot = "package";
+  dontBuild = true;
+  dontConfigure = true;
 
-  # Pure JS plugin (lib/index.js + lib/client.js committed); no build script.
-  dontNpmBuild = true;
-
-  npmDepsHash = "sha256-YrIaMuG2+xb1m0sLOkcjqXr/SJ2YHTtkG+GgtO9yg84=";
+  installPhase = ''
+    runHook preInstall
+    mkdir -p "$out/lib/node_modules/@kihara777/dsh-api-balance"
+    cp -a . "$out/lib/node_modules/@kihara777/dsh-api-balance/"
+    runHook postInstall
+  '';
 
   meta = {
-    description = "API 用量余额插件 for the DeepSeek Harness — webui 用量显示旁添加「用量 / 开销」标签切换，开销视图展示当前 API KEY 的账户余额信息（DeepSeek /user/balance）";
+    description = "用量环 — DeepSeek Harness 的 API 用量余额插件（从 npm 锁定 0.3.0-rc.4）：用量圆环弹出面板显示余额、用量明细、图表与状态，并支持本地 Breeze 语音";
     homepage = "https://github.com/Kihara777/dsh-api-balance";
     license = {
       shortName = "MITNC-1.0";

@@ -1,47 +1,50 @@
-# dsh-api-balance
+# 用量環（dsh-api-balance）
 
 [中文](../zh/dsh-api-balance.md) | [English](../en/dsh-api-balance.md) | [日本語](../ja/dsh-api-balance.md)  | 偽中国語
 
-API 用量残高 plugin（DeepSeek Harness）——webui 用量圓環（送信按鈕左 的 文脈使用量表示）的 popup panel 対「用量 / 残高」tab 切替 追加。
+DeepSeek Harness 的 API 用量余額插件「用量環」——webui 用量圓環與弾出面板 表示 口座余額、用量明細、図表 與 service 状態、本地 Breeze 音声通知 対応。
 
 > **本 project 独立 repo 移転 済**：<https://github.com/Kihara777/dsh-api-balance>
 >
-> 此 **platform 非依存 DSH plugin**（NixOS 専用 非）故、独立配布 且 npm 公開。
-> **完全 document（四言語）新 repo 内 有**：<https://github.com/Kihara777/dsh-api-balance#文档>
+> 完全 docs（四語）新 repo 内：<https://github.com/Kihara777/dsh-api-balance#文档>
 >
-> 本 page NixKits 固有 一節——**宣言的 install**——限定 保持。
+> 本 page NixKits 独自 二節——**宣言的 install** 與 **wrapper 更新**——只 残置。
 
 ## 基本情報
 
 | 項目 | 値 |
 |------|-----|
-| source repo | <https://github.com/Kihara777/dsh-api-balance> |
+| 源码 repo | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
+| 安定版 | `0.3.0-rc.4`（版 與 release tag 現行 DSH 追従） |
 | 種別 | DSH Host + Client plugin |
 | license | MITNC-1.0 |
-| NixKits 役割 | 薄 wrapper package（宣言的 install 提供）。source 保持 不 |
+| NixKits 側 役割 | 薄 wrapper：安定版 npm tarball 固定、unstable GitHub `main` 自 build |
 
 ## 導入
 
 ### 方式 A：`dsh plugin add`（DSH native）
 
 ```bash
-dsh plugin --profile web add github:Kihara777/dsh-api-balance
-# 又 npm 自
-dsh plugin --profile web add @kihara777/dsh-api-balance
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4   # npm（推奨）
+dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main（不安定版）
 ```
 
-### 方式 B：宣言的（NixOS module——本 page 固有）
+### 方式 B：宣言的（NixOS module）
 
-NixKits 薄 `pkgs.dsh-api-balance` wrapper（新 repo source 自 build）保持、NixOS 利用者 宣言的 install 可能——版 Nix 固定、system 世代 共 更新、再現可能：
+NixKits 二 wrapper package 提供：
+
+- `pkgs.dsh-api-balance`：**安定版**。公開 npm tarball（現在 `0.3.0-rc.4`）固定、再現可能。
+- `pkgs.dsh-api-balance-unstable`：**不安定版**。plugin repo `main` 固定 commit 自 源码 build（npm 不使用）。本地・先行試用 向。
 
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    package = pkgs.dsh-api-balance;
+    package = pkgs.dsh-api-balance;          # 安定版（npm 固定）
+    # package = pkgs.dsh-api-balance-unstable; # 不安定版（GitHub main build）
     id = "api-balance";
     name = "@kihara777/dsh-api-balance";
-    # config（任意）：
+    # config 任意：
     #   apiKeyEnv = "DEEPSEEK_API_KEY";   # credential-ref
     #   baseURL = "https://api.deepseek.com";
     #   browserScan = true;               # 本機瀏覽器自動掃描
@@ -50,18 +53,21 @@ NixKits 薄 `pkgs.dsh-api-balance` wrapper（新 repo source 自 build）保持�
 }
 ```
 
-> ⚠️ **方式 A 與 併用 不**——両者 同一 entry id 登録 故 重複。
+> ⚠️ **方式 A 併用 不**——同一 entry id 重複登録。
 
-## 薄 wrapper 更新
+## wrapper 更新
 
-`packages/dsh-api-balance.nix` 新 repo 的 一 `rev` 與 二 hash（source 與 `npmDepsHash`）固定。更新時 三 全部 同期 必要、一般手順 `nix-flake-update-check` 技能 有。
+- `packages/dsh-api-balance.nix`：安定版 wrapper。npm tarball 的 `version`・URL・`hash`（現在 `0.3.0-rc.4`）固定。更新時 三者 同時 変更。
+- `packages/dsh-api-balance-unstable.nix`：不安定版 wrapper。plugin `main` 的 `rev`・源码 `hash`・`npmDepsHash` 固定。更新時 三者 同時 変更。
+- 汎用手順 `nix-flake-update-check` 技能。本地 不安定版 使用。
 
 ## 機能概要
 
-完全 機能説明 [新 repo](https://github.com/Kihara777/dsh-api-balance) 有。概要：
+完全機能説明 新 repo [document](https://github.com/Kihara777/dsh-api-balance) 所在。概要：
 
-- **残高**：DeepSeek 公式 `GET /user/balance`（API key 認証）
-- **使用量**：当日 / 当月 / 30 日消費（金額 + token + model 別明細）與 日別 / 月別 chart
-- **platform token**：預設 本機瀏覽器 登録状態 自 自動 scan、手動接続 fallback
-- **音声**：音声 pack + TTS（瀏覽器内蔵 / 自訂 API）、peak・off-peak 課金 自動通知
-- **UI 強化**：peak 時 赤表示、疑問 window scroll 修正、Enter 改行切替、右上「…」menu 全屏切替（全屏時 図標列 共 収納、左縁 把手 出 入 可能）、会話 前 / 次 質問 button（scroll 中 表示、静止 自動 fade out）等
+- **余額**：DeepSeek 公式 `GET /user/balance`（API key 認証）
+- **用量**：当日 / 当月 / 30 日 消費（金額 + token + model 別内訳）與 日別 / 月別 chart
+- **状態**：DeepSeek service 状態 與 event（失敗時 自動 此 page 落）
+- **platform token**：既定 本機瀏覽器 login 状態 自 自動 scan、手動接続 fallback
+- **音声**：本地 Breeze-TTS。「model / 音色 / 朗読 / 診断」4 子標籤、公式量化 variant 與 clone 音色、峰/谷課金通知
+- **UI 強化**：多言語（zh / en / ja）、峰時赤 theme、内容 合 panel 幅、Enter 改行 switch、右上「…」menu fullscreen switch、前/次 質問 button 等

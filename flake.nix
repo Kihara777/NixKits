@@ -83,6 +83,7 @@
       # 二选一，不需要用户手写。
       dsh-nixos-shell-stable = pkgs.callPackage ./packages/dsh-nixos-shell-stable.nix { };
       dsh-api-balance      = pkgs.callPackage ./packages/dsh-api-balance.nix { };
+      dsh-api-balance-unstable = pkgs.callPackage ./packages/dsh-api-balance-unstable.nix { };
       dsh-gemini-api       = pkgs.callPackage ./packages/dsh-gemini-api.nix { };
       dsh-ajar-plugin     = pkgs.callPackage ./packages/dsh-ajar-plugin.nix { };
       dsh-webauthn-host    = pkgs.callPackage ./packages/dsh-webauthn-host.nix { };

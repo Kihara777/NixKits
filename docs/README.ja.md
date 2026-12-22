@@ -38,7 +38,7 @@ DeepSeek Harness（DSH）コンポーネントはソフトウェアと分けて�
 | プラグイン | 説明 | ドキュメント |
 |------------|------|--------------|
 | dsh-nixos-shell | NixOS 操作統合（`nixos_shell` 実行器 / ツールブートストラップ / sudo デーモンルーティング、`nixos_cli` 読取専用診断、`nixos_apply` 二段階設定適用、加えて 3 ツール向け内蔵ツール適応技能） | [docs/ja/dsh-nixos-shell.md](ja/dsh-nixos-shell.md) |
-| dsh-api-balance | API 使用量残高——webui の使用量リング（送信ボタン左）に「用量 / 残高」タブ切替を追加。残高・当日 / 当月 / 30 日消費とチャートを表示。プラットフォームトークンはデフォルトで本機ブラウザのログイン状態から自動スキャン取得（手動接続はフォールバック）。**独立[リポジトリ](https://github.com/Kihara777/dsh-api-balance)へ移転済み。本リポジトリは宣言的インストール用の薄いラッパーパッケージを保持** | [docs/ja/dsh-api-balance.md](ja/dsh-api-balance.md) |
+| dsh-api-balance | API 使用量残高——webui の使用量リング（送信ボタン左）に「用量 / 残高」タブ切替を追加。残高・当日 / 当月 / 30 日消費とチャートを表示。プラットフォームトークンはデフォルトで本機ブラウザのログイン状態から自動スキャン取得（手動接続はフォールバック）。**独立[リポジトリ](https://github.com/Kihara777/dsh-api-balance)へ移転済み。本リポジトリは宣言的インストール用の薄いラッパーパッケージ（安定版は npm 固定、unstable は main からビルド）を保持** | [docs/ja/dsh-api-balance.md](ja/dsh-api-balance.md) |
 | dsh-gemini-api | Gemini マルチモーダル委譲——ユーザー同意後にテキスト/画像/音声/動画/PDF の理解、画像/動画/音楽生成、3D（Gemini サブエージェント + Blender）を Google Gemini / AI Studio へ委譲。**独立[リポジトリ](https://github.com/Kihara777/dsh-gemini-api)へ移転済み。本リポジトリは宣言的インストール用の薄いラッパーパッケージを保持** | [docs/ja/dsh-gemini-api.md](ja/dsh-gemini-api.md) |
 
 ## モード

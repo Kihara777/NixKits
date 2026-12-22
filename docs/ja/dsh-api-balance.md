@@ -1,15 +1,14 @@
-# dsh-api-balance
+# 使用量リング（dsh-api-balance）
 
 [中文](../zh/dsh-api-balance.md) | [English](../en/dsh-api-balance.md) | 日本語  | [偽中国語](../pcn/dsh-api-balance.md)
 
-API 使用量残高プラグイン（DeepSeek Harness）——webui の使用量リング（送信ボタン左のコンテキスト使用量表示）のポップアップパネルに「用量 / 残高」タブ切替を追加する。
+DeepSeek Harness の API 使用量・残高プラグイン「使用量リング」——webui の使用量リングとポップアップに口座残高・使用量内訳・グラフ・サービス状態を表示し、ローカル Breeze 音声通知に対応します。
 
 > **本プロジェクトは独立リポジトリへ移転しました**：<https://github.com/Kihara777/dsh-api-balance>
 >
-> これは**プラットフォーム非依存の DSH プラグイン**（NixOS 専用ではない）であるため、独立して配布し npm へ公開しています。
-> **完全なドキュメント（四言語）は新リポジトリ内にあります**：<https://github.com/Kihara777/dsh-api-balance#文档>
+> 完全なドキュメント（四言語）は新リポジトリ内にあります：<https://github.com/Kihara777/dsh-api-balance#文档>
 >
-> 本ページは NixKits 固有の一節——**宣言的インストール**——のみを保持します。
+> 本ページは NixKits 独自の二節——**宣言的インストール**と**ラッパー更新**——のみ残しています。
 
 ## 基本情報
 
@@ -17,28 +16,32 @@ API 使用量残高プラグイン（DeepSeek Harness）——webui の使用量
 |------|-----|
 | ソースリポジトリ | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
-| タイプ | DSH Host + Client プラグイン |
+| 安定版 | `0.3.0-rc.4`（バージョンとリリースタグは現行 DSH に追従） |
+| 種別 | DSH Host + Client プラグイン |
 | ライセンス | MITNC-1.0 |
-| NixKits での役割 | 薄いラッパーパッケージ（宣言的インストールを提供）。ソースは保持しない |
+| NixKits 側の役割 | 薄いラッパー：安定版は npm tarball を固定、unstable は GitHub `main` からビルド |
 
 ## インストール
 
 ### 方式 A：`dsh plugin add`（DSH ネイティブ）
 
 ```bash
-dsh plugin --profile web add github:Kihara777/dsh-api-balance
-# または npm から
-dsh plugin --profile web add @kihara777/dsh-api-balance
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4   # npm（推奨）
+dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main（不安定版）
 ```
 
-### 方式 B：宣言的（NixOS モジュール——本ページ固有）
+### 方式 B：宣言的（NixOS モジュール）
 
-NixKits は薄い `pkgs.dsh-api-balance` ラッパー（新リポジトリのソースからビルド）を保持し、NixOS ユーザーが宣言的にインストールできるようにしています——バージョンは Nix が固定し、システム世代とともに更新され、再現可能です：
+NixKits は二つのラッパーパッケージを提供します：
+
+- `pkgs.dsh-api-balance`：**安定版**。公開 npm tarball（現在 `0.3.0-rc.4`）を固定し再現可能。
+- `pkgs.dsh-api-balance-unstable`：**不安定版**。プラグインリポジトリ `main` の固定 commit からソースをビルド（npm 不使用）。ローカル・先行試用向け。
 
 ```nix
 {
   nixkits.dsh.plugins.packages = [{
-    package = pkgs.dsh-api-balance;
+    package = pkgs.dsh-api-balance;          # 安定版（npm 固定）
+    # package = pkgs.dsh-api-balance-unstable; # 不安定版（GitHub main ビルド）
     id = "api-balance";
     name = "@kihara777/dsh-api-balance";
     # config（任意）：
@@ -50,18 +53,21 @@ NixKits は薄い `pkgs.dsh-api-balance` ラッパー（新リポジトリのソ
 }
 ```
 
-> ⚠️ **方式 A と併用しないこと**——両者は同じ entry id を登録するため重複します。
+> ⚠️ **方式 A と併用しない**——同じ entry id を重複登録してしまう。
 
-## 薄いラッパーの更新
+## ラッパーの更新
 
-`packages/dsh-api-balance.nix` は新リポジトリの 1 つの `rev` と 2 つの hash（ソースと `npmDepsHash`）を固定しています。更新時は 3 つすべてを同期させる必要があり、一般的な手順は `nix-flake-update-check` スキルにあります。
+- `packages/dsh-api-balance.nix`：安定版ラッパー。npm tarball の `version`・URL・`hash`（現在 `0.3.0-rc.4`）を固定。更新時は三つを同時に変更。
+- `packages/dsh-api-balance-unstable.nix`：不安定版ラッパー。プラグイン `main` の `rev`・ソース `hash`・`npmDepsHash` を固定。更新時は三つを同時に変更。
+- 汎用手順は `nix-flake-update-check` スキル。ローカルでは不安定版を使用。
 
 ## 機能概要
 
-完全な機能説明は[新リポジトリ](https://github.com/Kihara777/dsh-api-balance)にあります。概要：
+完全な機能説明は[新リポジトリのドキュメント](https://github.com/Kihara777/dsh-api-balance)にあります。概要：
 
-- **残高**：DeepSeek 公式 `GET /user/balance`（API key 認証）
-- **使用量**：当日 / 当月 / 30 日消費（金額 + token + モデル別明細）と日別 / 月別チャート
-- **プラットフォームトークン**：デフォルトで本機ブラウザのログイン状態から自動スキャン、手動接続はフォールバック
-- **音声**：音声パック + TTS（ブラウザ内蔵 / カスタム API）、ピーク・オフピーク課金の自動通知
-- **UI 強化**：ピーク時の赤表示、疑問ウィンドウのスクロール修正、Enter 改行切替、ヘッダー右上「…」メニューのフルスクリーン切替（フルスクリーン時はアイコン列も隠れ、左端のハンドルで出し入れできる）、会話の「前 / 次の質問」ボタン（スクロール中のみ表示、静止でフェードアウト）など
+- **残高**：DeepSeek 公式 `GET /user/balance`（API キー認証）
+- **使用量**：当日 / 当月 / 30 日の消費（金額 + token + モデル別内訳）と日別 / 月別チャート
+- **状態**：DeepSeek のサービス状態とイベント（失敗時は自動でこのページへ）
+- **プラットフォームトークン**：既定でローカルブラウザのログイン状態から自動スキャン、手動接続はフォールバック
+- **音声**：ローカル Breeze-TTS。「モデル / 音色 / 朗読 / 診断」の 4 サブタブ、公式量子化バリアントとクローン音色、ピーク/オフピーク課金通知
+- **UI 強化**：多言語（zh / en / ja）、ピーク時の赤テーマ、内容に合わせたパネル幅、Enter 改行切替、右上「…」メニューのフルスクリーン切替、前/次の質問ボタンなど
