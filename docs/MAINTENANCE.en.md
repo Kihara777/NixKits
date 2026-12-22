@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T20:12:00+09:00
+
+**Summary**: dsh-api-balance 0.1.72 follow-up (visible voice settings i18n)
+
+- Wrapper rev 0de358e, version 0.1.72, src/npmDepsHash filled; criteria: `nix build .#dsh-api-balance` and `nix flake check` pass
+
+| Commit | Description |
+|------|------|
+| `8112577` | chore(dsh-api-balance): 0.1.72 (voice settings i18n) |
+
 ## 2026-12-22T19:13:00+09:00
 
 **Summary**: dsh-api-balance wrapper follows dca1fa5 (current model label fix)

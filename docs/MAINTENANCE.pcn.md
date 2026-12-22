@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T20:12:00+09:00
+
+**摘要**：dsh-api-balance 0.1.72 追従（可視音声設定 三言語化）
+
+- 薄 wrapper rev 0de358e、版 0.1.72、src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全過
+
+| 提交 | 説明 |
+|------|------|
+| `8112577` | chore(dsh-api-balance): 0.1.72（音声設定 三言語化） |
+
 ## 2026-12-22T19:13:00+09:00
 
 **摘要**：dsh-api-balance 薄 wrapper dca1fa5 追従（model label 修復）
