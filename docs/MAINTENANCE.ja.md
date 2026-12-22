@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:19:09+09:00
+
+**概要**：dsh-api-balance 薄ラッパーを 4fea90a へ追従（モデルダウンロードの再開対応）
+
+- ダウンロード中断時は `.part` を保持し HTTP Range で続行；判据：`nix flake check` 全通過、`nix build .#dsh-api-balance` 成功、成果物に再開ロジックを含む
+
+| コミット | 説明 |
+|------|------|
+| `3739594` | chore(dsh-api-balance): 薄ラッパー 4fea90a 追従（ダウンロード再開） |
+
 ## 2026-12-22T18:25:00+09:00
 
 **概要**：汎用技能・ツール適応層・AGENTS.md・四語文書の陳腐化を全面監査し修復

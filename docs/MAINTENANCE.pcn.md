@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T18:19:09+09:00
+
+**摘要**：dsh-api-balance 薄 wrapper 4fea90a 追従（model download 中断再開）
+
+- download 中断 時 `.part` 保持、HTTP Range 続得；判据：`nix flake check` 全過、`nix build .#dsh-api-balance` 成功、成果物 再開 logic 含
+
+| 提交 | 説明 |
+|------|------|
+| `3739594` | chore(dsh-api-balance): 薄 wrapper 4fea90a 追従（download 中断再開） |
+
 ## 2026-12-22T18:25:00+09:00
 
 **摘要**：汎用技能・工具適応層・AGENTS.md・四語文書 陳腐化 全面監査 修復

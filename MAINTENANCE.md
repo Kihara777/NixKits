@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:19:09+09:00
+
+**摘要**：dsh-api-balance 薄封装跟进 4fea90a（模型下载断点续传）
+
+- 下载中断保留 `.part` 并用 HTTP Range 续传；判据：`nix flake check` 全过、`nix build .#dsh-api-balance` 成功、产物含续传逻辑
+
+| 提交 | 说明 |
+|------|------|
+| `3739594` | chore(dsh-api-balance): 薄封装跟进 4fea90a（下载断点续传） |
+
 ## 2026-12-22T18:25:00+09:00
 
 **摘要**：全面审计修复泛用技能、适配层与规范文档的过时内容

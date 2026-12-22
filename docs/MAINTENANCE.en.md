@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:19:09+09:00
+
+**Summary**: dsh-api-balance wrapper follows 4fea90a (resumable model downloads)
+
+- Interrupted downloads keep `.part` and resume via HTTP Range; criteria: `nix flake check` passes, `nix build .#dsh-api-balance` succeeds, output contains resume logic
+
+| Commit | Description |
+|------|------|
+| `3739594` | chore(dsh-api-balance): wrapper follows 4fea90a (resumable downloads) |
+
 ## 2026-12-22T18:25:00+09:00
 
 **Summary**: Full audit and repair of stale generic skills, tool adapters, AGENTS.md and four-language docs
