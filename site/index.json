@@ -114,7 +114,7 @@
         "en": "Delegates multimodal tasks to Google Gemini / AI Studio after user approval — direct API tools plus a Gemini subagent delegation tool.",
         "zh": "经用户同意后把多模态任务交给 Google Gemini / AI Studio——直接 API 工具加 Gemini 子代理委派工具。"
       },
-      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-gemini-api/31718fcfec7525fc9620d6e8a9db1fdb2cd9357e/icon.svg",
+      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-gemini-api/a8e46e51a5e4f3313d022feef5c3439a2cd1c0a9/icon.svg",
       "author": "Kihara777",
       "homepage": "https://github.com/Kihara777/dsh-gemini-api#readme",
       "repository": {
@@ -125,12 +125,12 @@
       },
       "versions": [
         {
-          "version": "1.0.0",
-          "publishTimestamp": 1797933572,
+          "version": "1.1.0",
+          "publishTimestamp": 1797979030,
           "source": {
             "type": "git",
             "url": "https://github.com/Kihara777/dsh-gemini-api",
-            "commit": "31718fcfec7525fc9620d6e8a9db1fdb2cd9357e"
+            "commit": "a8e46e51a5e4f3313d022feef5c3439a2cd1c0a9"
           }
         }
       ]
