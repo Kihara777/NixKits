@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:38:35+09:00
+
+**概要**：fix(dsh-voice): 音声環境変数を dsh サービスプロセスへ注入
+
+- 実測で dsh.service の environ に `DSH_VOICE_ENDPOINT` 等が無かった（プラグインは既定値で偶然動いていた）；`nixkits.dsh.environment` に `DSH_VOICE_ID`、`DSH_VOICE_SERVICE`、`DSH_VOICE_DEFAULT_MODEL`、`DSH_VOICE_MODEL_STATE`、`DSH_VOICE_MODEL_DIRS`、`DSH_VOICE_MODELS` を追加
+- 判据：`nix flake check` 全通過；配備後に dsh の environ を確認
+
+| コミット | 説明 |
+|------|------|
+| `4c95d4a` | fix(dsh-voice): 音声環境変数を dsh サービスプロセスへ注入 |
+
 ## 2026-12-22T17:34:44+09:00
 
 **概要**：dsh-voice が Breeze モデルの実行時切り替えに対応；dsh-api-balance を 27aa869 に追従

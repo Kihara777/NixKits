@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T17:38:35+09:00
+
+**摘要**：fix(dsh-voice): 音声環境変数 dsh service 過程 注入
+
+- 実測 dsh.service environ 無 `DSH_VOICE_ENDPOINT` 等（插件 default 値 偶然 正確）；`nixkits.dsh.environment` 補 `DSH_VOICE_ID`、`DSH_VOICE_SERVICE`、`DSH_VOICE_DEFAULT_MODEL`、`DSH_VOICE_MODEL_STATE`、`DSH_VOICE_MODEL_DIRS`、`DSH_VOICE_MODELS` 注入
+- 判据：`nix flake check` 全過；配備後 dsh 過程 environ 確認
+
+| 提交 | 説明 |
+|------|------|
+| `4c95d4a` | fix(dsh-voice): 音声環境変数 dsh service 過程 注入 |
+
 ## 2026-12-22T17:34:44+09:00
 
 **摘要**：dsh-voice Breeze model 切替 対応；dsh-api-balance 27aa869 追従（model/克隆音色 與 朗読修復）

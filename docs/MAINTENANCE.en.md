@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:38:35+09:00
+
+**Summary**: fix(dsh-voice): pass voice environment variables into the dsh service process
+
+- Measured that dsh.service's environ lacked `DSH_VOICE_ENDPOINT` and friends (the plugin only worked by default fallback); added `nixkits.dsh.environment` with `DSH_VOICE_ID`, `DSH_VOICE_SERVICE`, `DSH_VOICE_DEFAULT_MODEL`, `DSH_VOICE_MODEL_STATE`, `DSH_VOICE_MODEL_DIRS`, `DSH_VOICE_MODELS`
+- Criteria: `nix flake check` passes; verify dsh process environ after deployment
+
+| Commit | Description |
+|------|------|
+| `4c95d4a` | fix(dsh-voice): pass voice environment variables into the dsh service process |
+
 ## 2026-12-22T17:34:44+09:00
 
 **Summary**: dsh-voice gains runtime Breeze model switching; dsh-api-balance follows 27aa869 (model/cloned voice and read-aloud fixes)

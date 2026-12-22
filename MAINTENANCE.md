@@ -3,6 +3,17 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:38:35+09:00
+
+**摘要**：fix(dsh-voice): 把语音环境变量注入 dsh 服务进程
+
+- 实测 dsh.service 的 environ 没有 `DSH_VOICE_ENDPOINT` 等变量（插件只靠默认值碰巧正确）；补 `nixkits.dsh.environment` 注入 `DSH_VOICE_ID`、`DSH_VOICE_SERVICE`、`DSH_VOICE_DEFAULT_MODEL`、`DSH_VOICE_MODEL_STATE`、`DSH_VOICE_MODEL_DIRS`、`DSH_VOICE_MODELS`
+- 判据：`nix flake check` 全过；部署后核对 dsh 进程 environ
+
+| 提交 | 说明 |
+|------|------|
+| `4c95d4a` | fix(dsh-voice): 把语音环境变量注入 dsh 服务进程 |
+
 ## 2026-12-22T17:34:44+09:00
 
 **摘要**：dsh-voice 支持运行时切换 Breeze 模型；dsh-api-balance 跟进 27aa869（模型/克隆音色与朗读修复）
