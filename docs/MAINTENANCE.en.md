@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:52:00+09:00
+
+**Summary**: garbage-cleanup dry-run entry now accepts 模拟/只读/测试 prefixed default keywords
+
+- Prefixing any default entry keyword with 模拟/只读/测试 (e.g. 模拟垃圾清理 / 只读清理空间 / 测试磁盘清理) is treated as the `dey-run` read-only preview; `dey-run` / `dry-run` remains supported
+- Four-language skill docs and README synced; `develop/precheck.sh` passes
+
+| Commit | Description |
+|------|------|
+| `681046b` | feat(skills): garbage-cleanup dry-run accepts 模拟/只读/测试 prefixes on default keywords |
+
 ## 2026-12-22T17:42:00+09:00
 
 **Summary**: dsh-nixos-shell adds embedded adapter skills for its own tools (nixos_shell / nixos_cli / nixos_apply)

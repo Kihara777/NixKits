@@ -3,6 +3,17 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:52:00+09:00
+
+**摘要**：垃圾清理技能 dry-run 入口扩展为「模拟/只读/测试 + 默认关键词」
+
+- 在默认入口关键词前加「模拟」「只读」「测试」（如「模拟垃圾清理」「只读清理空间」「测试磁盘清理」）一律按 `dey-run` 只读预演处理，保留 `dey-run` / `dry-run` 入口
+- 四语技能文档与 README 同步；`develop/precheck.sh` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `681046b` | feat(skills): 垃圾清理 dry-run 支持默认关键词加「模拟/只读/测试」前缀 |
+
 ## 2026-12-22T17:42:00+09:00
 
 **摘要**：dsh-nixos-shell 为自有工具新增内嵌适配层技能（nixos_shell/nixos_cli/nixos_apply）

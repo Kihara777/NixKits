@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:52:00+09:00
+
+**概要**：ゴミ掃除技能の dry-run 入口を「模擬/只読/測試 + 既定キーワード」に拡張
+
+- 既定入口キーワードの前に「模擬」「只読」「測試」を付けた場合（例：模拟垃圾清理 / 只读清理空间 / 测试磁盘清理）は `dey-run` の読取専用予演として扱う。`dey-run` / `dry-run` 入口も維持
+- 四語技能ドキュメントと README を同期。`develop/precheck.sh` 全通過
+
+| Commit | 説明 |
+|------|------|
+| `681046b` | feat(skills): garbage-cleanup dry-run accepts 模拟/只读/测试 prefixes on default keywords |
+
 ## 2026-12-22T17:42:00+09:00
 
 **概要**：dsh-nixos-shell の自前ツール向けに内蔵適応層技能を追加（nixos_shell / nixos_cli / nixos_apply）
