@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:42:00+09:00
+
+**Summary**: dsh-nixos-shell adds embedded adapter skills for its own tools (nixos_shell / nixos_cli / nixos_apply)
+
+- Added `lib/tool-skills.js` and `tool-skills/{nixos-shell,nixos-cli,nixos-apply}/SKILL.md`: one tool-adapter skill per owned tool while the generic skill core (`skills/`) stays distributed as before
+- nixos-mode preset mounts `nixos-tool-skills` (inherited by fuli/lampkeeper); apply throws when any tool SKILL.md is missing, a name mismatches, or an unregistered directory appears (no silent degradation)
+- `tests/tool-skills.test.mjs` wired into flake check and `precheck.sh`; four-language docs synced
+- Criteria: `develop/precheck.sh` passes (including tool-skills-tests)
+
+| Commit | Description |
+|------|------|
+| `7795c21` | feat(dsh-nixos-shell): embedded adapter-layer skills for its own tools (nixos_shell/nixos_cli/nixos_apply) |
+
 ## 2026-12-22T17:38:35+09:00
 
 **Summary**: fix(dsh-voice): pass voice environment variables into the dsh service process

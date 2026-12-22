@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:42:00+09:00
+
+**概要**：dsh-nixos-shell の自前ツール向けに内蔵適応層技能を追加（nixos_shell / nixos_cli / nixos_apply）
+
+- `lib/tool-skills.js` と `tool-skills/{nixos-shell,nixos-cli,nixos-apply}/SKILL.md` を追加：自前ツールごとに 1 つのツール適応層を持ち、汎用技能の本体（`skills/`）は従来どおり配布
+- nixos-mode プリセットに `nixos-tool-skills` を搭載（fuli/lampkeeper へ継承）。ツールいずれかの SKILL.md 欠落・name 不一致・未登録ディレクトリがあれば apply が例外を投げる（黙って降格しない）
+- `tests/tool-skills.test.mjs` を flake check と `precheck.sh` に接続、四語ドキュメントを同期
+- 判据：`develop/precheck.sh` 全通過（tool-skills-tests を含む）
+
+| 提交 | 説明 |
+|------|------|
+| `7795c21` | feat(dsh-nixos-shell): 自前ツール向け内蔵適応層技能（nixos_shell/nixos_cli/nixos_apply） |
+
 ## 2026-12-22T17:38:35+09:00
 
 **概要**：fix(dsh-voice): 音声環境変数を dsh サービスプロセスへ注入

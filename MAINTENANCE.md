@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:42:00+09:00
+
+**摘要**：dsh-nixos-shell 为自有工具新增内嵌适配层技能（nixos_shell/nixos_cli/nixos_apply）
+
+- 新增 `lib/tool-skills.js` 与三份 `tool-skills/*/SKILL.md`：每工具一份适配层；泛用技能本体（`skills/`）照常分发
+- nixos-mode 挂载 `nixos-tool-skills`（fuli/lampkeeper 继承）；缺 SKILL.md、name 不符或未登记目录即抛错
+- `tests/tool-skills.test.mjs` 接入 flake check 与 `precheck.sh`；四语文档同步
+- 判据：`develop/precheck.sh` 全过（含 tool-skills-tests）
+
+| 提交 | 说明 |
+|------|------|
+| `7795c21` | feat(dsh-nixos-shell): 为自有工具提供内嵌适配层技能 |
+
 ## 2026-12-22T17:38:35+09:00
 
 **摘要**：fix(dsh-voice): 把语音环境变量注入 dsh 服务进程
