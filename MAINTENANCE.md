@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T05:50:00+09:00
+
+**摘要**：dsh-api-balance 四语文档记录 devMode 声明式开关
+
+- 四语 `dsh-api-balance.md` 补充 `services.dsh-voice.devMode = false` 会写入配置 `devMode: false` 强制禁用插件隐藏开发者模式（默认 true）；与插件 About/开发者模式实现配套。
+
+| 提交 | 说明 |
+|------|------|
+| `215396e` | docs(dsh-api-balance): 记录 devMode 声明式开关 |
+
 ## 2026-12-23T05:15:00+09:00
 
 **摘要**：dsh-voice 新增 devMode；unstable 跟进 99d17b9

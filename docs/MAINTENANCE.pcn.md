@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T05:50:00+09:00
+
+**摘要**：dsh-api-balance 四語 docs devMode 宣言 switch 追記
+
+- 四語 `dsh-api-balance.md` 追記 `services.dsh-voice.devMode = false` 設定 `devMode: false` 書、plugin 隠 開発者 mode 強制無効（既定 true）。plugin 概要/開発者 mode 実装 対応。
+
+| 提交 | 説明 |
+|------|------|
+| `215396e` | docs(dsh-api-balance): devMode 宣言 switch 記載 |
+
 ## 2026-12-23T05:15:00+09:00
 
 **摘要**：dsh-voice devMode 追加；unstable 99d17b9 追従

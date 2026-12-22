@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T05:50:00+09:00
+
+**Summary**: four-language dsh-api-balance docs note the declarative devMode switch
+
+- All four `dsh-api-balance.md` pages note that `services.dsh-voice.devMode = false` writes `devMode: false` to force-disable the plugin hidden developer mode (default true), matching the plugin About/developer-mode implementation.
+
+| Commit | Description |
+|------|------|
+| `215396e` | docs(dsh-api-balance): document declarative devMode switch |
+
 ## 2026-12-23T05:15:00+09:00
 
 **Summary**: dsh-voice gains devMode; unstable tracks 99d17b9

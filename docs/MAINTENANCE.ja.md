@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T05:50:00+09:00
+
+**概要**：dsh-api-balance 四言語 docs に devMode 宣言スイッチを追記
+
+- 四言語 `dsh-api-balance.md` に `services.dsh-voice.devMode = false` が設定 `devMode: false` を書き、プラグイン隠し開発者モードを強制無効化する（既定 true）ことを追記。プラグインの概要/開発者モード実装と対応。
+
+| コミット | 説明 |
+|------|------|
+| `215396e` | docs(dsh-api-balance): devMode 宣言スイッチを記載 |
+
 ## 2026-12-23T05:15:00+09:00
 
 **概要**：dsh-voice に devMode 追加；unstable を 99d17b9 へ
