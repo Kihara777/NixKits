@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:10:00+09:00
+
+**Summary**: New `nixos-garbage-cleanup` skill — interactive garbage cleanup and `dey-run` read-only preview
+
+- Default entry keywords (`垃圾清理`, etc.): read-only survey → `ask_user_question` multi-select cleanup scope → second confirmation → execute → detailed report; every key operation is asked interactively first
+- `dey-run` is a separate keyword entry (alias `dry-run`): read-only preview; no deletion, vacuum or GC
+- Registered in `packages/dsh-nixos-shell.nix` `nixosModeSkills`, bundled at build time into `presets/nixos-mode/skills-nixos/` and shared by NixOS mode / maintenance mode / Fuli mode; four-language docs and README synced
+- Criteria: `develop/precheck.sh` passes (skill-registry 15 skills all registered, doc-links 250 files consistent, maintenance-skills-tests 3/3)
+
+| Commit | Description |
+|------|------|
+| `11dcf97` | feat(skills): add nixos-garbage-cleanup (interactive cleanup + dey-run read-only preview) |
+
 ## 2026-12-22T14:15:11+09:00
 
 **Summary**: dsh-api-balance wrapper re-pin — DSH 0.3 exact Fetch route requestBody compatibility ([child log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1413350900))

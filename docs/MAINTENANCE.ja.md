@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:10:00+09:00
+
+**概要**：`nixos-garbage-cleanup` スキルを新規追加 —— 対話的ゴミ掃除と `dey-run` 読取専用予演
+
+- 既定入口キーワード「垃圾清理」など：読取専用棚卸 → `ask_user_question` 多選で掃除範囲を選択 → 再確認 → 実行 → 詳細レポート。すべての重要操作の前に必ず対話的質問を行う
+- `dey-run` は独立キーワード（別名 `dry-run`）：読取専用予演のみで、削除・vacuum・GC を実行しない
+- `packages/dsh-nixos-shell.nix` の `nixosModeSkills` に登録し、ビルド時に `presets/nixos-mode/skills-nixos/` へ同梱。NixOSモード / メンテナンスモード / 狐莉モードで共有。四語ドキュメントと README を同期
+- 判据：`develop/precheck.sh` 全通過（skill-registry 15 技能すべて帰属、doc-links 250 ファイル一致、maintenance-skills-tests 3/3）
+
+| 提交 | 説明 |
+|------|------|
+| `11dcf97` | feat(skills): 新增 nixos-garbage-cleanup（交互式清理 + dey-run 只读预演） |
+
 ## 2026-12-22T14:15:11+09:00
 
 **概要**：dsh-api-balance 薄ラッパー再ピン —— DSH 0.3 exact Fetch ルートの requestBody 互換（[子リポジトリのログ](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1413350900)）

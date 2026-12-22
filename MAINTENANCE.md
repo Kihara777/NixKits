@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T17:10:00+09:00
+
+**摘要**：新增 `nixos-garbage-cleanup` 技能 —— 交互式清理与 `dey-run` 只读预演
+
+- 默认关键词「垃圾清理」等：盘点 → `ask_user_question` 多选 → 二次确认 → 执行 → 详尽报告；关键操作前必问
+- `dey-run` 独立关键词（别名 `dry-run`）：只读预演，不删除/vacuum/GC
+- 登记 `nixosModeSkills`（`packages/dsh-nixos-shell.nix`），同捆入 `skills-nixos/`，NixOS模式/维护模式/狐莉模式共用；四语文档与 README 同步
+- 判据：`develop/precheck.sh` 全过（15 技能全归属、doc-links 250 文件、maintenance-skills-tests 3/3）
+
+| 提交 | 说明 |
+|------|------|
+| `11dcf97` | feat(skills): 新增 nixos-garbage-cleanup（交互式清理 + dey-run 只读预演） |
+
 ## 2026-12-22T14:15:11+09:00
 
 **摘要**：dsh-api-balance 薄封装 re-pin —— DSH 0.3 exact Fetch 路由 requestBody 兼容（[子仓日志](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1413350900)）
