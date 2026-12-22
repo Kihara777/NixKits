@@ -18,7 +18,7 @@ API 用量余额插件（DeepSeek Harness）——在 webui 用量圆圈（发�
 | 源码仓库 | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
 | 类型 | DSH Host + Client 插件 |
-| 许可 | MIT |
+| 许可 | MITNC-1.0 |
 | NixKits 侧角色 | 薄封装包（提供声明式安装），不承载源码 |
 
 ## 安装

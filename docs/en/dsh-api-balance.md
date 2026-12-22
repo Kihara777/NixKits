@@ -18,7 +18,7 @@ API usage-balance plugin (DeepSeek Harness) — adds a 「Usage / Balance」 tab
 | Source repository | <https://github.com/Kihara777/dsh-api-balance> |
 | npm name | `@kihara777/dsh-api-balance` |
 | Type | DSH Host + Client plugin |
-| License | MIT |
+| License | MITNC-1.0 |
 | Role in NixKits | Thin wrapper package (provides declarative installation); carries no source |
 
 ## Install

@@ -126,6 +126,8 @@ replacement — are indexed in [DEPRECATED.md](DEPRECATED.en.md).
 
 ## License
 
-[MIT](../LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
+[MITNC-1.0](../LICENSE) (MIT + NO CLAUDE License)
 
 See [`SECURITY.md`](../SECURITY.md) for the security policy, including the list of **already-evaluated external reports** — resolved false positives are not re-litigated.

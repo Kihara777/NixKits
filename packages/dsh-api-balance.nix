@@ -43,7 +43,12 @@ buildNpmPackage (finalAttrs: {
   meta = {
     description = "API 用量余额插件 for the DeepSeek Harness — webui 用量显示旁添加「用量 / 开销」标签切换，开销视图展示当前 API KEY 的账户余额信息（DeepSeek /user/balance）";
     homepage = "https://github.com/Kihara777/dsh-api-balance";
-    license = lib.licenses.mit;
+    license = {
+      shortName = "MITNC-1.0";
+      spdxId = "LicenseRef-MITNC-1.0";
+      fullName = "MIT + NO CLAUDE License 1.0";
+      url = "https://github.com/the-shop/mitnc/blob/main/LICENSE";
+    };
     platforms = lib.platforms.all;
     maintainers = [ ];
   };

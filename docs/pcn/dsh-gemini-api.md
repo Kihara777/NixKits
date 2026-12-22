@@ -18,7 +18,7 @@ Gemini multi-modal 委譲 plugin（DeepSeek Harness）——利用者 同意後�
 | package 名 | `@kihara777/dsh-gemini-api`（npm 未公開；配布 GitHub source + NixKits） |
 | 種別 | DSH preset plugin（tool + 内蔵 skill） |
 | 版 | `1.0.0` |
-| license | MIT |
+| license | MITNC-1.0 |
 | NixKits 役割 | 薄 wrapper package（宣言的 install 提供）。source 保持 不 |
 
 ## 導入

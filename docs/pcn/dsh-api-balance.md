@@ -18,7 +18,7 @@ API 用量残高 plugin（DeepSeek Harness）——webui 用量圓環（送信�
 | source repo | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
 | 種別 | DSH Host + Client plugin |
-| license | MIT |
+| license | MITNC-1.0 |
 | NixKits 役割 | 薄 wrapper package（宣言的 install 提供）。source 保持 不 |
 
 ## 導入

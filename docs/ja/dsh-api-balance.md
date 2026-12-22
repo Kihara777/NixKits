@@ -18,7 +18,7 @@ API 使用量残高プラグイン（DeepSeek Harness）——webui の使用量
 | ソースリポジトリ | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
 | タイプ | DSH Host + Client プラグイン |
-| ライセンス | MIT |
+| ライセンス | MITNC-1.0 |
 | NixKits での役割 | 薄いラッパーパッケージ（宣言的インストールを提供）。ソースは保持しない |
 
 ## インストール
