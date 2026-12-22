@@ -7,26 +7,13 @@
 
 **摘要**：dsh-api-balance 0.3.0-rc.4.1 发布，NixKits 稳定包与索引同步
 
-- npm `latest` 已发 `0.3.0-rc.4.1`（正式 GitHub Release，tarball shasum `767dd8…`）；稳定包改锁 npm tarball `0.3.0-rc.4.1` + `sha256-f6hU…`，unstable 跟 main `75601d8`（含 Breeze 非 NixOS 容器验证报告）。
-- `site/index.json` 版本改 `0.3.0-rc.4.1`、publishTimestamp `1797980810`；四语文档稳定版与安装命令同步；判据：`nix build .#dsh-api-balance`、`.#dsh-api-balance-unstable`、`nix flake check` 通过；本地 `/etc/nixos` 重建后 dsh active、运行插件 `0.3.0-rc.4.1`。
+- npm `latest` 已发 `0.3.0-rc.4.1`（正式 GitHub Release）；稳定包锁 npm tarball `0.3.0-rc.4.1`，unstable 跟 main `75601d8`。
+- `site/index.json` 版本/时间更新，四语文档同步；`nix build` 与 `nix flake check` 通过；本地重建后 dsh active、运行 `0.3.0-rc.4.1`。
 
 | 提交 | 说明 |
 |------|------|
 | `1c2abda` | feat(dsh-api-balance): 稳定包升级 0.3.0-rc.4.1，索引与四语文档同步 |
 | 本条目 | docs(MAINTENANCE): 记录 dsh-api-balance 0.3.0-rc.4.1 发布 |
-
-## 2026-12-23T07:37:27+09:00
-
-**摘要**：dsh-gemini-api 1.1.0 — DSH 原生插件设置页
-
-- Host 新增 Config schema：apiKeyEnv/apiBase/provider/defaultModel/models/outputDir/budget 为 volatile，apply 实时读取
-- Client lib/client.js 注册 settings.section 页（仅 profile 级 gemini-api 命名空间存在时）；密钥走 credentials，配置经 configForms 保存
-- 预设挂载不变（无设置页）；pin 到 a8e46e5，索引 1.1.0
-- 判据：nix build .#dsh-gemini-api、70 项单测通过；Web 页保存模型与密钥后临时 DSH_HOME 状态反映
-| 提交 | 说明 |
-|------|------|
-| `cbeeba9` | chore(dsh-gemini-api): 1.1.0 — DSH 原生设置页（a8e46e5） |
-| `22088aa` | docs(site): dsh-gemini-api 1.1.0（a8e46e5） |
 
 ## 2026-12-23T07:20:00+09:00
 
