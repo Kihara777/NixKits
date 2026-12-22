@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T00:18:00+09:00
+
+**Summary**: dsh-api-balance-unstable tracks main 7522e49 (fail-fast startup errors)
+
+- rev and src hash updated; criteria: `nix build .#dsh-api-balance-unstable` and `nix flake check` pass.
+
+| Commit | Description |
+|------|------|
+| `73d5277` | chore(dsh-api-balance): unstable track main 7522e49 |
+
 ## 2026-12-23T00:05:00+09:00
 
 **Summary**: dsh-api-balance-unstable tracks main 9f34f7c (plugin-managed Breeze runtime)

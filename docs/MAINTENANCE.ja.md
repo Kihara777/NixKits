@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T00:18:00+09:00
+
+**概要**：dsh-api-balance-unstable を main 7522e49（起動失敗の即時報告）へ更新
+
+- rev と src hash 更新；判据：`nix build .#dsh-api-balance-unstable` と `nix flake check` 全通過。
+
+| コミット | 説明 |
+|------|------|
+| `73d5277` | chore(dsh-api-balance): unstable を main 7522e49 へ更新 |
+
 ## 2026-12-23T00:05:00+09:00
 
 **概要**：dsh-api-balance-unstable を main 9f34f7c（プラグイン管理 Breeze ランタイム）へ更新

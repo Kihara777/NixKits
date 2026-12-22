@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T00:18:00+09:00
+
+**摘要**：dsh-api-balance-unstable 跟进 main 7522e49（启动失败快速上报）
+
+- rev 与 src hash 更新；判据：`nix build .#dsh-api-balance-unstable`、`nix flake check` 全过。
+
+| 提交 | 说明 |
+|------|------|
+| `73d5277` | chore(dsh-api-balance): unstable 跟进 main 7522e49 |
+
 ## 2026-12-23T00:05:00+09:00
 
 **摘要**：dsh-api-balance-unstable 跟进 main 9f34f7c（插件托管 Breeze 运行时）
