@@ -13,6 +13,11 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { existsSync } from "node:fs";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path, { join } from "node:path";
+import net from "node:net";
 
 import { apply } from "../lib/index.js";
 
@@ -65,13 +70,130 @@ test("stage=switch 缺 justification 时拒绝（而不是先切换再报错）"
   );
 });
 
-test("未知 stage 走 build 分支前必须被挡住", async () => {
+test("未知 stage 必须被显式拒绝，不能悄悄当成 build 跑一遍", async () => {
   const ctx = fakeCtx();
   apply(ctx, { sudoSocketPath: "/run/fake.sock" });
   const tool = ctx.toolsMap.get("nixos_apply");
-  // 现在实现是「非 switch 一律当 build」。这条用例把它钉死成**已知行为**：
-  // 如果哪天改成抛错，这条会红，提醒改的人去更新文档，而不是悄悄变语义。
-  const r = await tool.execute({ stage: "bogus", flakeDir: "/nonexistent-flake" }, { agent: { cwd: "/tmp" } });
-  assert.equal(r.stage, "build", "非 switch 的 stage 目前按 build 处理");
-  assert.notEqual(r.exitCode, 0, "对不存在的 flake 目录，构建必须失败");
+  await assert.rejects(
+    async () => tool.execute({ stage: "bogus", flakeDir: "/nonexistent-flake" }, { agent: { cwd: "/tmp" } }),
+    /stage 只接受 build 或 switch/,
+  );
+});
+
+/** Fake subprocess that answers every spawn with a successful gate read. */
+function switchCtx({ dshHome }) {
+  const ctx = fakeCtx();
+  ctx.get = (name) => (name === "dshHomePath" ? (...parts) => path.join(dshHome, ...parts) : undefined);
+  ctx.subprocess.spawn = () => ({
+    done: Promise.resolve({ exitCode: 0, signal: null }),
+    collected: {
+      stdout: { readFrom: () => ({ text: "done 2026-12-23T00:00:00Z exit=0\n", lossy: false, spillPath: null }) },
+      stderr: { readFrom: () => ({ text: "", lossy: false, spillPath: null }) },
+    },
+    terminate: () => {},
+  });
+  ctx.timer.timeout = () => new Promise(() => {});
+  return ctx;
+}
+
+async function withSudoDaemon(response, fn) {
+  const dir = await mkdtemp(join(tmpdir(), "nixos-apply-sudo-"));
+  const socketPath = join(dir, "sudo.sock");
+  const server = net.createServer((socket) => {
+    let buffer = "";
+    socket.on("data", (chunk) => {
+      buffer += chunk.toString("utf8");
+      if (!buffer.includes("\n")) return;
+      socket.end(JSON.stringify(response) + "\n");
+    });
+  });
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(socketPath, resolve);
+  });
+  try {
+    await fn({ dir, socketPath });
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+test("stage=switch 交接成功后给普通会话写下续跑标记", async () => {
+  const dshHome = await mkdtemp(join(tmpdir(), "nixos-apply-home-"));
+  try {
+    await withSudoDaemon({ exitCode: 0, stdout: "", stderr: "" }, async ({ socketPath }) => {
+      const ctx = switchCtx({ dshHome });
+      apply(ctx, { sudoSocketPath: socketPath });
+      const tool = ctx.toolsMap.get("nixos_apply");
+      const result = await tool.execute(
+        { stage: "switch", flakeDir: "/etc/nixos", justification: "verify resume marker" },
+        { agent: { id: "sess-1", session: { header: { origin: "user" }, seq: 7 } } },
+      );
+      assert.equal(result.detached, true);
+      assert.equal(result.resumeArmed, true);
+      assert.ok(result.resumeMarker);
+      const marker = JSON.parse(await readFile(result.resumeMarker, "utf8"));
+      assert.equal(marker.sessionId, "sess-1");
+      assert.equal(marker.unit, result.unit);
+      assert.equal(marker.statusFile, result.statusFile);
+      assert.equal(marker.flakeDir, "/etc/nixos");
+      assert.equal(marker.seq, 7);
+    });
+  } finally {
+    await rm(dshHome, { recursive: true, force: true });
+  }
+});
+
+test("stage=switch 不给 subagent 会话写续跑标记", async () => {
+  const dshHome = await mkdtemp(join(tmpdir(), "nixos-apply-home-"));
+  try {
+    await withSudoDaemon({ exitCode: 0, stdout: "", stderr: "" }, async ({ socketPath }) => {
+      const ctx = switchCtx({ dshHome });
+      apply(ctx, { sudoSocketPath: socketPath });
+      const tool = ctx.toolsMap.get("nixos_apply");
+      const result = await tool.execute(
+        { stage: "switch", flakeDir: "/etc/nixos", justification: "verify subagent skip" },
+        { agent: { id: "sess-child", session: { header: { origin: "subagent" }, seq: 3 } } },
+      );
+      assert.equal(result.detached, true);
+      assert.equal(result.resumeArmed, undefined);
+      assert.equal(existsSync(join(dshHome, "nixos-shell", "apply-resume")), false);
+    });
+  } finally {
+    await rm(dshHome, { recursive: true, force: true });
+  }
+});
+
+test("stage=switch 交接失败时不写续跑标记", async () => {
+  const dshHome = await mkdtemp(join(tmpdir(), "nixos-apply-home-"));
+  try {
+    await withSudoDaemon({ error: "polkit denied" }, async ({ socketPath }) => {
+      const ctx = switchCtx({ dshHome });
+      apply(ctx, { sudoSocketPath: socketPath });
+      const tool = ctx.toolsMap.get("nixos_apply");
+      const result = await tool.execute(
+        { stage: "switch", flakeDir: "/etc/nixos", justification: "verify handoff failure" },
+        { agent: { id: "sess-1", session: { header: { origin: "user" }, seq: 7 } } },
+      );
+      assert.equal(result.caller, "polkit denied");
+      assert.equal(result.resumeArmed, undefined);
+      assert.equal(existsSync(join(dshHome, "nixos-shell", "apply-resume")), false);
+    });
+  } finally {
+    await rm(dshHome, { recursive: true, force: true });
+  }
+});
+
+test("apply() 通过可选 ctx.inject 装入续跑 watcher；applyResume=false 时不装", () => {
+  const calls = [];
+  const ctx = fakeCtx();
+  ctx.inject = (services, callback) => { calls.push(services); assert.equal(typeof callback, "function"); };
+  apply(ctx, { sudoSocketPath: "/run/fake.sock" });
+  assert.deepEqual(calls, [["agents", "sessions", "sessionController"]]);
+
+  const offCtx = fakeCtx();
+  offCtx.inject = (services) => { calls.push(services); };
+  apply(offCtx, { sudoSocketPath: "/run/fake.sock", applyResume: false });
+  assert.equal(calls.length, 1);
 });

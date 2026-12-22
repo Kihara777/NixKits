@@ -213,6 +213,7 @@
         # 只投单个 .mjs 文件会让它解析到 store 根下的 /nix/lib（不存在）。
         node ${./packages/dsh-nixos-shell}/tests/maintenance-skills.test.mjs
         node ${./packages/dsh-nixos-shell}/tests/tool-skills.test.mjs
+        node ${./packages/dsh-nixos-shell}/tests/apply-resume.test.mjs
         touch $out
       '';
 

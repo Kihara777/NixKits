@@ -44,6 +44,7 @@ import { existsSync, readFileSync, readdirSync, lstatSync, readlinkSync } from "
 import { homedir } from "node:os";
 import path from "node:path";
 import net from "node:net";
+import { installApplyResumeWatcher, resolveResumeDir, writeApplyMarker } from "./apply-resume.js";
 
 export const name = "nixos-shell";
 
@@ -184,6 +185,8 @@ export const Config = z.object({
   stdoutSpillMaxBytes: z.number().default(DEFAULT_SPILL_MAX_BYTES),
   graceMs: z.number().default(DEFAULT_GRACE_MS),
   sudoSocketPath: z.string().default(""),
+  applyResume: z.boolean().default(true),
+  applyResumeDelayMs: z.number().default(1500),
 });
 
 function shellDescription(sudoConfigured) {
@@ -299,6 +302,11 @@ export function apply(ctx, config = {}) {
   const stdoutMaxBytes = config.stdoutMaxBytes ?? DEFAULT_STDOUT_MAX_BYTES;
   const stdoutSpillMaxBytes = config.stdoutSpillMaxBytes ?? DEFAULT_SPILL_MAX_BYTES;
   const graceMs = config.graceMs ?? DEFAULT_GRACE_MS;
+  const applyResumeEnabled = config.applyResume !== false;
+  const applyResumeDelayMs = Number.isFinite(config.applyResumeDelayMs) && config.applyResumeDelayMs >= 0
+    ? config.applyResumeDelayMs
+    : 1500;
+  const applyResumeDir = resolveResumeDir(ctx);
 
   // Init-time daemon configuration: configured path or the module-injected
   // env var.  The socket is validated at CALL time, not apply time: the
@@ -1154,6 +1162,9 @@ export function apply(ctx, config = {}) {
       "`/run/nixos-apply/<unit>.status` (`running …` then `done … exit=N`); read it back with " +
       "`nixos_cli op=apply-status`. Refuses to switch unless the most recent build for the same " +
       "flake directory exited 0 — that is the point of the tool, not a formality. " +
+      "A successful handoff from an ordinary session also marks that session to continue after dsh " +
+      "restarts: if its turn was interrupted, the next Host start sends a continuation message asking " +
+      "to read the activation outcome first. " +
       "Use nixos_shell for anything else.",
     parameters: {
       stage: {
@@ -1230,6 +1241,35 @@ export function apply(ctx, config = {}) {
           sudoSocketPath,
           SUDO_DAEMON_TIMEOUT_MS,
         );
+        const handoffError = typeof res.error === "string" && res.error !== "" ? res.error : undefined;
+        // 续跑标记：只给「交接成功的普通会话」写；dsh 被激活重启后，下一次启动的
+        // 插件实例据此把被打断的回合续起来（成功与否在启动时按会话最后回合判）。
+        let resumeArmed;
+        let resumeMarker;
+        let resumeError;
+        if (applyResumeEnabled && handoffError === undefined) {
+          const sessionId = exec?.agent?.id;
+          const origin = exec?.agent?.session?.header?.origin;
+          if (typeof sessionId === "string" && sessionId !== "" && origin !== "subagent") {
+            const seq = exec?.agent?.session?.seq;
+            try {
+              resumeMarker = writeApplyMarker(applyResumeDir, {
+                version: 1,
+                sessionId,
+                unit: detached.unit,
+                statusFile: detached.statusFile,
+                flakeDir,
+                seq: typeof seq === "number" ? seq : undefined,
+                createdAt: new Date().toISOString(),
+              });
+              resumeArmed = true;
+            } catch (error) {
+              resumeArmed = false;
+              resumeError = String(error?.message ?? error);
+              ctx.logger?.warn?.(`nixos-shell: failed to write nixos_apply resume marker: ${resumeError}`);
+            }
+          }
+        }
         return {
           detached: true,
           unit: detached.unit,
@@ -1237,8 +1277,12 @@ export function apply(ctx, config = {}) {
           caller: (typeof res.error === "string" && res.error !== ""
             ? res.error
             : String(res.stderr ?? "")).trim() || undefined,
+          ...(resumeArmed === undefined ? {} : { resumeArmed }),
+          ...(resumeMarker ? { resumeMarker } : {}),
+          ...(resumeError ? { resumeError } : {}),
           note:
-            "handoff 不是结局。激活会重启 dsh（会话可能断），完成后用 `nixos_cli op=apply-status` 读结局，再用 op=generations 确认世代。",
+            "handoff 不是结局。激活会重启 dsh（会话可能断），完成后用 `nixos_cli op=apply-status` 读结局，再用 op=generations 确认世代。" +
+            (resumeArmed ? "交接成功且来自普通会话：dsh 重启后本会话会自动收到续跑消息。" : ""),
         };
       }
 
@@ -1315,4 +1359,12 @@ export function apply(ctx, config = {}) {
     },
     execute: executeCli,
   }));
+
+  if (applyResumeEnabled) {
+    installApplyResumeWatcher(ctx, {
+      dir: applyResumeDir,
+      delayMs: applyResumeDelayMs,
+      logger: ctx.logger,
+    });
+  }
 }

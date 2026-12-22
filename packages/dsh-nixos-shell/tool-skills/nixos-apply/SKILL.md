@@ -19,6 +19,7 @@ description: "nixos_apply 工具适配层（两阶段系统配置应用）：sta
 2. **`stage=switch`（激活，detached）**：`justification` **必填**（一句话说明为什么需要这次激活）。激活在瞬态 systemd 单元里运行（激活会重启 dsh，普通调用会被杀），工具立即返回单元名与状态文件路径 `/run/nixos-apply/<unit>.status`。
    - **没有成功 build 就不许 switch**：工具会检查「同一 `flakeDir` 最近一次 build 是否 exit 0」，否则拒绝；不要试图用别的工具绕过这条契约。
    - switch 返回只是**交接成功**，不是激活成功；必须用 `nixos_cli op=apply-status` 读到 `done … exit=N`，再用 `nixos_cli op=generations` 确认新代是当前代、`op=system-status` / `op=journal` 确认失败单元。
+   - 交接成功且来自普通会话时，工具会写续跑标记（结果带 `resumeArmed` / `resumeMarker`）：激活重启 dsh 后，若本回合被打断，新的 Host 启动会自动发一条继续消息（要求先读 apply-status / generations 再接着做）；回合已正常结束或之后另有新回合则不会续跑。subagent 会话不写标记。
 
 ## 操作顺序
 
@@ -26,13 +27,14 @@ description: "nixos_apply 工具适配层（两阶段系统配置应用）：sta
 2. `nixos_apply(stage="build", flakeDir="/etc/nixos")` → 读到退出码 0 才继续；失败按 `stderrTail` 修配置后重试。
 3. `nixos_apply(stage="switch", flakeDir="/etc/nixos", justification="…")` → 记下 `unit` 与状态文件。
 4. `nixos_cli(op="apply-status", …)` 直到不是 `running`；`exit=0` 后再 `nixos_cli(op="generations")`、`op="system-status"`；失败读 `journal` 或回滚。
-5. 若激活失败导致会话/服务中断：重启后先 `nixos_cli(op="generations")` + `op="apply-status"` + `journal` 看真实结局，再决定重试或回到上一代。
+5. 若激活导致重启/会话中断：重启后先 `nixos_cli(op="generations")` + `op="apply-status"` + `journal` 看真实结局，再决定重试或回到上一代（自动续跑消息也会先要求这一步）。
 
 ## 反例与陷阱
 
 - 直接用 `nixos_shell(sudo=true)` 跑裸 `nixos-rebuild switch` 替代 `nixos_apply`（虽然会被自动分离，但没有「build 失败不许 switch」的保证；系统配置应用优先 `nixos_apply`）。
 - build 失败仍然 switch，或换一个 `flakeDir` 绕过最近 build 的检查。
 - 把 `stage=switch` 的立即返回当成功，不读 `apply-status` / `generations`。
+- 以为重启后续跑是「从上次继续」的保证：续跑只在普通会话最后回合被打断时发生；交接失败、subagent 会话、回合已正常结束都不会续跑。
 - 等 `unit` 的进程退出再判成败：激活重启 dsh 时进程/连接会断，结果只能读状态文件。
 - 用 `nixos_apply` 做 `nixos-rebuild test --store-path` 的分面热切换：那不是 build+switch 契约，按 `nixos-specialisation-tuning` 的流程走。
 - 忘记 `justification` 或写空话：它是给用户的理由，不是形式字段。

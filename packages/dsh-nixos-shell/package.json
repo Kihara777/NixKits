@@ -32,6 +32,7 @@
   },
   "files": [
     "lib/index.js",
+    "lib/apply-resume.js",
     "lib/nixos-gate.js",
     "lib/maintenance-skills.js",
     "lib/rea-mcp.js",
