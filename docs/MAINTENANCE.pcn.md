@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T21:14:00+09:00
+
+**摘要**：dsh-api-balance 0.1.76 追従（英日 内側音色標籤 重複 修復）
+
+- 薄 wrapper rev 13b00e1、版 0.1.76、src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全過
+
+| 提交 | 説明 |
+|------|------|
+| `d2a06bb` | chore(dsh-api-balance): 0.1.76（標籤名重複修復） |
+
 ## 2026-12-22T21:07:00+09:00
 
 **摘要**：dsh-api-balance 0.1.75 追従（error mapping/tr 遮蔽修復）

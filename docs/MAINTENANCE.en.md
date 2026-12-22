@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T21:14:00+09:00
+
+**Summary**: dsh-api-balance 0.1.76 follow-up (inner voice tab duplicate label fix)
+
+- Wrapper rev 13b00e1, version 0.1.76, src/npmDepsHash filled; criteria: `nix build .#dsh-api-balance` and `nix flake check` pass
+
+| Commit | Description |
+|------|------|
+| `d2a06bb` | chore(dsh-api-balance): 0.1.76 (tab label collision fix) |
+
 ## 2026-12-22T21:07:00+09:00
 
 **Summary**: dsh-api-balance 0.1.75 follow-up (error mapping/tr shadowing fixes)

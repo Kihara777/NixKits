@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T21:14:00+09:00
+
+**摘要**：dsh-api-balance 0.1.76 跟进（英日内层音色标签重名修复）
+
+- 薄封装 rev 13b00e1、版本 0.1.76；src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `d2a06bb` | chore(dsh-api-balance): 0.1.76（内外层标签重名修复） |
+
 ## 2026-12-22T21:07:00+09:00
 
 **摘要**：dsh-api-balance 0.1.75 跟进（错误映射/tr 遮蔽修复）
