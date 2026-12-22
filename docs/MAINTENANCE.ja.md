@@ -3,6 +3,22 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T14:15:11+09:00
+
+**概要**：dsh-api-balance 薄ラッパー再ピン —— DSH 0.3 exact Fetch ルートの requestBody 互換（[子リポジトリのログ](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1413350900)）
+
+- rev `0075fc0` → `51f5269`；バージョンは `0.1.70` のまま；`requestBody: "buffered"` を追加し、DSH 0.3 で query のリクエストボディがバッファされず残高照会が常に 400 になる問題を修正
+- 判据：`nix build .#dsh-api-balance` 成功、生成された `lib/index.js` は本リポジトリと一致；`nix flake check --no-write-lock-file --impure` 全通過
+
+| コミット | 説明 |
+|------|------|
+| `0a4b637` | chore(dsh-api-balance): 薄ラッパー rev 追従 51f5269 |
+
+| パッケージ | 旧バージョン | 新バージョン |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70（rev 再ピン） |
+| 　 | src rev | `0075fc0` → `51f5269` |
+
 ## 2026-12-21T18:20:07+09:00
 
 **概要**：dsh-alpha 0.2.3-alpha.2 → 0.3.0-rc.4 — チャネルを npm `next` 追随に変更、pi-ai が 1.10.0 へ

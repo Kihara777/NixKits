@@ -3,6 +3,22 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T14:15:11+09:00
+
+**摘要**：dsh-api-balance 薄封装 re-pin —— DSH 0.3 exact Fetch 路由 requestBody 兼容（[子仓日志](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1413350900)）
+
+- rev `0075fc0` → `51f5269`；版本仍 `0.1.70`；补 `requestBody: "buffered"`，修复 DSH 0.3 下 query 请求体未被缓冲、余额查询固定 400
+- 判据：`nix build .#dsh-api-balance` 成功，产物 `lib/index.js` 与本仓一致；`nix flake check --no-write-lock-file --impure` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `0a4b637` | chore(dsh-api-balance): 薄封装 rev 跟进 51f5269 |
+
+| 软件名 | 旧版本 | 新版本 |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70（rev 重钉） |
+| 　 | src rev | `0075fc0` → `51f5269` |
+
 ## 2026-12-21T18:20:07+09:00
 
 **摘要**：dsh-alpha 0.2.3-alpha.2 → 0.3.0-rc.4 — 通道改跟 npm `next`，pi-ai 升到 1.10.0

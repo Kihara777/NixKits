@@ -3,6 +3,22 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T14:15:11+09:00
+
+**Summary**: dsh-api-balance wrapper re-pin — DSH 0.3 exact Fetch route requestBody compatibility ([child log](https://github.com/Kihara777/dsh-api-balance/blob/main/MAINTENANCE.md#2026-12-22t1413350900))
+
+- rev `0075fc0` → `51f5269`; version stays `0.1.70`; adds `requestBody: "buffered"`, fixing the unbuffered query body and the permanent 400 on balance queries under DSH 0.3
+- criteria: `nix build .#dsh-api-balance` succeeds and the built `lib/index.js` matches this repository; `nix flake check --no-write-lock-file --impure` passes
+
+| Commit | Description |
+|------|------|
+| `0a4b637` | chore(dsh-api-balance): wrapper rev bump to 51f5269 |
+
+| Package | Old version | New version |
+|--------|--------|--------|
+| dsh-api-balance | 0.1.70 | 0.1.70 (rev re-pin) |
+| 　 | src rev | `0075fc0` → `51f5269` |
+
 ## 2026-12-21T18:20:07+09:00
 
 **Summary**: dsh-alpha 0.2.3-alpha.2 → 0.3.0-rc.4 — channel now follows npm `next`, pi-ai moves to 1.10.0
