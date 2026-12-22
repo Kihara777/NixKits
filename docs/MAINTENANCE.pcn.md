@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-22T18:58:00+09:00
+
+**摘要**：dsh-api-balance 0.1.71 追従（監査 P1 修復、依存 host 整合、npm test/CI）
+
+- 薄 wrapper rev 3b537ef、版 0.1.71、dsh-credentials 0.3.0-rc.4、src/npmDepsHash 回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全過
+
+| 提交 | 説明 |
+|------|------|
+| `03a4755` | chore(dsh-api-balance): 0.1.71 追従 |
+
 ## 2026-12-22T18:19:09+09:00
 
 **摘要**：dsh-api-balance 薄 wrapper 4fea90a 追従（model download 中断再開）

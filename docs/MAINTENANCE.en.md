@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:58:00+09:00
+
+**Summary**: dsh-api-balance 0.1.71 follow-up (audit P1 fixes, host-aligned dependency, npm test/CI)
+
+- Wrapper rev 3b537ef, version 0.1.71, dsh-credentials 0.3.0-rc.4, src/npmDepsHash filled; criteria: `nix build .#dsh-api-balance` succeeds and `nix flake check` passes
+
+| Commit | Description |
+|------|------|
+| `03a4755` | chore(dsh-api-balance): 0.1.71 follow-up |
+
 ## 2026-12-22T18:19:09+09:00
 
 **Summary**: dsh-api-balance wrapper follows 4fea90a (resumable model downloads)

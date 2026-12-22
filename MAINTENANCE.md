@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-22T18:58:00+09:00
+
+**摘要**：dsh-api-balance 0.1.71 跟进（审计 P1 修复、依赖对齐宿主、npm test/CI）
+
+- 薄封装 rev 3b537ef、版本 0.1.71；依赖 dsh-credentials 0.3.0-rc.4；src/npmDepsHash 已回填；判据：`nix build .#dsh-api-balance` 成功、`nix flake check` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `03a4755` | chore(dsh-api-balance): 0.1.71 跟进 |
+
 ## 2026-12-22T18:19:09+09:00
 
 **摘要**：dsh-api-balance 薄封装跟进 4fea90a（模型下载断点续传）
