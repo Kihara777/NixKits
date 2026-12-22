@@ -52,7 +52,7 @@ NixOS 場景能力 DeepSeek Harness（DSH）插件 — shell 実行・工具引�
 
 `build` 同期返 `ok`/`exitCode`/`stderrTail`；`switch` 返 `{ detached: true, unit, statusFile, caller, note }`——**引渡 結末 非**：`nixos_cli op=apply-status` `done … exit=0` 読、`op=generations` 確認。
 
-**再起動後 続行**（2026-12-23）：通常 session 由来 引渡成功時、工具 `$DSH_HOME/nixos-shell/apply-resume/<session>.json` 続行標記 書込。活性化 dsh 再起動後、次回 Host 起動 標記 session 最後回合 検査：中断（open / interrupted / disposed）場合、`resolveAgent` + `followup` 経由 source `nixos-apply-resume` 継続 message 注入（先 `op=apply-status` / `op=generations` 読 要求）、`sessions.flush` 実行。回合正常完了 又 標記後 新回合 開始場合、標記 破棄。subagent session 与 失敗引渡 標記 書込 不；插件設定 `applyResume`（既定 `true`）本機能 無効化、`applyResumeDelayMs`（既定 `1500`）起動後 scan 遅延 制御。
+**再起動後 続行**（2026-12-23）：通常 session 由来 引渡成功時、工具 `$DSH_HOME/nixos-shell/apply-resume/<session>.json` 続行標記 書込。活性化 dsh 再起動後、次回 Host 起動 標記 session 最後回合 検査：中断（open / interrupted / disposed）場合、`resolveAgent` + `followup` 経由 source `nixos-apply-resume` 中文継続 message 注入（先 `op=apply-status` / `op=generations` 読 要求）、`sessions.flush` 実行。回合正常完了 又 標記後 新回合 開始場合、標記 破棄。subagent session 与 失敗引渡 標記 書込 不；插件設定 `applyResume`（既定 `true`）本機能 無効化、`applyResumeDelayMs`（既定 `1500`）起動後 scan 遅延 制御。
 
 変更性維護（`nix store gc`、`nix store optimise` 経 `nixos_shell(sudo=true, justification=...)`；系統設定適用 経 `nixos_apply`）— 昇格常明示 justification 付。
 

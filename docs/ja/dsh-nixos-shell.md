@@ -52,7 +52,7 @@ NixOS シナリオ能力のための DeepSeek Harness（DSH）プラグイン �
 
 `build` は `ok`/`exitCode`/`stderrTail` を同期返却；`switch` は `{ detached: true, unit, statusFile, caller, note }` を返す——**引渡しは結末ではない**：`nixos_cli op=apply-status` が `done … exit=0` になるまで読み、`op=generations` で確認する。
 
-**再起動後の再開**（2026-12-23）：通常セッションからの引渡し成功時、ツールは `$DSH_HOME/nixos-shell/apply-resume/<session>.json` に再開マーカーを書く。活性化で dsh が再起動した後、次の Host 起動でマーカー付きセッションの最後のターンを確認し、中断（open / interrupted / disposed）なら `resolveAgent` + `followup` で source `nixos-apply-resume` の継続メッセージを注入し（先に `op=apply-status` / `op=generations` を読むよう促す）、`sessions.flush` する。ターンが正常完了または apply 呼び出し後に別ターンが始まっていればマーカーを捨てる。subagent セッションと失敗した引渡しはマーカーを書かない。プラグイン設定 `applyResume`（既定 `true`）で無効化、`applyResumeDelayMs`（既定 `1500`）で起動後スキャンの遅延を制御。
+**再起動後の再開**（2026-12-23）：通常セッションからの引渡し成功時、ツールは `$DSH_HOME/nixos-shell/apply-resume/<session>.json` に再開マーカーを書く。活性化で dsh が再起動した後、次の Host 起動でマーカー付きセッションの最後のターンを確認し、中断（open / interrupted / disposed）なら `resolveAgent` + `followup` で source `nixos-apply-resume` の中国語の継続メッセージを注入し（先に `op=apply-status` / `op=generations` を読むよう促す）、`sessions.flush` する。ターンが正常完了または apply 呼び出し後に別ターンが始まっていればマーカーを捨てる。subagent セッションと失敗した引渡しはマーカーを書かない。プラグイン設定 `applyResume`（既定 `true`）で無効化、`applyResumeDelayMs`（既定 `1500`）で起動後スキャンの遅延を制御。
 
 変更を伴うメンテナンス（`nix store gc`、`nix store optimise` は `nixos_shell(sudo=true, justification=...)`、システム設定適用は `nixos_apply`）— 昇格には常に明示的な justification が付く。
 

@@ -169,15 +169,14 @@ export function buildApplyContinuationText(marker) {
     : "/run/nixos-apply/<unit>.status";
   const flakeDir = typeof marker?.flakeDir === "string" && marker.flakeDir !== "" ? marker.flakeDir : "/etc/nixos";
   return (
-    "The Harness was restarted while `nixos_apply --stage switch` was activating your NixOS configuration " +
-    `(unit \`${unit}\`, status file \`${statusFile}\`, flake directory \`${flakeDir}\`). ` +
-    "The user wants you to continue the previous work. " +
-    "First read the activation outcome with `nixos_cli op=apply-status` and check the new generation with " +
-    "`nixos_cli op=generations` — report a failure honestly instead of assuming success. " +
-    "Review the conversation, check the outcome of any interrupted tool calls before repeating them, " +
-    "and continue from where you stopped. " +
-    "Subagents that were running were interrupted too and will not reply on their own; " +
-    "continue them or delegate again if you still need their results."
+    "上一轮对话被 dsh 重启打断了：你调用 `nixos_apply --stage switch` 发起的 NixOS 激活在切换过程中重启了 dsh" +
+    "（单元 `" + unit + "`，状态文件 `" + statusFile + "`，flake 目录 `" + flakeDir + "`）。" +
+    "请接着完成原来的任务，不要从头再来。按顺序做：\n" +
+    "1. 先读激活结局：`nixos_cli(op=\"apply-status\", unit=\"" + unit + "\")`，状态文件最后一行是 `done … exit=0` 才算成功；" +
+    "`exit` 非 0 或没有 `done` 行时，用 `nixos_cli(op=\"journal\", unit=\"" + unit + "\")` 查原因。\n" +
+    "2. 用 `nixos_cli(op=\"generations\")` 确认新世代是当前代；失败就如实报告，不要把交接当成功。\n" +
+    "3. 回顾对话，核对被中断的工具调用是否已有结果或副作用，再决定是否重试；只从断点接着做，不重复已完成的步骤。\n" +
+    "4. 子代理或后台任务如果也被打断，不会自行回复；仍需要结果就重新委派或继续它们。"
   );
 }
 

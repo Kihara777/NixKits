@@ -143,7 +143,7 @@ test("latestTurnState treats open, interrupted, and disposed-aborted turns as in
   assert.equal(state.interrupted, true);
 });
 
-test("continuation text names the apply unit, status file, and first checks", () => {
+test("continuation text is Chinese and names the apply unit, status file, and first checks", () => {
   const text = buildApplyContinuationText({
     unit: "nixkits-dsh-restart-xyz",
     statusFile: "/run/nixos-apply/nixkits-dsh-restart-xyz.status",
@@ -152,8 +152,12 @@ test("continuation text names the apply unit, status file, and first checks", ()
   assert.match(text, /nixos_apply --stage switch/);
   assert.match(text, /nixkits-dsh-restart-xyz/);
   assert.match(text, /\/run\/nixos-apply\/nixkits-dsh-restart-xyz\.status/);
-  assert.match(text, /op=apply-status/);
-  assert.match(text, /op=generations/);
+  assert.match(text, /apply-status/);
+  assert.match(text, /generations/);
+  assert.match(text, /上一轮对话被 dsh 重启打断/);
+  assert.match(text, /请接着完成原来的任务，不要从头再来/);
+  assert.match(text, /nixos_cli\(op="apply-status", unit="nixkits-dsh-restart-xyz"\)/);
+  assert.match(text, /核对被中断的工具调用/);
 });
 
 test("interrupted marked session receives one continuation and the marker is removed", async () => {

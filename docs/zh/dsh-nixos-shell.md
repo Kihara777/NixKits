@@ -52,7 +52,7 @@ NixOS 场景能力的 DeepSeek Harness（DSH）插件——**单一插件整合*
 
 build 同步返回 `ok`/`exitCode`/`stderrTail`；switch 返回 `{ detached: true, unit, statusFile, caller, note }`——**交接不是结局**，必须用 `nixos_cli op=apply-status` 读到 `done … exit=0`，再用 `op=generations` 确认。
 
-**重启后续跑**（2026-12-23）：交接成功且调用来自普通会话时，工具在 `$DSH_HOME/nixos-shell/apply-resume/<session>.json` 写续跑标记；dsh 被激活重启后，下一次 Host 启动会检查标记会话的最后回合：若为被打断（open / interrupted / disposed），用 `resolveAgent` + `followup` 注入一条来源 `nixos-apply-resume` 的继续消息（要求先 `op=apply-status` / `op=generations`），并 `sessions.flush`；若回合已正常完成或标记之后另有新回合，则丢弃标记。subagent 会话不写标记，交接失败不写；插件配置 `applyResume`（默认 `true`）关闭本功能，`applyResumeDelayMs`（默认 `1500`）控制启动后扫描延迟。
+**重启后续跑**（2026-12-23）：交接成功且调用来自普通会话时，工具在 `$DSH_HOME/nixos-shell/apply-resume/<session>.json` 写续跑标记；dsh 被激活重启后，下一次 Host 启动会检查标记会话的最后回合：若为被打断（open / interrupted / disposed），用 `resolveAgent` + `followup` 注入一条来源 `nixos-apply-resume` 的中文继续消息（要求先 `op=apply-status` / `op=generations`），并 `sessions.flush`；若回合已正常完成或标记之后另有新回合，则丢弃标记。subagent 会话不写标记，交接失败不写；插件配置 `applyResume`（默认 `true`）关闭本功能，`applyResumeDelayMs`（默认 `1500`）控制启动后扫描延迟。
 
 变更性维护（`nix store gc`、`nix store optimise` 经 `nixos_shell(sudo=true, justification=...)`；系统配置应用经 `nixos_apply`）——提权始终携带显式 justification。
 
