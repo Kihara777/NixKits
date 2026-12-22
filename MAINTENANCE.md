@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T04:50:00+09:00
+
+**摘要**：dsh-voice 声明式生成 dsh-api-balance 用户配置文件；unstable 跟进 057ebb5
+
+- `modules/dsh-voice.nix` 在 dsh preStart 生成 `$HOME/.config/dsh-api-balance/config.json`（`source: "nixos"`，0600），env 注入保留；四语插件文档补充配置生成与外部模式说明；unstable 升级到 0.3.0-rc.4.1（rev `057ebb5…`，hash 回填）；判据：`nix build .#dsh-api-balance-unstable`、`nix flake check` 全过，本地重建后验证生成文件与插件读取。
+
+| 提交 | 说明 |
+|------|------|
+| `dc05d7d` | feat(dsh-voice): 声明式生成 dsh-api-balance 用户配置文件；unstable 跟进 057ebb5 |
+
 ## 2026-12-23T04:15:00+09:00
 
 **摘要**：dsh-api-balance-unstable 升 0.3.0-rc.4.1（main 9e76399）

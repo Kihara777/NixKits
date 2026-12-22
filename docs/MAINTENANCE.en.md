@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T04:50:00+09:00
+
+**Summary**: dsh-voice declaratively generates the dsh-api-balance user config; unstable tracks 057ebb5
+
+- `modules/dsh-voice.nix` writes `$HOME/.config/dsh-api-balance/config.json` (`source: "nixos"`, 0600) in dsh preStart while keeping env injection; four-language plugin docs note config generation and external mode; unstable bumped to 0.3.0-rc.4.1 (rev `057ebb5…`, hash backfilled); criteria: `nix build .#dsh-api-balance-unstable` and `nix flake check` pass, and local rebuild verifies the generated file and plugin reading.
+
+| Commit | Description |
+|------|------|
+| `dc05d7d` | feat(dsh-voice): declare dsh-api-balance user config; unstable to 057ebb5 |
+
 ## 2026-12-23T04:15:00+09:00
 
 **Summary**: dsh-api-balance-unstable to 0.3.0-rc.4.1 (main 9e76399)

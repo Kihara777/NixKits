@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T04:50:00+09:00
+
+**概要**：dsh-voice が dsh-api-balance ユーザー設定を宣言生成；unstable を 057ebb5 へ
+
+- `modules/dsh-voice.nix` は dsh preStart で `$HOME/.config/dsh-api-balance/config.json`（`source: "nixos"`、0600）を生成し env 注入は維持；四言語プラグイン docs に設定生成と外部モードを追記；unstable を 0.3.0-rc.4.1（rev `057ebb5…`、hash 記入）へ；判据：`nix build .#dsh-api-balance-unstable`・`nix flake check` 全通過、ローカル再構築で生成ファイルとプラグイン読取を検証。
+
+| コミット | 説明 |
+|------|------|
+| `dc05d7d` | feat(dsh-voice): dsh-api-balance ユーザー設定を宣言生成；unstable を 057ebb5 へ |
+
 ## 2026-12-23T04:15:00+09:00
 
 **概要**：dsh-api-balance-unstable を 0.3.0-rc.4.1 へ（main 9e76399）
