@@ -30,8 +30,10 @@ final: prev: {
   # 同一插件的**预设内容冻结**变体（presets/ 取自钉住的 rev，stable 通道用）。
   # modules/dsh.nix 按 dsh 通道自动二选一，见 nixkits.dsh.presets.package。
   dsh-nixos-shell-stable = final.callPackage ../packages/dsh-nixos-shell-stable.nix { };
-  # API 用量余额插件: webui 用量显示旁添加「用量 / 开销」标签切换。
+  # 用量环（API 用量余额插件）：稳定版锁 npm tarball，unstable 从 main 构建。
+  # ⚠️ 这里与 flake.nix 的 `packages.dsh-api-balance*` 是两个落点，改动要同步。
   dsh-api-balance      = final.callPackage ../packages/dsh-api-balance.nix { };
+  dsh-api-balance-unstable = final.callPackage ../packages/dsh-api-balance-unstable.nix { };
   dsh-gemini-api       = final.callPackage ../packages/dsh-gemini-api.nix { };
   dsh-ajar-plugin     = final.callPackage ../packages/dsh-ajar-plugin.nix { };
   dsh-webauthn-host    = final.callPackage ../packages/dsh-webauthn-host.nix { };
