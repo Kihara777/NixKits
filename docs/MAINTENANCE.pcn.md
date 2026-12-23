@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T11:55:00+09:00
+
+**摘要**：新增 DSH plugin 公開監査技能、狐莉模式 技能数 10→11
+
+- 新增 `skills/nixkits-dsh-plugin-release/SKILL.md`（只読取監査：版本 / test / WCAG / packaging / tag / npm / Release / NixKits / 本地配置、書込 私有層）；四語言 docs 頁、README 表、狐莉模式 清単 同期。
+- 掌灯模式 公開適配層 Kitsunome 内在（`lampkeeper-dsh-plugin-release`：対話式質問、公開報告 template、実際公開 flow）、本倉 配布 不。
+- 判据：`check-skill-registry.py` 16 個 全帰属有、`check-doc-links.py` 259 文件 通過、`check-doc-counts.py` / `check-doc-versions.py` 通過。
+
+| 提交 | 説明 |
+|------|------|
+| `0284e48` | feat(skills): nixkits-dsh-plugin-release 只読取公開監査 追加 |
+| 本条 | docs(MAINTENANCE): DSH plugin 公開監査技能 記録 |
+
 ## 2026-12-23T11:36:00+09:00
 
 **摘要**：unstable issue 2/3 収尾 與 Vulkan 検証 追従

@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T11:55:00+09:00
+
+**Summary**: new DSH plugin release audit skill; Fuli mode skills 10 → 11
+
+- Added `skills/nixkits-dsh-plugin-release/SKILL.md` (read-only audit: version / tests / WCAG / packaging / tag / npm / Release / NixKits / local deployment; writes live in the private layer); four-language docs pages, README table and Fuli mode list synced.
+- The Lampkeeper release adapter layer lives in Kitsunome (`lampkeeper-dsh-plugin-release`: interactive questions, release report template, actual release flow) and is not distributed here.
+- Criteria: `check-skill-registry.py` all 16 skills owned; `check-doc-links.py` 259 files pass; `check-doc-counts.py` / `check-doc-versions.py` pass.
+
+| Commit | Description |
+|------|------|
+| `0284e48` | feat(skills): add nixkits-dsh-plugin-release read-only release audit |
+| this entry | docs(MAINTENANCE): record DSH plugin release audit skill |
+
 ## 2026-12-23T11:36:00+09:00
 
 **Summary**: unstable tracks issue 2/3 wrap-up and Vulkan validation

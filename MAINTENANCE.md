@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T11:55:00+09:00
+
+**摘要**：新增 DSH 插件发布审计技能，狐莉模式技能数 10→11
+
+- 新增 `skills/nixkits-dsh-plugin-release/SKILL.md`（只读审计：版本 / 测试 / WCAG / 打包 / tag / npm / Release / NixKits / 本地部署；写操作在私有层）；四语文档页、README 表与狐莉模式清单同步。
+- 掌灯模式的发布适配层在 Kitsunome（`lampkeeper-dsh-plugin-release`：交互式提问、发布报告模板、实际发布流程），不随本仓分发。
+- 判据：`check-skill-registry.py` 16 个全有归属；`check-doc-links.py` 259 文件通过；`check-doc-counts.py` / `check-doc-versions.py` 通过。
+
+| 提交 | 说明 |
+|------|------|
+| `0284e48` | feat(skills): 新增 nixkits-dsh-plugin-release 只读发布审计 |
+| 本条目 | docs(MAINTENANCE): 记录 DSH 插件发布审计技能 |
+
 ## 2026-12-23T11:36:00+09:00
 
 **摘要**：unstable 跟进 issue 2/3 收尾与 Vulkan 验证
