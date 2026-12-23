@@ -14,14 +14,14 @@
 # node_modules tree once the NixKits dsh module injects this package there.
 stdenv.mkDerivation (finalAttrs: {
   pname = "dsh-api-balance";
-  version = "0.3.0-rc.4.2";
+  version = "0.3.0-rc.4.3";
 
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchurl {
-    url = "https://registry.npmjs.org/@kihara777/dsh-api-balance/-/dsh-api-balance-0.3.0-rc.4.2.tgz";
-    hash = "sha256-f75VoBu5D+9b/gLhNrzMbF06PAhv37uowVgGyS2/uk0=";
+    url = "https://registry.npmjs.org/@kihara777/dsh-api-balance/-/dsh-api-balance-0.3.0-rc.4.3.tgz";
+    hash = "sha256-r02ufuZkAHcTTZmRcsde1JG0Og1vUIxWm8c3juo14hY=";
   };
 
   # npm tarball extracts to package/.  No npm install: the tarball is
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "用量环 — DeepSeek Harness 的 API 用量余额插件（从 npm 锁定 0.3.0-rc.4.2）：用量圆环弹出面板显示余额、用量明细、图表与状态，并支持本地 Breeze 语音";
+    description = "用量环 — DeepSeek Harness 的 API 用量余额插件（从 npm 锁定 0.3.0-rc.4.3）：用量圆环弹出面板显示余额、用量明细、图表与状态，并支持本地 Breeze 语音";
     homepage = "https://github.com/Kihara777/dsh-api-balance";
     license = {
       shortName = "MITNC-1.0";

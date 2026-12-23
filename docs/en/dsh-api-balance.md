@@ -16,7 +16,7 @@ API usage and balance plugin "Usage ring" for DeepSeek Harness — shows account
 |------|-------|
 | Source repository | <https://github.com/Kihara777/dsh-api-balance> |
 | npm name | `@kihara777/dsh-api-balance` |
-| Stable version | `0.3.0-rc.4.2` (version and release tag follow the current DSH release) |
+| Stable version | `0.3.0-rc.4.3` (version and release tag follow the current DSH release) |
 | Type | DSH Host + Client plugin |
 | License | MITNC-1.0 |
 | Author | 狐莉和小爪 |
@@ -29,7 +29,7 @@ Author: 狐莉和小爪. Developed by Kitsunori with accessibility assistance fr
 ### Route A: `dsh plugin add` (native DSH)
 
 ```bash
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2   # npm (recommended)
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.3   # npm (recommended)
 dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main (unstable)
 ```
 
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub ma
 
 NixKits provides two wrapper packages:
 
-- `pkgs.dsh-api-balance`: the **stable** package, pinned to the published npm tarball (`0.3.0-rc.4.2`), reproducible.
+- `pkgs.dsh-api-balance`: the **stable** package, pinned to the published npm tarball (`0.3.0-rc.4.3`), reproducible.
 - `pkgs.dsh-api-balance-unstable`: the **unstable** package, built from a pinned commit on the plugin repository's `main` branch, not npm; intended for local use / early adoption.
 
 ```nix
@@ -62,7 +62,7 @@ Besides injecting environment variables, `services.dsh-voice` declaratively gene
 
 ## Updating the wrappers
 
-- `packages/dsh-api-balance.nix`: stable wrapper; pins the npm tarball `version`, URL and `hash` (currently `0.3.0-rc.4.2`). Update all three together.
+- `packages/dsh-api-balance.nix`: stable wrapper; pins the npm tarball `version`, URL and `hash` (currently `0.3.0-rc.4.3`). Update all three together.
 - `packages/dsh-api-balance-unstable.nix`: unstable wrapper; pins a `rev` on the plugin's `main` branch plus the source `hash` and `npmDepsHash`. Update all three together.
 - General flow: `nix-flake-update-check` skill. Local use defaults to the unstable package.
 

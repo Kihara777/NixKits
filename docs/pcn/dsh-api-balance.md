@@ -16,7 +16,7 @@ DeepSeek Harness 的 API 用量余額插件「用量環」——webui 用量圓�
 |------|-----|
 | 源码 repo | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
-| 安定版 | `0.3.0-rc.4.2`（版 與 release tag 現行 DSH 追従） |
+| 安定版 | `0.3.0-rc.4.3`（版 與 release tag 現行 DSH 追従） |
 | 種別 | DSH Host + Client plugin |
 | license | MITNC-1.0 |
 | 作者 | 狐莉和小爪 |
@@ -29,7 +29,7 @@ DeepSeek Harness 的 API 用量余額插件「用量環」——webui 用量圓�
 ### 方式 A：`dsh plugin add`（DSH native）
 
 ```bash
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2   # npm（推奨）
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.3   # npm（推奨）
 dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main（不安定版）
 ```
 
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub ma
 
 NixKits 二 wrapper package 提供：
 
-- `pkgs.dsh-api-balance`：**安定版**。公開 npm tarball（現在 `0.3.0-rc.4.2`）固定、再現可能。
+- `pkgs.dsh-api-balance`：**安定版**。公開 npm tarball（現在 `0.3.0-rc.4.3`）固定、再現可能。
 - `pkgs.dsh-api-balance-unstable`：**不安定版**。plugin repo `main` 固定 commit 自 源码 build（npm 不使用）。本地・先行試用 向。
 
 ```nix
@@ -62,7 +62,7 @@ NixKits 二 wrapper package 提供：
 
 ## wrapper 更新
 
-- `packages/dsh-api-balance.nix`：安定版 wrapper。npm tarball 的 `version`・URL・`hash`（現在 `0.3.0-rc.4.2`）固定。更新時 三者 同時 変更。
+- `packages/dsh-api-balance.nix`：安定版 wrapper。npm tarball 的 `version`・URL・`hash`（現在 `0.3.0-rc.4.3`）固定。更新時 三者 同時 変更。
 - `packages/dsh-api-balance-unstable.nix`：不安定版 wrapper。plugin `main` 的 `rev`・源码 `hash`・`npmDepsHash` 固定。更新時 三者 同時 変更。
 - 汎用手順 `nix-flake-update-check` 技能。本地 不安定版 使用。
 
