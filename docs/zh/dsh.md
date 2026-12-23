@@ -179,6 +179,7 @@ NixKits 以 DSH 插件索引 format 1 发布可直接安装的 DSH bundle：
 
 - 地址：<https://kihara777.github.io/NixKits/index.json>（源文件 `site/index.json`，push 到 main 后由 `.github/workflows/publish-plugin-index.yml` 发布到 gh-pages）
 - 用法：DSH 开启实验性「自定义插件索引」→ 插件 → 发现 → 添加索引源 → 填入上面的 URL
+- 声明式配置：在 NixOS 模块里写 `nixkits.dsh.settings."plugin-market".indexes = [ "https://kihara777.github.io/NixKits/index.json" ];`（写进 `$DSH_HOME/settings.yaml`，由 DSH settings 服务导入 profile 覆盖层；profile 需已启用 `@deepseek-ai/dsh-experimental-plugin-market-bundle`。Web 界面里「添加索引源」只改 profile 补丁层，下次服务启动会被 NixKits preStart 覆盖，所以要走上面的声明式入口）
 - 收录：`@kihara777/dsh-api-balance`（npm 已发布版本）、`@kihara777/dsh-gemini-api`（GitHub commit 钉住版本）与 `@kihara777/dsh-preset-news-three-elements`（GitHub commit 钉住版本；新闻三要素模式的 bundle 形态）
 - 只收录声明 `dsh.bundle`、可由 DSH 插件管理器安装的 bundle；`dsh-nixos-shell`、`dsh-webauthn-host`、`dsh-ajar-plugin` 等由 `nixkits.dsh.plugins.packages` / NixOS 模块注入的插件不在索引中。
 

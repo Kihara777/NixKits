@@ -168,6 +168,7 @@ NixKits は直接インストール可能な DSH bundle を format 1 の DSH プ
 
 - URL：<https://kihara777.github.io/NixKits/index.json>（ソース `site/index.json`、main への push で `.github/workflows/publish-plugin-index.yml` が gh-pages へ公開）
 - 使い方：DSH で実験的「カスタム プラグイン索引」を有効化 → プラグイン → 発見 → 索引ソース追加 → 上記 URL を入力
+- 宣言的設定：NixOS モジュールに `nixkits.dsh.settings."plugin-market".indexes = [ "https://kihara777.github.io/NixKits/index.json" ];` を書く（`$DSH_HOME/settings.yaml` に書かれ、DSH settings サービスが profile 上書き層へインポートする。profile で `@deepseek-ai/dsh-experimental-plugin-market-bundle` が有効であること。Web UI の「索引ソース追加」は profile パッチ層だけを書き換えるため、次回サービス起動時に NixKits preStart で上書きされる。上記の宣言的入口を使うこと）
 - 収録：`@kihara777/dsh-api-balance`（npm 公開版）、`@kihara777/dsh-gemini-api`（GitHub commit 固定版）と `@kihara777/dsh-preset-news-three-elements`（GitHub commit 固定版；新闻三要素模式の bundle 形態）
 - `dsh.bundle` を宣言し DSH プラグイン マネージャーでインストール可能な bundle のみ収録；`nixkits.dsh.plugins.packages` / NixOS モジュールで注入するだけの `dsh-nixos-shell`・`dsh-webauthn-host`・`dsh-ajar-plugin` などは索引に含まれません。
 

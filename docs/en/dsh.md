@@ -168,6 +168,7 @@ NixKits publishes directly installable DSH bundles as a format-1 DSH plugin inde
 
 - URL: <https://kihara777.github.io/NixKits/index.json> (source `site/index.json`; published to gh-pages by `.github/workflows/publish-plugin-index.yml` on pushes to main)
 - Usage: enable the experimental Custom plugin indexes bundle in DSH → Plugins → Discover → Add index source → enter the URL above
+- Declarative: in the NixOS module set `nixkits.dsh.settings."plugin-market".indexes = [ "https://kihara777.github.io/NixKits/index.json" ];` (written to `$DSH_HOME/settings.yaml` and imported into the profile override layer by the DSH settings service; the profile must enable `@deepseek-ai/dsh-experimental-plugin-market-bundle`. Adding a source in the Web UI only edits the profile patch layer, which the next service start overwrites from NixKits preStart — use the declarative entry above)
 - Listed: `@kihara777/dsh-api-balance` (published npm version), `@kihara777/dsh-gemini-api` (commit-pinned GitHub version) and `@kihara777/dsh-preset-news-three-elements` (commit-pinned GitHub version; the bundle form of News Three Elements mode)
 - Only bundles declaring `dsh.bundle` and installable by the DSH plugin manager are listed; plugins injected only through `nixkits.dsh.plugins.packages` / the NixOS module (`dsh-nixos-shell`, `dsh-webauthn-host`, `dsh-ajar-plugin`, …) are not in the index.
 
