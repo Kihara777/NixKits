@@ -100,6 +100,7 @@ AI コーディングアシスタント向け：
 | nix-flake-update-check | **汎用**：任意の nix flake リポジトリの上流更新をチェックして自動更新（ビルダー別 hash フロー / flake.lock / パッチ内蔵版 / nixpkgs ドリフトの罠） | [docs/ja/skills/nix-flake-update-check.md](ja/skills/nix-flake-update-check.md) |
 | nixkits-check-updates | NixKits 更新アダプタ層：四言語ドキュメント、プラグイン一覧、メンテナンスログ、過去の事故教訓（nix-flake-update-check に依存） | [docs/ja/skills/nixkits-check-updates.md](ja/skills/nixkits-check-updates.md) |
 | nixkits-package-upstream | NixKits 上流貢献アダプタ層（読取専用）：実現可能性台帳、許諾缺口の処置、四言語同期（upstream-audit に依存） | [docs/ja/skills/nixkits-package-upstream.md](ja/skills/nixkits-package-upstream.md) |
+| nixkits-dsh-plugin-release | NixKits DSH プラグイン公開監査（読取専用）：テスト/WCAG/パッケージング/tag/npm/Release/索引/ローカル配置の就緒度と阻害項 | [docs/ja/skills/nixkits-dsh-plugin-release.md](ja/skills/nixkits-dsh-plugin-release.md) |
 | nixkits-skills | NixKits スキルインストーラー（ローカル/オンライン） | [docs/ja/skills/nixkits-skills.md](ja/skills/nixkits-skills.md) |
 | upstream-audit | **汎用**：自前で梱包したソフトウェアを上流 nixpkgs へ提出（評価 → 監査 → dry-run → 実施。AI 貢献政策と by-name 要求を含む） | [docs/ja/skills/upstream-audit.md](ja/skills/upstream-audit.md) |
 | nixos-modern-cli | NixOS モダン CLI ガイド（AI モデル向け） | [docs/ja/skills/nixos-modern-cli.md](ja/skills/nixos-modern-cli.md) |

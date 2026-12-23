@@ -31,7 +31,7 @@ NixOS模式の全機能の上に**2 ブロック**を追加する。
 
 ### 保守ブロック
 
-- **実行時技能**：`maintenance-skills` はビルド期に埋め込んだ `skills/` ツリーのうち **`EXCLUDED` 排除表に無い全技能**を既定で登録する（現在 10 個：`write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`agent-self-maintenance`、`nix-packaging`、`nixos-garbage-cleanup`、および自動発見の `translate-*`）。さらに NixOS模式 の `skills-nixos/`（5 個の汎用技能）と 3 個の内蔵ツール適応技能（`nixos-shell`、`nixos-cli`、`nixos-apply`）を継承する。
+- **実行時技能**：`maintenance-skills` はビルド期に埋め込んだ `skills/` ツリーのうち **`EXCLUDED` 排除表に無い全技能**を既定で登録する（現在 11 個：`write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`nixkits-dsh-plugin-release`、`agent-self-maintenance`、`nix-packaging`、`nixos-garbage-cleanup`、および自動発見の `translate-*`）。さらに NixOS模式 の `skills-nixos/`（5 個の汎用技能）と 3 個の内蔵ツール適応技能（`nixos-shell`、`nixos-cli`、`nixos-apply`）を継承する。
 - **二層の保守プロンプト**：`maintenance-workflow`（汎用、901）と `maintenance-workflow-repo`（本リポジトリの約束、902）。判定は一言：**その規約は他のリポジトリでも成立するか？**
 
 ### リバースブロック

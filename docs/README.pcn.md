@@ -100,6 +100,7 @@ AI 符号化代理向：
 | nix-flake-update-check | **汎用**：任意 nix flake 倉庫 的 上流更新確認 自動更新（builder 別 hash flow / flake.lock / 修正内蔵版 / nixpkgs 漂移 罠） | [docs/pcn/skills/nix-flake-update-check.md](pcn/skills/nix-flake-update-check.md) |
 | nixkits-check-updates | NixKits 更新適配層：四言語文書、插件一覧、保守記録、過去 事故教訓（nix-flake-update-check 依存） | [docs/pcn/skills/nixkits-check-updates.md](pcn/skills/nixkits-check-updates.md) |
 | nixkits-package-upstream | NixKits 上流貢献適配層（只読取）：実現可能性台帳、許諾缺口処置、四言語同期（upstream-audit 依存） | [docs/pcn/skills/nixkits-package-upstream.md](pcn/skills/nixkits-package-upstream.md) |
+| nixkits-dsh-plugin-release | NixKits DSH plugin 公開監査（只読取）：test/WCAG/packaging/tag/npm/Release/索引/本地配置 就緒度 與 阻害項 | [docs/pcn/skills/nixkits-dsh-plugin-release.md](pcn/skills/nixkits-dsh-plugin-release.md) |
 | nixkits-skills | NixKits 技能導入器（局所/線上） | [docs/pcn/skills/nixkits-skills.md](pcn/skills/nixkits-skills.md) |
 | upstream-audit | **汎用**：自前梱包軟体 上流 nixpkgs 提出（評価 → 監査 → dry-run → 実施。AI 貢献政策 by-name 要求 含） | [docs/pcn/skills/upstream-audit.md](pcn/skills/upstream-audit.md) |
 | nixos-modern-cli | NixOS 現代 CLI 手引（AI 模型向） | [docs/pcn/skills/nixos-modern-cli.md](pcn/skills/nixos-modern-cli.md) |

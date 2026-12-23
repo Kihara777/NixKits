@@ -31,7 +31,7 @@ NixOS模式 全能力 上 **二 塊** 追加。
 
 ### 保守 塊
 
-- **実行時 技能**：`maintenance-skills` 建構期 埋込 `skills/` 樹 内 **`EXCLUDED` 排除表 無 全技能** 既定 登録（現在 10 個：`write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`agent-self-maintenance`、`nix-packaging`、`nixos-garbage-cleanup`、及 自動発見 `translate-*`）。更 NixOS模式 之 `skills-nixos/`（5 個汎用技能）与 3 個内嵌工具適応技能（`nixos-shell`、`nixos-cli`、`nixos-apply`）継承。
+- **実行時 技能**：`maintenance-skills` 建構期 埋込 `skills/` 樹 内 **`EXCLUDED` 排除表 無 全技能** 既定 登録（現在 11 個：`write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`nixkits-dsh-plugin-release`、`agent-self-maintenance`、`nix-packaging`、`nixos-garbage-cleanup`、及 自動発見 `translate-*`）。更 NixOS模式 之 `skills-nixos/`（5 個汎用技能）与 3 個内嵌工具適応技能（`nixos-shell`、`nixos-cli`、`nixos-apply`）継承。
 - **二層 保守 prompt**：`maintenance-workflow`（汎用、901）與 `maintenance-workflow-repo`（本 repo 約束、902）。判定 一言：**該規約 他 repo 亦 成立 可否？**
 
 ### 逆工程 塊

@@ -31,7 +31,7 @@ NixOS模式（最小 NixOS 适配）
 
 ### 维护块
 
-- **运行时技能**：`maintenance-skills` 入口在 apply 时默认注册**构建期嵌入**的仓库 `skills/` 树中**不在 `EXCLUDED` 排除表**的全部技能（当前 10 个：`write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`agent-self-maintenance`、`nix-packaging`、`nixos-garbage-cleanup`，以及自动发现的 `translate-*` 语言扩展）；此外继承 NixOS模式 的 `skills-nixos/`（5 个泛用技能）与 3 个内嵌工具适配层技能（`nixos-shell`、`nixos-cli`、`nixos-apply`）。
+- **运行时技能**：`maintenance-skills` 入口在 apply 时默认注册**构建期嵌入**的仓库 `skills/` 树中**不在 `EXCLUDED` 排除表**的全部技能（当前 11 个：`write-project-docs`、`write-maintenance-log`、`nix-flake-update-check`、`nixkits-check-updates`、`upstream-audit`、`nixkits-package-upstream`、`nixkits-dsh-plugin-release`、`agent-self-maintenance`、`nix-packaging`、`nixos-garbage-cleanup`，以及自动发现的 `translate-*` 语言扩展）；此外继承 NixOS模式 的 `skills-nixos/`（5 个泛用技能）与 3 个内嵌工具适配层技能（`nixos-shell`、`nixos-cli`、`nixos-apply`）。
 - **维护工作流提示词，分两层**：
 
   | 段名 | 作用域 | 内容 |

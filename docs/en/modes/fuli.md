@@ -31,7 +31,7 @@ Two blocks are appended on top of everything NixOS模式 provides.
 
 ### Maintenance block
 
-- **Runtime skills**: `maintenance-skills` registers by default every skill in the build-time embedded `skills/` tree **not listed in the `EXCLUDED` set** (currently 10: `write-project-docs`, `write-maintenance-log`, `nix-flake-update-check`, `nixkits-check-updates`, `upstream-audit`, `nixkits-package-upstream`, `agent-self-maintenance`, `nix-packaging`, `nixos-garbage-cleanup`, plus auto-discovered `translate-*` extensions); it also inherits NixOS模式's `skills-nixos/` (5 generic skills) and the three embedded tool-adapter skills (`nixos-shell`, `nixos-cli`, `nixos-apply`).
+- **Runtime skills**: `maintenance-skills` registers by default every skill in the build-time embedded `skills/` tree **not listed in the `EXCLUDED` set** (currently 11: `write-project-docs`, `write-maintenance-log`, `nix-flake-update-check`, `nixkits-check-updates`, `upstream-audit`, `nixkits-package-upstream`, `nixkits-dsh-plugin-release`, `agent-self-maintenance`, `nix-packaging`, `nixos-garbage-cleanup`, plus auto-discovered `translate-*` extensions); it also inherits NixOS模式's `skills-nixos/` (5 generic skills) and the three embedded tool-adapter skills (`nixos-shell`, `nixos-cli`, `nixos-apply`).
 - **Two-layer maintenance prompts**: `maintenance-workflow` (generic, order 901) and `maintenance-workflow-repo` (this repository's conventions, order 902). The single criterion: **does this rule still hold in another repository?** Yes → generic layer; no → adapter layer.
 
 ### Reverse block
