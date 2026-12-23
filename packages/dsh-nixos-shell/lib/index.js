@@ -187,6 +187,8 @@ export const Config = z.object({
   sudoSocketPath: z.string().default(""),
   applyResume: z.boolean().default(true),
   applyResumeDelayMs: z.number().default(1500),
+  applyResumePeerSyncMs: z.number().default(500),
+  applyResumePeerSyncWindowMs: z.number().default(10 * 60 * 1000),
 });
 
 function shellDescription(sudoConfigured) {
@@ -306,7 +308,15 @@ export function apply(ctx, config = {}) {
   const applyResumeDelayMs = Number.isFinite(config.applyResumeDelayMs) && config.applyResumeDelayMs >= 0
     ? config.applyResumeDelayMs
     : 1500;
+  const applyResumePeerSyncMs = Number.isFinite(config.applyResumePeerSyncMs) && config.applyResumePeerSyncMs > 0
+    ? config.applyResumePeerSyncMs
+    : 500;
+  const applyResumePeerSyncWindowMs = Number.isFinite(config.applyResumePeerSyncWindowMs) && config.applyResumePeerSyncWindowMs > 0
+    ? config.applyResumePeerSyncWindowMs
+    : 10 * 60 * 1000;
   const applyResumeDir = resolveResumeDir(ctx);
+  /** switch 交接后、dsh 真正重启前补写 peer 标记的定时器清理函数。 */
+  let stopPeerSync = null;
 
   // Init-time daemon configuration: configured path or the module-injected
   // env var.  The socket is validated at CALL time, not apply time: the
@@ -1251,8 +1261,10 @@ export function apply(ctx, config = {}) {
         let resumeError;
         const peerResumeMarkers = [];
         let peerResumeErrors;
+        let peerSyncStarted = false;
         if (applyResumeEnabled && handoffError === undefined) {
           const sessionId = exec?.agent?.id;
+          const callerId = typeof sessionId === "string" && sessionId !== "" ? sessionId : undefined;
           const origin = exec?.agent?.session?.header?.origin;
           const createdAt = new Date().toISOString();
           if (typeof sessionId === "string" && sessionId !== "" && origin !== "subagent") {
@@ -1277,39 +1289,76 @@ export function apply(ctx, config = {}) {
           }
           // 其它正在运行的普通会话：它们没有调用 nixos_apply，但同样会被这次
           // dsh 重启打断，所以也要各写一份带中断详情的续跑标记。
-          let agents;
-          try {
-            agents = typeof ctx.get === "function" ? ctx.get("agents") : undefined;
-          } catch {
-            agents = undefined;
-          }
-          let peerTargets = [];
-          try {
-            peerTargets = collectPeerResumeTargets(agents, typeof sessionId === "string" && sessionId !== "" ? sessionId : undefined);
-          } catch (error) {
-            peerResumeErrors = [{ sessionId: "*", error: String(error?.message ?? error) }];
-            ctx.logger?.warn?.(`nixos-shell: failed to enumerate running sessions for resume: ${error?.message ?? error}`);
-          }
-          for (const target of peerTargets) {
+          //
+          // 2026-12-23 补：只在 switch 交接那一刻枚举**不够**——activation 可能
+          // 持续几十秒，期间另一个会话可能刚开始新回合（实测 session-d203319e
+          // 在 17:11:57 switch 后、17:12:40 才发「下一步」，17:12:46 被重启
+          // 以 aborted/disposed 中断却没收到续跑消息）。所以交接成功后启动
+          // watcher：在窗口期内每 applyResumePeerSyncMs 重新枚举并补写新进入
+          // running 的普通会话，会话 seq 变了也刷新 marker.seq；窗口到期或插件
+          // 卸载即停。
+          const readAgents = () => {
             try {
-              writeApplyMarker(applyResumeDir, {
-                version: 1,
-                resumeKind: "peer",
-                sessionId: target.sessionId,
-                callerSessionId: typeof sessionId === "string" && sessionId !== "" ? sessionId : undefined,
-                unit: detached.unit,
-                statusFile: detached.statusFile,
-                flakeDir,
-                seq: target.seq,
-                createdAt,
-              });
-              peerResumeMarkers.push(target.sessionId);
-            } catch (error) {
-              const message = String(error?.message ?? error);
-              peerResumeErrors = peerResumeErrors ?? [];
-              peerResumeErrors.push({ sessionId: target.sessionId, error: message });
-              ctx.logger?.warn?.(`nixos-shell: failed to write peer resume marker for ${target.sessionId}: ${message}`);
+              return typeof ctx.get === "function" ? ctx.get("agents") : undefined;
+            } catch {
+              return undefined;
             }
+          };
+          const writtenSeq = new Map();
+          let firstPass = true;
+          const syncPeers = () => {
+            let peerTargets = [];
+            try {
+              peerTargets = collectPeerResumeTargets(readAgents(), callerId);
+            } catch (error) {
+              if (firstPass) {
+                peerResumeErrors = [{ sessionId: "*", error: String(error?.message ?? error) }];
+                ctx.logger?.warn?.(`nixos-shell: failed to enumerate running sessions for resume: ${error?.message ?? error}`);
+              }
+              return;
+            }
+            for (const target of peerTargets) {
+              if (writtenSeq.has(target.sessionId) && writtenSeq.get(target.sessionId) === target.seq) continue;
+              try {
+                writeApplyMarker(applyResumeDir, {
+                  version: 1,
+                  resumeKind: "peer",
+                  sessionId: target.sessionId,
+                  callerSessionId: callerId,
+                  unit: detached.unit,
+                  statusFile: detached.statusFile,
+                  flakeDir,
+                  seq: target.seq,
+                  createdAt,
+                });
+                writtenSeq.set(target.sessionId, target.seq);
+                if (!peerResumeMarkers.includes(target.sessionId)) peerResumeMarkers.push(target.sessionId);
+              } catch (error) {
+                const message = String(error?.message ?? error);
+                if (firstPass) {
+                  peerResumeErrors = peerResumeErrors ?? [];
+                  peerResumeErrors.push({ sessionId: target.sessionId, error: message });
+                }
+                ctx.logger?.warn?.(`nixos-shell: failed to write peer resume marker for ${target.sessionId}: ${message}`);
+              }
+            }
+            firstPass = false;
+          };
+          syncPeers();
+          if (applyResumePeerSyncMs > 0 && applyResumePeerSyncWindowMs > 0) {
+            if (typeof stopPeerSync === "function") stopPeerSync();
+            const peerTimer = setInterval(syncPeers, applyResumePeerSyncMs);
+            const peerStopTimer = setTimeout(() => {
+              if (typeof stopPeerSync === "function") stopPeerSync();
+            }, applyResumePeerSyncWindowMs);
+            peerTimer.unref?.();
+            peerStopTimer.unref?.();
+            stopPeerSync = () => {
+              clearInterval(peerTimer);
+              clearTimeout(peerStopTimer);
+              stopPeerSync = null;
+            };
+            peerSyncStarted = true;
           }
         }
         return {
@@ -1329,6 +1378,9 @@ export function apply(ctx, config = {}) {
             (resumeArmed ? "交接成功且来自普通会话：dsh 重启后本会话会自动收到续跑消息。" : "") +
             (peerResumeMarkers.length > 0
               ? `另外为 ${peerResumeMarkers.length} 个正在运行的普通会话写了续跑标记（它们会收到附带本次中断详情的执行请求）。`
+              : "") +
+            (peerSyncStarted
+              ? "重启发生前会周期性为后进入运行状态的普通会话补写续跑标记。"
               : ""),
         };
       }
@@ -1412,6 +1464,11 @@ export function apply(ctx, config = {}) {
       dir: applyResumeDir,
       delayMs: applyResumeDelayMs,
       logger: ctx.logger,
+    });
+  }
+  if (typeof ctx.effect === "function") {
+    ctx.effect(() => () => {
+      if (typeof stopPeerSync === "function") stopPeerSync();
     });
   }
 }

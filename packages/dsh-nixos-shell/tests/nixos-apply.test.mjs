@@ -238,3 +238,55 @@ test("stage=switch 同时给其它正在运行的普通会话写对端续跑标�
     await rm(dshHome, { recursive: true, force: true });
   }
 });
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+test("stage=switch 后重启前窗口内新进入 running 的会话会补写 peer 标记", async () => {
+  const dshHome = await mkdtemp(join(tmpdir(), "nixos-apply-home-"));
+  try {
+    await withSudoDaemon({ exitCode: 0, stdout: "", stderr: "" }, async ({ socketPath }) => {
+      const ctx = switchCtx({ dshHome });
+      const baseGet = ctx.get;
+      const running = [{ id: "sess-1", status: "running", session: { header: { origin: "user" }, seq: 7 } }];
+      ctx.get = (name) => (name === "agents" ? { list: () => running } : baseGet(name));
+      apply(ctx, { sudoSocketPath: socketPath, applyResumePeerSyncMs: 25, applyResumePeerSyncWindowMs: 500 });
+      const tool = ctx.toolsMap.get("nixos_apply");
+      const result = await tool.execute(
+        { stage: "switch", flakeDir: "/etc/nixos", justification: "verify late peer sync" },
+        { agent: { id: "sess-1", session: { header: { origin: "user" }, seq: 7 } } },
+      );
+      assert.equal(result.peerResumeMarkers, undefined, "switch 当时还没有 peer，不应返回 peerResumeMarkers");
+      const dir = join(dshHome, "nixos-shell", "apply-resume");
+      // 模拟切换会话在 switch 之后（重启之前）才开始新回合：旧实现在这一刻没有标记。
+      running.push({ id: "peer-late", status: "running", session: { header: { origin: "user" }, seq: 21 } });
+      let peerLate = null;
+      for (let i = 0; i < 25 && peerLate === null; i += 1) {
+        if (existsSync(join(dir, "peer-late.json"))) {
+          peerLate = JSON.parse(await readFile(join(dir, "peer-late.json"), "utf8"));
+        } else {
+          await wait(20);
+        }
+      }
+      assert.ok(peerLate, "peer-late 标记没有被窗口内补写");
+      assert.equal(peerLate.resumeKind, "peer");
+      assert.equal(peerLate.callerSessionId, "sess-1");
+      assert.equal(peerLate.seq, 21);
+      // 同一个后加入的会话继续推进（seq 变大）时，marker.seq 也会刷新。
+      running[1] = { id: "peer-late", status: "running", session: { header: { origin: "user" }, seq: 25 } };
+      let refreshed = null;
+      for (let i = 0; i < 25 && refreshed === null; i += 1) {
+        const current = JSON.parse(await readFile(join(dir, "peer-late.json"), "utf8"));
+        if (current.seq === 25) refreshed = current;
+        else await wait(20);
+      }
+      assert.equal(refreshed?.seq, 25, "窗口内同一会话的 marker.seq 没有跟到最新");
+      // 窗口过期后新进入运行的会话不再补写（不会无限期写盘/乱认领之后的会话）。
+      await wait(550);
+      running.push({ id: "peer-after-window", status: "running", session: { header: { origin: "user" }, seq: 30 } });
+      await wait(150);
+      assert.equal(existsSync(join(dir, "peer-after-window.json")), false);
+    });
+  } finally {
+    await rm(dshHome, { recursive: true, force: true });
+  }
+});
