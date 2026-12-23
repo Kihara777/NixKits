@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:13:41+09:00
+
+**摘要**：dsh-api-balance unstable 跟进 c210237（README LOGO 与暗色截图）
+
+- unstable 包装的 rev/hash/npmDepsHash 跟到 `c210237`（0.3.0-rc.4.2）；本机注入包带上新 README 与暗色截图；稳定包与索引仍锁 npm 0.3.0-rc.4.1
+- 判据：`nix build .#dsh-api-balance-unstable` 通过
+
+| 提交 | 说明 |
+|------|------|
+| `6df0b45` | chore(dsh-api-balance): unstable 跟进 c210237（README LOGO 与暗色截图） |
+| 本条目 | docs(MAINTENANCE): 记录 unstable 跟进 |
+
 ## 2026-12-23T09:12:21+09:00
 
 **摘要**：插件索引声明式配置文档；用量环 0.3.0-rc.4.2 文档/暗色截图

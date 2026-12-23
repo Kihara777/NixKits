@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:13:41+09:00
+
+**概要**：dsh-api-balance unstable を c210237 に追従（README ロゴとダークスクリーンショット）
+
+- unstable ラッパーの rev/hash/npmDepsHash を `c210237`（0.3.0-rc.4.2）へ追従；本機に注入されるパッケージが新 README とダークスクリーンショットを携える；安定版ラッパーと索引は npm 0.3.0-rc.4.1 を維持
+- 判据：`nix build .#dsh-api-balance-unstable` 通過
+
+| コミット | 説明 |
+|------|------|
+| `6df0b45` | chore(dsh-api-balance): unstable を c210237 に追従（README ロゴとダークスクリーンショット） |
+| 本項目 | docs(MAINTENANCE): unstable 追従を記録 |
+
 ## 2026-12-23T09:12:21+09:00
 
 **概要**：プラグイン索引の宣言的設定文書；使用量リング 0.3.0-rc.4.2 文書/ダークスクリーンショット

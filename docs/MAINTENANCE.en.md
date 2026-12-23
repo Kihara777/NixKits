@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:13:41+09:00
+
+**Summary**: dsh-api-balance unstable tracks c210237 (README logo and dark screenshots)
+
+- The unstable wrapper's rev/hash/npmDepsHash follow `c210237` (0.3.0-rc.4.2); the locally injected package carries the new README and dark screenshots; the stable wrapper and index still pin npm 0.3.0-rc.4.1
+- Criteria: `nix build .#dsh-api-balance-unstable` passes
+
+| Commit | Description |
+|------|------|
+| `6df0b45` | chore(dsh-api-balance): unstable tracks c210237 (README logo and dark screenshots) |
+| this entry | docs(MAINTENANCE): record the unstable update |
+
 ## 2026-12-23T09:12:21+09:00
 
 **Summary**: declarative plugin index docs; usage ring 0.3.0-rc.4.2 docs/dark screenshots
