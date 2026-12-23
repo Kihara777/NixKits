@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T10:52:00+09:00
+
+**摘要**：dsh-api-balance 0.3.0-rc.4.2 发布、NixKits 安定版/索引/docs 同期
+
+- npm `latest` `0.3.0-rc.4.2` 配信（正式 GitHub Release、tarball shasum `ada177…`）；安定版 npm tarball 固定（version/URL/hash `f75V…`）、unstable main `4dfcb71` 追従（ring 配置 自己修復 與 文言 中立化 含）。
+- `site/index.json` `0.3.0-rc.4.2`/`1797990401` 更新、四語 安定版 docs 同期。判据：`nix build .#dsh-api-balance`・`.#dsh-api-balance-unstable`・`nix flake check` 通過；本地 `/etc/nixos` 再構築後 dsh active、plugin `0.3.0-rc.4.2` 稼働。
+
+| 提交 | 説明 |
+|------|------|
+| `39cff09` | feat(dsh-api-balance): 安定版 0.3.0-rc.4.2、索引 與 四語 docs 同期 |
+| 本条 | docs(MAINTENANCE): dsh-api-balance 0.3.0-rc.4.2 发布 記録 |
+
 ## 2026-12-23T10:26:00+09:00
 
 **摘要**：dsh-api-balance 文言 中立化 與 G41 除去 同期

@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T10:52:00+09:00
+
+**Summary**: dsh-api-balance 0.3.0-rc.4.2 released; NixKits stable/index/docs synced
+
+- npm `latest` now serves `0.3.0-rc.4.2` (formal GitHub Release, tarball shasum `ada177…`); the stable package pins the npm tarball (version/URL/hash `f75V…`), and unstable tracks main `4dfcb71` (including ring placement self-heal and copy neutrality).
+- `site/index.json` version/timestamp updated to `0.3.0-rc.4.2`/`1797990401`; four-language stable docs synced. Criteria: `nix build .#dsh-api-balance`, `.#dsh-api-balance-unstable`, `nix flake check` pass; local `/etc/nixos` rebuilt, dsh active running plugin `0.3.0-rc.4.2`.
+
+| Commit | Description |
+|------|------|
+| `39cff09` | feat(dsh-api-balance): stable package to 0.3.0-rc.4.2, index and four-language docs |
+| this entry | docs(MAINTENANCE): record dsh-api-balance 0.3.0-rc.4.2 release |
+
 ## 2026-12-23T10:26:00+09:00
 
 **Summary**: dsh-api-balance copy neutrality and G41 removal synced
