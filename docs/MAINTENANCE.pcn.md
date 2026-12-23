@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T09:12:21+09:00
+
+**摘要**：插件索引 宣言式設定 文書；用量環 0.3.0-rc.4.2 文書/暗色画像
+
+- 四語 `dsh.md` 宣言式索引源 追記：`nixkits.dsh.settings."plugin-market".indexes = [ "https://kihara777.github.io/NixKits/index.json" ];`（settings.yaml 書込、plugin-market bundle 有効 必要；GUI 追加 preStart 上書）；本機 /etc/nixos 追加済、`pluginMarket/listIndexes` 該 URL 返却 確認（generation 1071）
+- 用量環：README/docs 冒頭 LOGO 純 Markdown 化（HTML img 詳細 page 省略）、zh/en/ja 9 枚 暗色画像 再撮影；版 0.3.0-rc.4.2、release branch 與 tag 已推；npm 発布 2FA 必要、彼女選択 依 保留、索引 npm 0.3.0-rc.4.1 維持
+- 判据：NixKits precheck 全通過；dsh-api-balance `npm test` 104 項 通過；本機 DSH 再起動後 索引源 有効
+
+| 提交 | 説明 |
+|------|------|
+| `bb749e7` | docs(dsh): プラグイン索引 宣言式設定 説明（nixkits.dsh.settings.plugin-market） |
+| 本条 | docs(MAINTENANCE): 宣言式索引源 與 用量環 文書/暗色画像 記録 |
+
 ## 2026-12-23T08:58:00+09:00
 
 **摘要**：dsh-api-balance UI tab/button 與 朗読修正 同期

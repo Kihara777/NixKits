@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:12:21+09:00
+
+**摘要**：插件索引声明式配置文档；用量环 0.3.0-rc.4.2 文档/暗色截图
+
+- 四语 `dsh.md` 补声明式索引源：`nixkits.dsh.settings."plugin-market".indexes` 写 settings.yaml（需 plugin-market bundle；GUI 添加被 preStart 覆盖）；本机 /etc/nixos 已配并验证 `pluginMarket/listIndexes` 返回 URL
+- 用量环：README/docs 开头 LOGO 改纯 Markdown、9 张截图改暗色；0.3.0-rc.4.2 release 分支/tag 已推；npm 2FA 未发（暂缓），索引仍指 npm 0.3.0-rc.4.1
+- 判据：precheck 全过；dsh-api-balance `npm test` 104 项通过；重启后索引源生效
+| 提交 | 说明 |
+|------|------|
+| `bb749e7` | docs(dsh): 补插件索引的声明式配置说明（nixkits.dsh.settings.plugin-market） |
+| 本条目 | docs(MAINTENANCE): 记录声明式索引源与用量环文档/暗色截图 |
+
 ## 2026-12-23T08:58:00+09:00
 
 **摘要**：dsh-api-balance 界面标签/按钮样式与播报修复同步

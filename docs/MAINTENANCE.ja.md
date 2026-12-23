@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:12:21+09:00
+
+**概要**：プラグイン索引の宣言的設定文書；使用量リング 0.3.0-rc.4.2 文書/ダークスクリーンショット
+
+- 四語の `dsh.md` に宣言的索引ソースを追記：`nixkits.dsh.settings."plugin-market".indexes = [ "https://kihara777.github.io/NixKits/index.json" ];`（settings.yaml に書き込み、plugin-market bundle の有効が必要。GUI 追加は preStart で上書き）；/etc/nixos に設定し `pluginMarket/listIndexes` が URL を返すことを確認（generation 1071）
+- 使用量リング：README/docs 冒頭のロゴを純 Markdown 化（HTML img は詳細ページで省略）、zh/en/ja の 9 枚のスクリーンショットをダークテーマで再撮影；バージョン 0.3.0-rc.4.2、release ブランチと tag を push；npm 公開は 2FA が必要なため彼女の選択で保留、索引は npm 0.3.0-rc.4.1 のまま
+- 判据：NixKits precheck 全通過；dsh-api-balance `npm test` 104 通過；本機 DSH 再起動後に索引ソース有効
+
+| コミット | 説明 |
+|------|------|
+| `bb749e7` | docs(dsh): プラグイン索引の宣言的設定説明（nixkits.dsh.settings.plugin-market） |
+| 本項目 | docs(MAINTENANCE): 宣言的索引ソースと使用量リング文書/ダークスクリーンショットを記録 |
+
 ## 2026-12-23T08:58:00+09:00
 
 **概要**：dsh-api-balance UI タブ/ボタンと朗読修正を同期

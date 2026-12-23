@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:12:21+09:00
+
+**Summary**: declarative plugin index docs; usage ring 0.3.0-rc.4.2 docs/dark screenshots
+
+- Four-language `dsh.md` gained the declarative index source: `nixkits.dsh.settings."plugin-market".indexes = [ "https://kihara777.github.io/NixKits/index.json" ];` (written to settings.yaml; requires the plugin-market bundle enabled; sources added through the GUI are overwritten by preStart); /etc/nixos now sets it and `pluginMarket/listIndexes` returns the URL (generation 1071)
+- Usage ring: README/docs logo at the top is now pure Markdown (raw HTML img is omitted by the detail page), nine zh/en/ja screenshots retaken in dark theme; version 0.3.0-rc.4.2, release branch and tag pushed; npm publish needs 2FA, so per her choice it is not published yet and the index still points to npm 0.3.0-rc.4.1
+- Criteria: NixKits precheck green; dsh-api-balance `npm test` 104 pass; the index source is active after the local DSH restart
+
+| Commit | Description |
+|------|------|
+| `bb749e7` | docs(dsh): declarative plugin index configuration (nixkits.dsh.settings.plugin-market) |
+| this entry | docs(MAINTENANCE): record the declarative index source and usage ring docs/dark screenshots |
+
 ## 2026-12-23T08:58:00+09:00
 
 **Summary**: dsh-api-balance UI tabs/buttons and read-aloud fix synced
