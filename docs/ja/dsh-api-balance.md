@@ -16,7 +16,7 @@ DeepSeek Harness の API 使用量・残高プラグイン「使用量リング�
 |------|-----|
 | ソースリポジトリ | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
-| 安定版 | `0.3.0-rc.4.1`（バージョンとリリースタグは現行 DSH に追従） |
+| 安定版 | `0.3.0-rc.4.2`（バージョンとリリースタグは現行 DSH に追従） |
 | 種別 | DSH Host + Client プラグイン |
 | ライセンス | MITNC-1.0 |
 | 作者 | 狐莉和小爪 |
@@ -29,7 +29,7 @@ DeepSeek Harness の API 使用量・残高プラグイン「使用量リング�
 ### 方式 A：`dsh plugin add`（DSH ネイティブ）
 
 ```bash
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.1   # npm（推奨）
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.3.0-rc.4.2   # npm（推奨）
 dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main（不安定版）
 ```
 
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub ma
 
 NixKits は二つのラッパーパッケージを提供します：
 
-- `pkgs.dsh-api-balance`：**安定版**。公開 npm tarball（現在 `0.3.0-rc.4.1`）を固定し再現可能。
+- `pkgs.dsh-api-balance`：**安定版**。公開 npm tarball（現在 `0.3.0-rc.4.2`）を固定し再現可能。
 - `pkgs.dsh-api-balance-unstable`：**不安定版**。プラグインリポジトリ `main` の固定 commit からソースをビルド（npm 不使用）。ローカル・先行試用向け。
 
 ```nix
@@ -62,7 +62,7 @@ NixKits は二つのラッパーパッケージを提供します：
 
 ## ラッパーの更新
 
-- `packages/dsh-api-balance.nix`：安定版ラッパー。npm tarball の `version`・URL・`hash`（現在 `0.3.0-rc.4.1`）を固定。更新時は三つを同時に変更。
+- `packages/dsh-api-balance.nix`：安定版ラッパー。npm tarball の `version`・URL・`hash`（現在 `0.3.0-rc.4.2`）を固定。更新時は三つを同時に変更。
 - `packages/dsh-api-balance-unstable.nix`：不安定版ラッパー。プラグイン `main` の `rev`・ソース `hash`・`npmDepsHash` を固定。更新時は三つを同時に変更。
 - 汎用手順は `nix-flake-update-check` スキル。ローカルでは不安定版を使用。
 
