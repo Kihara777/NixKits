@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T10:00:00+09:00
+
+**概要**：dsh-api-balance リング配置自己修復を同期
+
+- unstable は main `89a5707` に追従（composer スコープ検索、アンカー前に観察器、1 秒再試行、ネイティブ環フォールバック）；判据：`nix build .#dsh-api-balance-unstable`、`npm test` 107 項、WCAG 95 状態 0 違反；ローカル DSH でアンカー欠落の自己修復とネイティブフォールバックを検証。
+
+| コミット | 説明 |
+|------|------|
+| `861bc8b` | chore(dsh-api-balance): unstable を 89a5707 へ（リング配置自己修復） |
+
 ## 2026-12-23T09:32:18+09:00
 
 **概要**：nixos_apply が他の実行中セッションも再開する

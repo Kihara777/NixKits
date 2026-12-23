@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T10:00:00+09:00
+
+**Summary**: dsh-api-balance ring placement self-heal synced
+
+- unstable tracks main `89a5707` (composer-scoped lookup, observer-before-lookup, 1s retry, native-ring fallback); criteria: `nix build .#dsh-api-balance-unstable`, `npm test` 107 pass, WCAG 95 states 0 violations; local DSH verified simulated missing-anchor self-heal and native fallback.
+
+| Commit | Description |
+|------|------|
+| `861bc8b` | chore(dsh-api-balance): unstable tracks 89a5707 (ring placement self-heal) |
+
 ## 2026-12-23T09:32:18+09:00
 
 **Summary**: nixos_apply also resumes other running ordinary sessions

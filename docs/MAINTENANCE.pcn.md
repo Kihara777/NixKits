@@ -3,6 +3,16 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T10:00:00+09:00
+
+**摘要**：dsh-api-balance ring 配置 自己修復 同期
+
+- unstable main `89a5707` 追従（composer scope 検索、anchor 前 observer、1 秒再試行、native ring fallback）；判据：`nix build .#dsh-api-balance-unstable`、`npm test` 107 項、WCAG 95 状態 0 違反；本地 DSH anchor 欠落 自己修復 與 native fallback 検証済。
+
+| 提交 | 説明 |
+|------|------|
+| `861bc8b` | chore(dsh-api-balance): unstable 89a5707 追従（ring 配置 自己修復） |
+
 ## 2026-12-23T09:32:18+09:00
 
 **摘要**：nixos_apply 他 実行中 通常 session 同時 続行

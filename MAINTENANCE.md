@@ -3,6 +3,16 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T10:00:00+09:00
+
+**摘要**：dsh-api-balance 圆环定位自愈修复同步
+
+- unstable 跟 main `89a5707`（composer 作用域查找 + 观察器先装 + 1s 重试 + 原生环兜底）；判据：`nix build .#dsh-api-balance-unstable`、`npm test` 107 项、WCAG 95 状态 0 违规；本地 DSH 已验证模拟缺锚点自愈与原生环兜底。
+
+| 提交 | 说明 |
+|------|------|
+| `861bc8b` | chore(dsh-api-balance): unstable 跟进 89a5707（圆环定位自愈） |
+
 ## 2026-12-23T09:32:18+09:00
 
 **摘要**：nixos_apply 同时续跑其它运行中普通会话
