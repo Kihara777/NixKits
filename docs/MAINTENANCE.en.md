@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T11:36:00+09:00
+
+**Summary**: unstable tracks issue 2/3 wrap-up and Vulkan validation
+
+- unstable tracks main `685fc17`: no-Breeze copy cleanup, universal agent prompt + `docs/AGENT_PROMPT.md`, Vulkan container validation; #2/#3 closed.
+- Criteria: `nix build .#dsh-api-balance-unstable`, `npm test` 117 pass, WCAG 95 states 0 violations.
+
+| Commit | Description |
+|------|------|
+| `9dd7f50` | chore(dsh-api-balance): unstable tracks 685fc17 (issue 2/3 wrap-up and Vulkan validation) |
+| this entry | docs(MAINTENANCE): record unstable tracking |
+
 ## 2026-12-23T10:52:00+09:00
 
 **Summary**: dsh-api-balance 0.3.0-rc.4.2 released; NixKits stable/index/docs synced

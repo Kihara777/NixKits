@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T11:36:00+09:00
+
+**摘要**：unstable 跟进 issue 2/3 收尾与 Vulkan 验证
+
+- unstable 跟 main `685fc17`：无 Breeze 文案清理、通用智能体提示词 + `docs/AGENT_PROMPT.md`、Vulkan 容器验证记录；#2/#3 已关闭。
+- 判据：`nix build .#dsh-api-balance-unstable`、`npm test` 117 项、WCAG 95 状态 0 违规。
+
+| 提交 | 说明 |
+|------|------|
+| `9dd7f50` | chore(dsh-api-balance): unstable 跟进 685fc17（issue 2/3 收尾与 Vulkan 验证） |
+| 本条目 | docs(MAINTENANCE): 记录 unstable 跟进 |
+
 ## 2026-12-23T10:52:00+09:00
 
 **摘要**：dsh-api-balance 0.3.0-rc.4.2 发布与 NixKits 同步
