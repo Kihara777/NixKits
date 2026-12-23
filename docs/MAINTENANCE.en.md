@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T14:10:00+09:00
+
+**Summary**: dsh-api-balance 0.3.0-rc.4.3 released and synced in NixKits
+
+- npm `latest` now serves `0.3.0-rc.4.3` (formal Release, shasum `cc050a7…`); stable pins the npm tarball (hash `r02uf…`), unstable tracks main `c7d816d` (npmDepsHash regenerated).
+- `site/index.json` and four-language docs synced; `nix build` passes; after local rebuild dsh is active running `0.3.0-rc.4.3`.
+
+| Commit | Description |
+|------|------|
+| `9234974` | feat(dsh-api-balance): stable to 0.3.0-rc.4.3, index and four-language docs |
+| this entry | docs(MAINTENANCE): record dsh-api-balance 0.3.0-rc.4.3 release |
+
 ## 2026-12-23T11:55:00+09:00
 
 **Summary**: new DSH plugin release audit skill; Fuli mode skills 10 → 11

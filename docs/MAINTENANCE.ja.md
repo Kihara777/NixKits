@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T14:10:00+09:00
+
+**概要**：dsh-api-balance 0.3.0-rc.4.3 リリースと NixKits 同期
+
+- npm `latest` が `0.3.0-rc.4.3` を配信（正式 Release、shasum `cc050a7…`）；安定版は npm tarball を固定（hash `r02uf…`）、unstable は main `c7d816d` に追従（npmDepsHash 再生成）。
+- `site/index.json` と四言語 docs を同期；`nix build` 通過；ローカル再構築後 dsh active、`0.3.0-rc.4.3` 稼働。
+
+| コミット | 説明 |
+|------|------|
+| `9234974` | feat(dsh-api-balance): 安定版 0.3.0-rc.4.3、索引と四言語 docs 同期 |
+| 本エントリ | docs(MAINTENANCE): dsh-api-balance 0.3.0-rc.4.3 リリース記録 |
+
 ## 2026-12-23T11:55:00+09:00
 
 **概要**：DSH プラグイン公開監査スキルを追加、狐莉モードの技能数 10→11
