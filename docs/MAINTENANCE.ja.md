@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:32:18+09:00
+
+**概要**：nixos_apply が他の実行中セッションも再開する
+
+- `nixos_apply stage=switch` の引渡し成功後、呼び出しセッションのマーカーに加え `ctx.get("agents").list()` の他の `status=running` かつ非 subagent セッションへ `resumeKind:"peer"` マーカーを書く（callerSessionId/unit/statusFile/flakeDir/seq）；結果に `peerResumeMarkers` / `peerResumeErrors` を追加
+- 起動時の再開は `resumeKind` で中国語メッセージを切替：対向セッションには「別セッションが nixos_apply を実行したため dsh が再起動した」詳細（呼び出しセッション・ユニット・状態ファイル・flake ディレクトリ・子プロセス/バックグラウンドタスク/サブエージェント中断済み・副作用の再試行前に確認・タスクが依存する場合のみ apply-status/generations）を送る
+- 判据：apply-resume 16 件・nixos-apply 9 件の単体テスト通過；`nix build .#dsh-nixos-shell` 通過
+
+| コミット | 説明 |
+|------|------|
+| `2843719` | feat(dsh-nixos-shell): nixos_apply が他の実行中セッションも再開（中断詳細付き対向マーカー） |
+| 本項目 | docs(MAINTENANCE): 対向セッション再開を記録 |
+
 ## 2026-12-23T09:13:41+09:00
 
 **概要**：dsh-api-balance unstable を c210237 に追従（README ロゴとダークスクリーンショット）

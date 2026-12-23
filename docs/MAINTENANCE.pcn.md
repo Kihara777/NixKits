@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T09:32:18+09:00
+
+**摘要**：nixos_apply 他 実行中 通常 session 同時 続行
+
+- `nixos_apply stage=switch` 引渡成功後、呼出 session 標記 以外、`ctx.get("agents").list()` 内 他 `status=running` 且 非 subagent session 列挙、各自 `resumeKind:"peer"` 標記 書込（callerSessionId/unit/statusFile/flakeDir/seq 含）；結果 `peerResumeMarkers`/`peerResumeErrors` 追加
+- 起動時 続行 `resumeKind` 依 中文 message 切替：対向 session 対「別 session nixos_apply 実行 起因 dsh 再起動」詳細 送信（呼出 session・unit・状態 file・flake 目録・子 process/背景 task/subagent 中断済・副作用 再試行前 確認・task 活性化 依存 場合 只 apply-status/generations）
+- 判準：apply-resume 16 件・nixos-apply 9 件 単体 test 通過；`nix build .#dsh-nixos-shell` 通過
+
+| 提交 | 説明 |
+|------|------|
+| `2843719` | feat(dsh-nixos-shell): nixos_apply 他 実行中 session 同時 続行（中断詳細 付 対向標記） |
+| 本条 | docs(MAINTENANCE): 対向 session 続行 記録 |
+
 ## 2026-12-23T09:13:41+09:00
 
 **摘要**：dsh-api-balance unstable c210237 追従（README LOGO 與 暗色画像）

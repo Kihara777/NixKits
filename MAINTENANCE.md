@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:32:18+09:00
+
+**摘要**：nixos_apply 同时续跑其它运行中普通会话
+
+- `nixos_apply stage=switch` 成功后除 caller 标记外，还给 `agents.list()` 中其它 `running` 非 subagent 会话写 `resumeKind:"peer"` 标记（callerSessionId/unit/statusFile/flakeDir/seq）；结果带 `peerResumeMarkers`
+- 启动恢复按 `resumeKind` 选中文文案：对端收到「另一个会话触发重启」请求（触发会话、单元、状态文件、flake 目录、中断影响与副作用检查、依赖激活时才查 apply-status/generations）
+- 判据：apply-resume 16 项、nixos-apply 9 项单测通过；`nix build .#dsh-nixos-shell` 通过
+| 提交 | 说明 |
+|------|------|
+| `2843719` | feat(dsh-nixos-shell): nixos_apply 同时唤醒其它运行中会话（对端续跑标记与中断详情） |
+| 本条目 | docs(MAINTENANCE): 记录对端会话续跑 |
+
 ## 2026-12-23T09:13:41+09:00
 
 **摘要**：dsh-api-balance unstable 跟进 c210237（README LOGO 与暗色截图）

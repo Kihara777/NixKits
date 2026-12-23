@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T09:32:18+09:00
+
+**Summary**: nixos_apply also resumes other running ordinary sessions
+
+- After a successful `nixos_apply stage=switch` handoff, besides the caller's marker the tool enumerates other `status=running` non-subagent sessions from `ctx.get("agents").list()` and writes a `resumeKind:"peer"` marker for each (callerSessionId/unit/statusFile/flakeDir/seq); results gain `peerResumeMarkers` / `peerResumeErrors`
+- Startup restore picks the Chinese continuation text by `resumeKind`: a peer receives a detailed request explaining that another session ran nixos_apply (caller, unit, status file, flake dir; subprocesses/background jobs/subagents were interrupted; check side effects before retrying; only check apply-status/generations when the task depends on the activation)
+- Criteria: 16 apply-resume and 9 nixos-apply tests pass; `nix build .#dsh-nixos-shell` passes
+
+| Commit | Description |
+|------|------|
+| `2843719` | feat(dsh-nixos-shell): nixos_apply resumes other running sessions (peer markers with interruption details) |
+| this entry | docs(MAINTENANCE): record peer-session resumption |
+
 ## 2026-12-23T09:13:41+09:00
 
 **Summary**: dsh-api-balance unstable tracks c210237 (README logo and dark screenshots)
