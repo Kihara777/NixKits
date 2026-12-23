@@ -12,6 +12,8 @@ import { join } from "node:path";
 
 import {
   buildApplyContinuationText,
+  buildPeerContinuationText,
+  collectPeerResumeTargets,
   latestTurnState,
   listApplyMarkers,
   markerFileName,
@@ -290,6 +292,67 @@ test("repeated scan of a consumed marker sends nothing", async () => {
     await resumeApplyMarkers({ dir, services, log: quietLog, createUserMessage: makeMessage });
     assert.equal(calls.followup.length, 1);
     assert.equal(await readFile(join(dir, markerFileName("other")), "utf8").catch(() => null), null);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("collectPeerResumeTargets selects only other running ordinary sessions", () => {
+  const agents = {
+    list: () => [
+      { id: "sess-caller", status: "running", session: { header: { origin: "user" }, seq: 7 } },
+      { id: "peer-run", status: "running", session: { header: { origin: "user" }, seq: 11 } },
+      { id: "peer-idle", status: "idle", session: { header: { origin: "user" }, seq: 12 } },
+      { id: "peer-sub", status: "running", session: { header: { origin: "subagent" }, seq: 13 } },
+    ],
+  };
+  assert.deepEqual(collectPeerResumeTargets(agents, "sess-caller"), [{ sessionId: "peer-run", seq: 11 }]);
+  assert.deepEqual(collectPeerResumeTargets(undefined, "sess-caller"), []);
+  assert.deepEqual(collectPeerResumeTargets({ list: () => [] }, "sess-caller"), []);
+});
+
+test("peer continuation text explains the other session's restart and what to check", () => {
+  const text = buildPeerContinuationText({
+    unit: "nixkits-rebuild-peer1",
+    statusFile: "/run/nixos-apply/nixkits-rebuild-peer1.status",
+    flakeDir: "/etc/nixos",
+    callerSessionId: "sess-caller",
+  });
+  assert.match(text, /另一个会话调用了 `nixos_apply --stage switch`/);
+  assert.match(text, /sess-caller/);
+  assert.match(text, /nixkits-rebuild-peer1/);
+  assert.match(text, /\/run\/nixos-apply\/nixkits-rebuild-peer1\.status/);
+  assert.match(text, /这不是你自己发起的切换/);
+  assert.match(text, /有副作用的操作/);
+  assert.match(text, /apply-status/);
+  assert.match(text, /generations/);
+  assert.match(text, /子代理/);
+});
+
+test("peer marker resumes with the peer-specific continuation and is removed", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "nixos-apply-resume-"));
+  try {
+    writeApplyMarker(dir, {
+      version: 1,
+      resumeKind: "peer",
+      sessionId: "sess-peer",
+      callerSessionId: "sess-caller",
+      unit: "u-peer",
+      statusFile: "/run/nixos-apply/u-peer.status",
+      flakeDir: "/etc/nixos",
+      seq: 3,
+    });
+    const events = [{ type: "turn/start", seq: 1 }, { type: "tool/call", seq: 2 }];
+    const { calls, services } = fakeServices({ events });
+    const outcomes = await resumeApplyMarkers({ dir, services, log: quietLog, createUserMessage: makeMessage });
+    assert.deepEqual(outcomes.map((o) => o.outcome), ["drop"]);
+    assert.equal(calls.followup.length, 1);
+    const message = calls.followup[0];
+    assert.equal(message.source.kind, "nixos-apply-resume");
+    assert.match(message.content[0].text, /另一个会话调用了 `nixos_apply --stage switch`/);
+    assert.match(message.content[0].text, /sess-caller/);
+    assert.doesNotMatch(message.content[0].text, /你调用 `nixos_apply --stage switch`/);
+    assert.deepEqual(listApplyMarkers(dir), []);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

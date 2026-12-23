@@ -197,3 +197,44 @@ test("apply() 通过可选 ctx.inject 装入续跑 watcher；applyResume=false �
   apply(offCtx, { sudoSocketPath: "/run/fake.sock", applyResume: false });
   assert.equal(calls.length, 1);
 });
+
+test("stage=switch 同时给其它正在运行的普通会话写对端续跑标记", async () => {
+  const dshHome = await mkdtemp(join(tmpdir(), "nixos-apply-home-"));
+  try {
+    await withSudoDaemon({ exitCode: 0, stdout: "", stderr: "" }, async ({ socketPath }) => {
+      const ctx = switchCtx({ dshHome });
+      const baseGet = ctx.get;
+      const agents = {
+        list: () => [
+          { id: "sess-1", status: "running", session: { header: { origin: "user" }, seq: 7 } },
+          { id: "peer-run", status: "running", session: { header: { origin: "user" }, seq: 11 } },
+          { id: "peer-idle", status: "idle", session: { header: { origin: "user" }, seq: 12 } },
+          { id: "peer-sub", status: "running", session: { header: { origin: "subagent" }, seq: 13 } },
+        ],
+      };
+      ctx.get = (name) => (name === "agents" ? agents : baseGet(name));
+      apply(ctx, { sudoSocketPath: socketPath });
+      const tool = ctx.toolsMap.get("nixos_apply");
+      const result = await tool.execute(
+        { stage: "switch", flakeDir: "/etc/nixos", justification: "verify peer markers" },
+        { agent: { id: "sess-1", session: { header: { origin: "user" }, seq: 7 } } },
+      );
+      assert.equal(result.resumeArmed, true);
+      assert.deepEqual(result.peerResumeMarkers, ["peer-run"]);
+      const dir = join(dshHome, "nixos-shell", "apply-resume");
+      const caller = JSON.parse(await readFile(join(dir, "sess-1.json"), "utf8"));
+      assert.equal(caller.resumeKind, "caller");
+      const peer = JSON.parse(await readFile(join(dir, "peer-run.json"), "utf8"));
+      assert.equal(peer.resumeKind, "peer");
+      assert.equal(peer.callerSessionId, "sess-1");
+      assert.equal(peer.seq, 11);
+      assert.equal(peer.unit, result.unit);
+      assert.equal(peer.statusFile, result.statusFile);
+      assert.equal(peer.flakeDir, "/etc/nixos");
+      assert.equal(existsSync(join(dir, "peer-idle.json")), false);
+      assert.equal(existsSync(join(dir, "peer-sub.json")), false);
+    });
+  } finally {
+    await rm(dshHome, { recursive: true, force: true });
+  }
+});

@@ -100,6 +100,30 @@ export function removeApplyMarker(file) {
 }
 
 /**
+ * Other ordinary sessions whose running turn a Host restart would interrupt.
+ * Subagent sessions are skipped (their parent decides whether to re-delegate);
+ * idle sessions have no interrupted turn to continue.
+ * @param agents - live agent registry (`agents.list()`), when available.
+ * @param callerSessionId - session invoking `nixos_apply`.
+ * @returns marker targets `{ sessionId, seq? }` for running ordinary peer sessions.
+ */
+export function collectPeerResumeTargets(agents, callerSessionId) {
+  if (!agents || typeof agents.list !== "function") return [];
+  const targets = [];
+  for (const agent of agents.list()) {
+    if (!agent || typeof agent !== "object") continue;
+    const sessionId = agent.id;
+    if (typeof sessionId !== "string" || sessionId === "" || sessionId === callerSessionId) continue;
+    if (agent.status !== "running") continue;
+    const header = agent.session && typeof agent.session === "object" ? agent.session.header : undefined;
+    if (header && typeof header === "object" && header.origin === "subagent") continue;
+    const seq = agent.session && typeof agent.session === "object" ? agent.session.seq : undefined;
+    targets.push({ sessionId, ...(typeof seq === "number" ? { seq } : {}) });
+  }
+  return targets;
+}
+
+/**
  * Read every marker file in the directory, preserving unreadable ones as
  * explicit errors so the caller can drop them loudly.
  * @param dir - marker directory; a missing directory means no markers.
@@ -177,6 +201,37 @@ export function buildApplyContinuationText(marker) {
     "2. 用 `nixos_cli(op=\"generations\")` 确认新世代是当前代；失败就如实报告，不要把交接当成功。\n" +
     "3. 回顾对话，核对被中断的工具调用是否已有结果或副作用，再决定是否重试；只从断点接着做，不重复已完成的步骤。\n" +
     "4. 子代理或后台任务如果也被打断，不会自行回复；仍需要结果就重新委派或继续它们。"
+  );
+}
+
+/**
+ * Message injected into a peer session (one that did NOT call nixos_apply)
+ * after a restart caused by another session's `nixos_apply --stage switch`.
+ * It records who caused the restart and what was interrupted, and warns the
+ * session to verify side effects before retrying.
+ * @param marker - the peer's resume marker.
+ * @returns model-visible continuation text.
+ */
+export function buildPeerContinuationText(marker) {
+  const unit = typeof marker?.unit === "string" && marker.unit !== "" ? marker.unit : "unknown";
+  const statusFile = typeof marker?.statusFile === "string" && marker.statusFile !== ""
+    ? marker.statusFile
+    : "/run/nixos-apply/<unit>.status";
+  const flakeDir = typeof marker?.flakeDir === "string" && marker.flakeDir !== "" ? marker.flakeDir : "/etc/nixos";
+  const caller = typeof marker?.callerSessionId === "string" && marker.callerSessionId !== ""
+    ? `（触发它的会话：\`${marker.callerSessionId}\`）`
+    : "";
+  return (
+    "上一轮对话被 dsh 重启打断了：另一个会话调用了 `nixos_apply --stage switch` 发起 NixOS 激活" +
+    caller +
+    "，激活在切换过程中重启了 dsh（单元 `" + unit + "`，状态文件 `" + statusFile + "`，flake 目录 `" + flakeDir + "`）。" +
+    "你的回合因此被打断——这不是你自己发起的切换。请核对当前状况后继续原来的任务，不要从头再来。按顺序做：\n" +
+    "1. 回顾对话，确认被打断前正在做什么、哪些工具调用还没有结果；重启时正在运行的子进程、后台任务和子代理都已中断，不会自行恢复或回复。\n" +
+    "2. 在重试任何有副作用的操作（写文件、提交、发请求、调用外部 API 等）前，先检查它是否已经生效；只从断点接着做，不重复已完成或已生效的步骤。\n" +
+    "3. 如果你的任务依赖这次 NixOS 激活的结果（新配置、服务重启、插件加载等），用 `nixos_cli(op=\"apply-status\", unit=\"" + unit + "\")` 读结局" +
+    "（最后一行 `done … exit=0` 才算成功；否则用 `nixos_cli(op=\"journal\", unit=\"" + unit + "\")` 查原因），" +
+    "并用 `nixos_cli(op=\"generations\")` 确认新世代；与本任务无关就不要被它带偏。\n" +
+    "4. 子代理或后台任务如果也被打断，仍需要结果就重新委派或继续它们。"
   );
 }
 
@@ -282,7 +337,7 @@ async function resumeOne(marker, { services, log, isDisposed, createUserMessage 
     makeMessage = llm.createUserMessage;
   }
   if (typeof makeMessage !== "function") throw new Error("createUserMessage is unavailable");
-  const text = buildApplyContinuationText(marker);
+  const text = marker?.resumeKind === "peer" ? buildPeerContinuationText(marker) : buildApplyContinuationText(marker);
   const deliver = async () => {
     agent.followup(makeMessage({
       content: [{ type: "text", text }],

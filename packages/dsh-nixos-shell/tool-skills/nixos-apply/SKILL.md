@@ -19,7 +19,7 @@ description: "nixos_apply 工具适配层（两阶段系统配置应用）：sta
 2. **`stage=switch`（激活，detached）**：`justification` **必填**（一句话说明为什么需要这次激活）。激活在瞬态 systemd 单元里运行（激活会重启 dsh，普通调用会被杀），工具立即返回单元名与状态文件路径 `/run/nixos-apply/<unit>.status`。
    - **没有成功 build 就不许 switch**：工具会检查「同一 `flakeDir` 最近一次 build 是否 exit 0」，否则拒绝；不要试图用别的工具绕过这条契约。
    - switch 返回只是**交接成功**，不是激活成功；必须用 `nixos_cli op=apply-status` 读到 `done … exit=N`，再用 `nixos_cli op=generations` 确认新代是当前代、`op=system-status` / `op=journal` 确认失败单元。
-   - 交接成功且来自普通会话时，工具会写续跑标记（结果带 `resumeArmed` / `resumeMarker`）：激活重启 dsh 后，若本回合被打断，新的 Host 启动会自动发一条中文继续消息（要求先读 apply-status / generations 再接着做）；回合已正常结束或之后另有新回合则不会续跑。subagent 会话不写标记。
+   - 交接成功时工具会写续跑标记（结果带 `resumeArmed` / `resumeMarker` 以及 `peerResumeMarkers` / `peerResumeErrors`）：调用会话若为普通会话，重启后会自动收到 apply 专用的中文继续消息（要求先读 apply-status / generations 再接着做）；其它正在运行（status=running）的普通会话也各写一份对端标记，重启后收到说明「另一个会话发起了 `nixos_apply` 切换」的中文执行请求（含触发会话 id、unit、状态文件、flake 目录，以及副作用检查提醒）。回合已正常结束或之后另有新回合则不会续跑；subagent 会话不写标记。
 
 ## 操作顺序
 

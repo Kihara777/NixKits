@@ -44,7 +44,7 @@ import { existsSync, readFileSync, readdirSync, lstatSync, readlinkSync } from "
 import { homedir } from "node:os";
 import path from "node:path";
 import net from "node:net";
-import { installApplyResumeWatcher, resolveResumeDir, writeApplyMarker } from "./apply-resume.js";
+import { collectPeerResumeTargets, installApplyResumeWatcher, resolveResumeDir, writeApplyMarker } from "./apply-resume.js";
 
 export const name = "nixos-shell";
 
@@ -1242,31 +1242,73 @@ export function apply(ctx, config = {}) {
           SUDO_DAEMON_TIMEOUT_MS,
         );
         const handoffError = typeof res.error === "string" && res.error !== "" ? res.error : undefined;
-        // 续跑标记：只给「交接成功的普通会话」写；dsh 被激活重启后，下一次启动的
-        // 插件实例据此把被打断的回合续起来（成功与否在启动时按会话最后回合判）。
+        // 续跑标记：交接成功后给调用会话与其它正在运行的普通会话写；dsh 被激活
+        // 重启后，下一次启动的插件实例据此把被打断的回合续起来（成功与否在启动时
+        // 按会话最后回合判）。调用会话收到的是 apply 专用执行请求，其它会话收到的
+        // 是附带本次中断详情的对端执行请求。
         let resumeArmed;
         let resumeMarker;
         let resumeError;
+        const peerResumeMarkers = [];
+        let peerResumeErrors;
         if (applyResumeEnabled && handoffError === undefined) {
           const sessionId = exec?.agent?.id;
           const origin = exec?.agent?.session?.header?.origin;
+          const createdAt = new Date().toISOString();
           if (typeof sessionId === "string" && sessionId !== "" && origin !== "subagent") {
             const seq = exec?.agent?.session?.seq;
             try {
               resumeMarker = writeApplyMarker(applyResumeDir, {
                 version: 1,
+                resumeKind: "caller",
                 sessionId,
                 unit: detached.unit,
                 statusFile: detached.statusFile,
                 flakeDir,
                 seq: typeof seq === "number" ? seq : undefined,
-                createdAt: new Date().toISOString(),
+                createdAt,
               });
               resumeArmed = true;
             } catch (error) {
               resumeArmed = false;
               resumeError = String(error?.message ?? error);
               ctx.logger?.warn?.(`nixos-shell: failed to write nixos_apply resume marker: ${resumeError}`);
+            }
+          }
+          // 其它正在运行的普通会话：它们没有调用 nixos_apply，但同样会被这次
+          // dsh 重启打断，所以也要各写一份带中断详情的续跑标记。
+          let agents;
+          try {
+            agents = typeof ctx.get === "function" ? ctx.get("agents") : undefined;
+          } catch {
+            agents = undefined;
+          }
+          let peerTargets = [];
+          try {
+            peerTargets = collectPeerResumeTargets(agents, typeof sessionId === "string" && sessionId !== "" ? sessionId : undefined);
+          } catch (error) {
+            peerResumeErrors = [{ sessionId: "*", error: String(error?.message ?? error) }];
+            ctx.logger?.warn?.(`nixos-shell: failed to enumerate running sessions for resume: ${error?.message ?? error}`);
+          }
+          for (const target of peerTargets) {
+            try {
+              writeApplyMarker(applyResumeDir, {
+                version: 1,
+                resumeKind: "peer",
+                sessionId: target.sessionId,
+                callerSessionId: typeof sessionId === "string" && sessionId !== "" ? sessionId : undefined,
+                unit: detached.unit,
+                statusFile: detached.statusFile,
+                flakeDir,
+                seq: target.seq,
+                createdAt,
+              });
+              peerResumeMarkers.push(target.sessionId);
+            } catch (error) {
+              const message = String(error?.message ?? error);
+              peerResumeErrors = peerResumeErrors ?? [];
+              peerResumeErrors.push({ sessionId: target.sessionId, error: message });
+              ctx.logger?.warn?.(`nixos-shell: failed to write peer resume marker for ${target.sessionId}: ${message}`);
             }
           }
         }
@@ -1280,9 +1322,14 @@ export function apply(ctx, config = {}) {
           ...(resumeArmed === undefined ? {} : { resumeArmed }),
           ...(resumeMarker ? { resumeMarker } : {}),
           ...(resumeError ? { resumeError } : {}),
+          ...(peerResumeMarkers.length > 0 ? { peerResumeMarkers } : {}),
+          ...(peerResumeErrors ? { peerResumeErrors } : {}),
           note:
             "handoff 不是结局。激活会重启 dsh（会话可能断），完成后用 `nixos_cli op=apply-status` 读结局，再用 op=generations 确认世代。" +
-            (resumeArmed ? "交接成功且来自普通会话：dsh 重启后本会话会自动收到续跑消息。" : ""),
+            (resumeArmed ? "交接成功且来自普通会话：dsh 重启后本会话会自动收到续跑消息。" : "") +
+            (peerResumeMarkers.length > 0
+              ? `另外为 ${peerResumeMarkers.length} 个正在运行的普通会话写了续跑标记（它们会收到附带本次中断详情的执行请求）。`
+              : ""),
         };
       }
 
