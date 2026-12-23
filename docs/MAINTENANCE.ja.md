@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T17:21:07+09:00
+
+**概要**：nixos_apply が再起動前の窓の中で、引渡し後に実行を始めたセッションの対向マーカーを補写する
+
+- 根因：peer マーカーは引渡しの瞬間に一度だけ書かれていた。活性化は数十秒続くことがあり、その間に別セッションが新しいターンを始める（実測：session-d203319e は 17:12:40 に「下一步」を送り、17:12:46 に aborted/disposed で中断、17:14:31 に手動で「继续」された。当時マーカーは無かった）。
+- 修正：switch の引渡し成功後、ウィンドウ watcher が `applyResumePeerSyncMs`（既定 500ms）ごとに `agents.list()` の他の running 通常セッションを再列挙し、`resumeKind:"peer"` マーカーを補写・更新（seq 増加時も更新）。`applyResumePeerSyncWindowMs`（既定 10 分）続き、ウィンドウ満了またはプラグインのアンロードで停止する。0 で無効化。
+- 判据：`nixos-apply` 10 件・`apply-resume` 16 件のテストが全通過（ウィンドウ内補写 / seq 更新 / ウィンドウ満了後は書かない、の新規ケース含む）；`nix build .#dsh-nixos-shell` 通過
+
+| コミット | 説明 |
+|------|------|
+| `e004889` | feat(dsh-nixos-shell): nixos_apply が再起動前の窓で対向続行マーカーを補写 |
+| 本項目 | docs(MAINTENANCE): ウィンドウ付き peer マーカー同期を記録 |
+
 ## 2026-12-23T17:15:19+09:00
 
 **概要**：dsh-api-balance unstable を e7a64c9 に追従（残高文字キャッシュとポーリング再試行）

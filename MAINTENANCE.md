@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T17:21:07+09:00
+
+**摘要**：nixos_apply 在重启前窗口内补写后进入运行的会话续跑标记
+
+- 根因：peer 标记只在 switch 交接那一刻写一次；activation 可持续几十秒，期间另一会话才开始新回合（实测 session-d203319e 17:12:40 开始、17:12:46 被中断且无标记）。
+- 修复：交接成功后启动窗口 watcher：每 `applyResumePeerSyncMs`（默认 500ms）重新枚举 running 普通会话并补写/刷新 peer 标记（含 seq），持续 `applyResumePeerSyncWindowMs`（默认 10 分钟）；到期或卸载停止，0 关闭。
+- 判据：nixos-apply 10 项、apply-resume 16 项测试全过；`nix build .#dsh-nixos-shell` 通过
+| 提交 | 说明 |
+|------|------|
+| `e004889` | feat(dsh-nixos-shell): nixos_apply 在重启前窗口内补写对端续跑标记 |
+| 本条目 | docs(MAINTENANCE): 记录窗口补写 peer 标记 |
+
 ## 2026-12-23T17:15:19+09:00
 
 **摘要**：dsh-api-balance unstable 跟进 e7a64c9（余额文字缓存与轮询重试）

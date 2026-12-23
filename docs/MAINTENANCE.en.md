@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T17:21:07+09:00
+
+**Summary**: nixos_apply rewrites peer resume markers during the pre-restart window for sessions that start running after the handoff
+
+- Root cause: peer markers were written only once at handoff; activation can last tens of seconds, during which another session may start a new turn (session-d203319e sent "下一步" at 17:12:40, was interrupted aborted/disposed at 17:12:46, and was manually continued at 17:14:31; it had no marker then).
+- Fix: after a successful switch handoff, a window watcher re-enumerates other running ordinary sessions from `agents.list()` every `applyResumePeerSyncMs` (default 500ms) and writes/refreshes `resumeKind:"peer"` markers (including seq advances), for `applyResumePeerSyncWindowMs` (default 10 minutes); it stops when the window expires or the plugin unloads; 0 disables it.
+- Criteria: 10 `nixos-apply` and 16 `apply-resume` tests pass (new cases: in-window write, seq refresh, no write after the window); `nix build .#dsh-nixos-shell` passes
+
+| Commit | Description |
+|------|------|
+| `e004889` | feat(dsh-nixos-shell): nixos_apply rewrites peer resume markers during the pre-restart window |
+| this entry | docs(MAINTENANCE): record windowed peer marker sync |
+
 ## 2026-12-23T17:15:19+09:00
 
 **Summary**: dsh-api-balance unstable tracks e7a64c9 (balance text cache and poll retry)

@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T17:21:07+09:00
+
+**摘要**：nixos_apply 再起動前 window 内 後発 running session 対 続行標記 補書
+
+- 根因：peer 標記 只 `nixos_apply switch` 引渡時点 一回 書込；activation 数十秒 継続可能、期間中 他 session 新回合 開始（実測 `session-d203319e` 17:12:40「下一步」、17:12:46 aborted/disposed 中断、17:14:31 手動「続行」、当時 標記 無）。
+- 修正：switch 引渡成功後 window watcher 起動——毎 `applyResumePeerSyncMs`（既定 500ms）`agents.list()` 中 他 running 通常 session 再列挙、`resumeKind:"peer"` 標記 補書/刷新（seq 増加時 也 更新）、`applyResumePeerSyncWindowMs`（既定 10 分）継続；window 期限満了 又 插件 unload 時 停止；設定 0 無効化。
+- 判準：`nixos-apply` 10 項、`apply-resume` 16 項 test 全通過（window 内 補書 / seq 刷新 / window 満了後 書込 無 用例 追加）；`nix build .#dsh-nixos-shell` 通過
+
+| 提交 | 説明 |
+|------|------|
+| `e004889` | feat(dsh-nixos-shell): nixos_apply 再起動前 window 内 対向 続行標記 補書 |
+| 本条 | docs(MAINTENANCE): window 補書 peer 標記 記録 |
+
 ## 2026-12-23T17:15:19+09:00
 
 **摘要**：dsh-api-balance unstable e7a64c9 追従（残高文字 cache 與 poll 再試行）
