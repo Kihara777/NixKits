@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T17:15:19+09:00
+
+**概要**：dsh-api-balance unstable を e7a64c9 に追従（残高文字キャッシュとポーリング再試行）
+
+- unstable ラッパーの rev/hash を `e7a64c9`（version は 0.3.0-rc.4.3 のまま）へ追従；本機に注入されるパッケージが残高文字キャッシュと初回ポーリング再試行を携える；安定版ラッパーと索引は npm 0.3.0-rc.4.3 を維持
+- 判据：`nix build .#dsh-api-balance-unstable` 通過；/etc/nixos `6874412`（generation 1083）のデプロイ後に実機検証：セッションへ戻って 230ms 以内に残高文字を表示、初回 query に 500 を模擬すると 3015ms 後に再試行成功
+
+| コミット | 説明 |
+|------|------|
+| `fae1c88` | chore(dsh-api-balance): unstable を e7a64c9 に追従（残高キャッシュと初回ポーリング再試行） |
+| 本項目 | docs(MAINTENANCE): unstable 追従を記録 |
+
 ## 2026-12-23T14:10:00+09:00
 
 **概要**：dsh-api-balance 0.3.0-rc.4.3 リリースと NixKits 同期

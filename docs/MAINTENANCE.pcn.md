@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-23T17:15:19+09:00
+
+**摘要**：dsh-api-balance unstable e7a64c9 追従（残高文字 cache 與 poll 再試行）
+
+- unstable wrapper 的 rev/hash `e7a64c9` 追従（version 0.3.0-rc.4.3 維持）；本機注入 package 残高文字 cache 與 初回 poll 失敗 再試行 搭載；安定 package 與 索引 npm 0.3.0-rc.4.3 維持
+- 判準：`nix build .#dsh-api-balance-unstable` 通過；/etc/nixos `6874412`（generation 1083）deploy 後 実機確認：session 復帰 230ms 以内 残高文字 表示、初回 query 500 模擬後 3015ms 再試行成功
+
+| 提交 | 説明 |
+|------|------|
+| `fae1c88` | chore(dsh-api-balance): unstable e7a64c9 追従（残高 cache 與 初回 poll 再試行） |
+| 本条 | docs(MAINTENANCE): unstable 追従 記録 |
+
 ## 2026-12-23T14:10:00+09:00
 
 **摘要**：dsh-api-balance 0.3.0-rc.4.3 发布 與 NixKits 同期

@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T17:15:19+09:00
+
+**摘要**：dsh-api-balance unstable 跟进 e7a64c9（余额文字缓存与轮询重试）
+
+- unstable 包装的 rev/hash 跟到 `e7a64c9`（version 仍 0.3.0-rc.4.3）；本机注入包带上余额文字缓存与首次轮询失败重试；稳定包与索引仍锁 npm 0.3.0-rc.4.3
+- 判据：`nix build .#dsh-api-balance-unstable` 通过；/etc/nixos `6874412`（generation 1083）部署后真机验证：切回会话 230ms 内显示余额文字，首次 query 模拟 500 后 3015ms 重试成功
+
+| 提交 | 说明 |
+|------|------|
+| `fae1c88` | chore(dsh-api-balance): unstable 跟进 e7a64c9（余额缓存与首次轮询重试） |
+| 本条目 | docs(MAINTENANCE): 记录 unstable 跟进 |
+
 ## 2026-12-23T14:10:00+09:00
 
 **摘要**：dsh-api-balance 0.3.0-rc.4.3 发布与 NixKits 同步

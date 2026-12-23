@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T17:15:19+09:00
+
+**Summary**: dsh-api-balance unstable tracks e7a64c9 (balance text cache and poll retry)
+
+- The unstable wrapper's rev/hash follow `e7a64c9` (version stays 0.3.0-rc.4.3); the locally injected package carries the balance-text cache and first-poll retry; the stable package and index still pin npm 0.3.0-rc.4.3
+- Criteria: `nix build .#dsh-api-balance-unstable` passes; after deployment (/etc/nixos `6874412`, generation 1083), live checks passed: balance text shown within 230ms after switching back to a session, and a simulated 500 on the first query retried successfully after 3015ms
+
+| Commit | Description |
+|------|------|
+| `fae1c88` | chore(dsh-api-balance): unstable tracks e7a64c9 (balance cache and first-poll retry) |
+| this entry | docs(MAINTENANCE): record the unstable update |
+
 ## 2026-12-23T14:10:00+09:00
 
 **Summary**: dsh-api-balance 0.3.0-rc.4.3 released and synced in NixKits
