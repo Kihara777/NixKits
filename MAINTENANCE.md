@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T10:26:00+09:00
+
+**摘要**：dsh-api-balance 文案中性化与 G41 移除同步
+
+- unstable 跟 main `5bdde35`：语音状态只显示「正常」、去掉「后端没量到」，NixOS 描述改为 NixKits 只生成同一份配置、非 NixOS 同 schema 手写，移除 G41 声线；NixKits 页同步（设置三子标签、外部服务模式含 NixKits 配置）。
+- 判据：`nix build .#dsh-api-balance-unstable`、`npm test` 111 项、WCAG 95 状态 0 违规；真实面板确认状态「正常」、当前音色「默认」不含 g41、无 NixOS/Nix store 字样。
+
+| 提交 | 说明 |
+|------|------|
+| `8c11536` | chore(dsh-api-balance): unstable 跟进 93b513d（文案中性化） |
+| `90e7701` | chore(dsh-api-balance): 文档中立化，unstable 跟进 5bdde35 |
+
 ## 2026-12-23T10:00:00+09:00
 
 **摘要**：dsh-api-balance 圆环定位自愈修复同步

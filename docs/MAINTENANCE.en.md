@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T10:26:00+09:00
+
+**Summary**: dsh-api-balance copy neutrality and G41 removal synced
+
+- unstable tracks main `5bdde35`: voice status shows plain "OK"/"正常", NixOS wording now describes NixKits as only generating the same config with non-NixOS using the same schema, and G41 voice references are gone; the NixKits page is updated too (3 voice sub-tabs, external-service mode includes NixKits config).
+- Criteria: `nix build .#dsh-api-balance-unstable`, `npm test` 111 pass, WCAG 95 states 0 violations; live panel confirmed status "正常", current voice "默认" without g41, no NixOS/Nix store wording.
+
+| Commit | Description |
+|------|------|
+| `8c11536` | chore(dsh-api-balance): unstable tracks 93b513d (copy neutrality) |
+| `90e7701` | chore(dsh-api-balance): neutralize docs, unstable tracks 5bdde35 |
+
 ## 2026-12-23T10:00:00+09:00
 
 **Summary**: dsh-api-balance ring placement self-heal synced

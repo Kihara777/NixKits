@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-23T10:26:00+09:00
+
+**概要**：dsh-api-balance 文言中立化と G41 除去を同期
+
+- unstable は main `5bdde35` に追従：音声ステータスは「正常」のみ、NixOS 表現は NixKits が同じ設定を生成するだけ・非 NixOS も同スキーマ手書き、G41 音色を除去；NixKits ページも同期（音声 3 サブタブ、外部サービスモードに NixKits 設定を含む）。
+- 判据：`nix build .#dsh-api-balance-unstable`、`npm test` 111 項、WCAG 95 状態 0 違反；実パネルで status「正常」、現在音色「デフォルト」に g41 なし、NixOS/Nix store 表記なしを確認。
+
+| コミット | 説明 |
+|------|------|
+| `8c11536` | chore(dsh-api-balance): unstable を 93b513d へ（文言中立化） |
+| `90e7701` | chore(dsh-api-balance): ドキュメント中立化、unstable を 5bdde35 へ |
+
 ## 2026-12-23T10:00:00+09:00
 
 **概要**：dsh-api-balance リング配置自己修復を同期
