@@ -58,7 +58,7 @@ NixKits 提供两个封装包：
 
 > ⚠️ **不要与方式 A 同时使用**——两者注册同一 entry id 会重复。
 
-`services.dsh-voice` 除注入环境变量外，还会在 DSH 启动时声明式生成 `~/.config/dsh-api-balance/config.json`（`source: "nixos"`，权限 0600）作为插件的语音配置；`services.dsh-voice.devMode = false` 会写入 `devMode: false` 强制禁用插件隐藏开发者模式（默认 true）；普通 Linux 用户可手写同一 schema。NixOS 外部服务模式下插件只显示语音状态、朗读与克隆音色，模型默认由 `services.dsh-voice.breeze.model` 决定。
+`services.dsh-voice` 除注入环境变量外，还会在 DSH 启动时声明式生成 `~/.config/dsh-api-balance/config.json`（`source: "nixos"`，权限 0600）作为插件的语音配置；`services.dsh-voice.devMode = false` 会写入 `devMode: false` 强制禁用插件隐藏开发者模式（默认 true）；任何系统都可手写同一 schema。外部服务模式（含 NixKits 生成的配置）下插件只显示语音状态、朗读与克隆音色，模型默认由 `services.dsh-voice.breeze.model` 或配置文件决定。
 
 ## 封装更新方式
 
@@ -74,5 +74,5 @@ NixKits 提供两个封装包：
 - **用量**：当日 / 当月 / 30 日消耗（金额 + token + 分模型明细）与按日 / 按月图表
 - **状态**：DeepSeek 服务状态与事件（接口失败自动落到该页）
 - **平台令牌**：默认从本机浏览器登录态自动扫描，手动连接为回退
-- **语音**：本地 Breeze-TTS；NixOS 由本仓 `services.dsh-voice` 提供，非 NixOS Linux x64 可在插件设置里下载并托管 Breeze 运行时；设置分「模型 / 音色 / 朗读 / 排查」四个子标签，支持官方量化模型与克隆音色，峰谷计费提示
+- **语音**：本地 Breeze-TTS；外部服务由配置文件 / 环境变量指定（本仓 `services.dsh-voice` 在 NixOS 上生成同一份 `config.json` 并管理 Breeze，非 NixOS 可按同一 schema 手写）；非 NixOS Linux x64 也可在插件设置里下载并托管 Breeze 运行时；设置分「模型 / 音色 / 朗读」三个子标签，支持官方量化模型与克隆音色，峰谷计费提示
 - **界面增强**：多语言（zh / en / ja）、峰时红色标识、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏、上一条 / 下一条提问圆钮等

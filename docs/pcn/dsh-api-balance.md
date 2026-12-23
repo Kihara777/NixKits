@@ -58,7 +58,7 @@ NixKits 二 wrapper package 提供：
 
 > ⚠️ **方式 A 併用 不**——同一 entry id 重複登録。
 
-`services.dsh-voice` 環境変数 注入 以外、DSH 起動時 `~/.config/dsh-api-balance/config.json`（`source: "nixos"`、権限 0600）宣言的 生成、plugin 音声 設定 使用。`services.dsh-voice.devMode = false` 生成 file `devMode: false` 書、plugin 隠 開発者 mode 強制無効（既定 true）。通常 Linux user 同 schema 手写 可。NixOS 外部 service mode plugin 音声状態・朗読・clone 音色 只 表示、model 既定 `services.dsh-voice.breeze.model` 決定。
+`services.dsh-voice` 環境変数 注入 以外、DSH 起動時 `~/.config/dsh-api-balance/config.json`（`source: "nixos"`、権限 0600）宣言的 生成、plugin 音声 設定 使用。`services.dsh-voice.devMode = false` 生成 file `devMode: false` 書、plugin 隠 開発者 mode 強制無効（既定 true）。任意 OS 同 schema 手写 可。外部 service mode（NixKits 生成設定 含）plugin 音声状態・朗読・clone 音色 只 表示、model 既定 `services.dsh-voice.breeze.model` 或 設定 file 決定。
 
 ## wrapper 更新
 
@@ -74,5 +74,5 @@ NixKits 二 wrapper package 提供：
 - **用量**：当日 / 当月 / 30 日 消費（金額 + token + model 別内訳）與 日別 / 月別 chart
 - **状態**：DeepSeek service 状態 與 event（失敗時 自動 此 page 落）
 - **platform token**：既定 本機瀏覽器 login 状態 自 自動 scan、手動接続 fallback
-- **音声**：本地 Breeze-TTS。NixOS 本 repo `services.dsh-voice` 提供、非 NixOS Linux x64 plugin 設定内 Breeze runtime download・托管 可。「model / 音色 / 朗読 / 診断」4 子標籤、公式量化 variant 與 clone 音色、峰/谷課金通知
+- **音声**：本地 Breeze-TTS。外部 service 設定 file / 環境変数 指定（本 repo `services.dsh-voice` NixOS 上 同 `config.json` 生成・Breeze 管理、非 NixOS 同 schema 手写 可）；非 NixOS Linux x64 plugin 設定内 Breeze runtime download・托管 可。「model / 音色 / 朗読」3 子標籤、公式量化 variant 與 clone 音色、峰/谷課金通知
 - **UI 強化**：多言語（zh / en / ja）、峰時赤 theme、内容 合 panel 幅、Enter 改行 switch、右上「…」menu fullscreen switch、前/次 質問 button 等
