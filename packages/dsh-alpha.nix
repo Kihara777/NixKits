@@ -2,6 +2,13 @@
 #
 # Thin wrapper around the stable dsh.nix with version + hash + channel overrides.
 #
+# ── 2026-12-25 复核：next 0.3.0-rc.4 → 0.3.0-rc.5 ────────────────────────
+# dist-tags：{ "alpha": "0.4.0-alpha.1", "next": "0.3.0-rc.5", "latest": "0.3.0-rc.4" }。
+# 本通道跟 next 升到 0.3.0-rc.5（0.4.0-alpha.1 属另一条 0.4 预发布线，未追）。
+# vendored lock 按 2026-12-25 tarball 重新生成（npm install --package-lock-only，
+# 不带 --legacy-peer-deps）；npmDepsHash 从 lib.fakeHash 构建报错里的 got 回填；
+# 插件清单（--dump-default-config）与 rc.4 逐字节相同 → 四语文档只改版本号。
+#
 # ── 为什么跟 npm `next`（2026-12-21 复核；上一次 2026-10-15 跟 `alpha`）────
 # 三个 dist-tag 在 2026-12-21 的取值（`npm view @deepseek-ai/dsh dist-tags --json`）：
 #
@@ -23,9 +30,9 @@
 # dsh-nixos-shell-stable 钉住的 commit（稳定通道的预设内容冻结）。
 { callPackage, lib, allowLanSettings ? false }:
 callPackage ./dsh.nix {
-  version = "0.3.0-rc.4";
-  hash = "sha256-tPsdRBoiSa0Pv9rb5Dli3JNh7JAYaSG5yOk9YVrOg4I=";
-  npmDepsHash = "sha256-HbPmQvA5SPmvLpyziJryzF6Lpipi3H7gvcm+lhHsbkU=";
+  version = "0.3.0-rc.5";
+  hash = "sha256-3a4JPLRBcUCS6MMmk3ceFtuq/fSnNtnGO+I4k3GyR9c=";
+  npmDepsHash = "sha256-ye1tj1wlK+phvhEvYNq/PNKTjgU3u+iH5B2k94pxUGM=";
   # 与 stable 版本不同 ⇒ 不同 tarball ⇒ 独立的 vendored lock。生成方式（AGENTS.md
   # 的 npm 流程）：tarball 的 package.json 经 dsh.nix postPatch **同一段** awk 去掉
   # devDependencies，再 `npm install --package-lock-only`（**不加** --legacy-peer-deps，

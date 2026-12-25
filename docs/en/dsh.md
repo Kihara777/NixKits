@@ -6,14 +6,7 @@ DeepSeek Harness (DSH) — Everything is a Plugin.
 
 ## Basic Info
 
-| Item | Value |
-|------|-------|
-| Type | Node.js application (CLI) |
-| Upstream | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
-| Version | `0.2.2-rc.5` |
-| Development channel | `dsh-alpha 0.3.0-rc.4` (npm `next` dist-tag) |
-| License | MIT |
-| Command | `dsh` |
+> **Why `dsh-alpha` follows `next`** (re-checked 2026-12-25). The npm dist-tags now read `alpha` = **`0.4.0-alpha.1`**, `next` = **`0.3.0-rc.5`** and `latest` = **`0.3.0-rc.5`**. This channel follows `next` (the 0.3.x RC line); `alpha` has moved on to the separate 0.4.0 prerelease line and is not followed here. When re-checking, re-read the dist-tags and compare the versions.
 
 ## Version Channels
 
@@ -22,14 +15,14 @@ NixKits provides several dsh versions through the same thin-wrapper pattern as r
 | Package | Channel | Version | Notes |
 |---------|---------|---------|-------|
 | `pkgs.dsh` | stable | `0.2.2-rc.5` | npm `latest` dist-tag, the default; its **preset content** is frozen at a pinned rev |
-| `pkgs.dsh-alpha` | alpha | `0.3.0-rc.4` | npm **`next`** dist-tag (= `latest`), tracking the newest prerelease on the 0.3.x line; its **preset content** follows repository HEAD |
+| `pkgs.dsh-alpha` | alpha | `0.3.0-rc.5` | npm **`next`** dist-tag (= `latest`), tracking the newest prerelease on the 0.3.x line; its **preset content** follows repository HEAD |
 
 ```nix
 # run the newest prerelease on this machine
 { nixkits.dsh.package = pkgs.dsh-alpha; }
 ```
 
-> **Why `dsh-alpha` follows `next`** (re-checked 2026-12-21; it followed `alpha` from 2026-10-15). The npm dist-tags currently read `alpha` = **`0.3.0-alpha.1`** while `next` = `latest` = **`0.3.0-rc.4`** — this time `alpha` **trails** `next`. The criterion is unchanged: **whichever tag points at the newer version**; re-read the dist-tags and compare the two versions when re-checking, and switch back once `alpha` leads again. This upgrade also brings a concrete benefit: 0.3.0-rc.4's `llm-pi-ai` depends on `^1.9.0`, so a regenerated lock resolves pi-ai to **1.10.0** — the built-in catalogue that includes `gpt-6.3-astra`.
+> **Why `dsh-alpha` follows `next`** (re-checked 2026-12-25; it followed `alpha` from 2026-10-15). The npm dist-tags currently read `alpha` = **`0.4.0-alpha.1`** while `next` = `latest` = **`0.3.0-rc.5`** — this time `alpha` **trails** `next`. The criterion is unchanged: **whichever tag points at the newer version**; re-read the dist-tags and compare the two versions when re-checking, and switch back once `alpha` leads again. This upgrade also brings a concrete benefit: 0.3.0-rc.5's `llm-pi-ai` depends on `^1.9.0`, so a regenerated lock resolves pi-ai to **1.10.0** — the built-in catalogue that includes `gpt-6.3-astra`.
 >
 > The two channels now **differ in two ways**: ① the dsh version (alpha is newer, so hash / `npmDepsHash` / vendored lock are **independent** — they must not share stable's lock while the versions differ); ② **preset content**: stable's presets are frozen at the commit pinned in `packages/dsh-nixos-shell-stable.nix`, alpha's follow repository HEAD (see "Modes" below).
 >
@@ -362,9 +355,9 @@ Built-in plugin entry ids for dsh 0.2.2-rc.5 (valid values for `nixkits.dsh.plug
 
 > **Regenerating this list**: `dsh --profile web --dump-default-config` (read-only) prints the `id -> name` pairs directly; re-run it after upgrading and treat the installed version's output as authoritative. This list covers the web profile's base + web-app patch set.
 >
-> ⚠️ **alpha channel (`0.3.0-rc.4`) vs stable**: stable was measured at **202** entries on
+> ⚠️ **alpha channel (`0.3.0-rc.5`) vs stable**: stable was measured at **202** entries on
 > **2026-11-23** with the same command against this repo's artifact (the table below, 0.2.2-rc.5).
-> alpha was re-measured on **2026-12-21** at **232** entries (0.3.0-rc.4): 37 alpha-only,
+> alpha was re-measured on **2026-12-25** at **232** entries (0.3.0-rc.5): 37 alpha-only,
 > 7 stable-only (visible renames: `session` now points at `dsh-session-store`,
 > `tool-executor-{native,ptc}` → `tool-registry-{native,ptc}`, `tool-working-directory` →
 > `working-directory-context`; stable-only also has `cordis-inspect-providers`,
@@ -745,7 +738,7 @@ The `deepseek-official` route's model catalogue is **built into** the adapter (`
 |-------------|-------------------|---------------------------------|
 | stable `0.1.5-rc.2`, alpha `0.1.6-alpha.1` | `deepseek-flash`, `deepseek-v4-flash`, `deepseek-v4-pro`, `deepseek-v4-flash-vision-exp` | `deepseek-flash`, `deepseek-v4-flash-vision-exp` |
 | alpha `0.1.6-alpha.2` | `deepseek-flash`, `deepseek-v4-pro` | `deepseek-flash` |
-| **both channels** (stable `0.2.2-rc.5`, alpha `0.3.0-rc.4`) | `deepseek-flash`, `deepseek-v4-pro` | `deepseek-flash` |
+| **both channels** (stable `0.2.2-rc.5`, alpha `0.3.0-rc.5`) | `deepseek-flash`, `deepseek-v4-pro` | `deepseek-flash` |
 
 `deepseek-flash` is the only id **present in all three** catalogues **and declaring the image modality in each** — which is why the module default picks it. The other image-capable id, `deepseek-v4-flash-vision-exp`, exists only in the two older catalogues and upstream retired it on 2026-09-10, so it cannot serve as a default.
 

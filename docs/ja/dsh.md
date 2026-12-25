@@ -6,14 +6,7 @@ DeepSeek Harness（DSH）—— Everything is a Plugin（すべてがプラグ�
 
 ## 基本情報
 
-| 項目 | 値 |
-|------|-----|
-| タイプ | Node.js アプリ（CLI） |
-| 上流 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
-| バージョン | `0.2.2-rc.5` |
-| 開発チャネル | `dsh-alpha 0.3.0-rc.4`（npm `next` dist-tag） |
-| ライセンス | MIT |
-| コマンド | `dsh` |
+> **`dsh-alpha` が `next` を追う理由**（2026-12-25 再確認）。npm の三つの dist-tag は現在 `alpha` = **`0.4.0-alpha.1`**、`next` = **`0.3.0-rc.5`**、`latest` = **`0.3.0-rc.5`**。本チャネルは `next`（0.3.x 系の RC ライン）を追う。`alpha` は別ラインの 0.4.0 プレリリースに入ったためここでは追わない。再確認のたびに dist-tags を読み直して版を比べる。
 
 ## バージョンチャネル
 
@@ -22,14 +15,14 @@ NixKits は ruyi と同じ薄いラッパー方式（主定義 + version/hash �
 | パッケージ | チャネル | バージョン | 説明 |
 |----|------|------|------|
 | `pkgs.dsh` | stable | `0.2.2-rc.5` | npm `latest` dist-tag、既定。**プリセット内容**はピン留めした rev に凍結 |
-| `pkgs.dsh-alpha` | alpha | `0.3.0-rc.4` | npm **`next`** dist-tag（= `latest`）、0.3.x 線の最新プレリリースを追跡。**プリセット内容**はリポジトリ HEAD に追随 |
+| `pkgs.dsh-alpha` | alpha | `0.3.0-rc.5` | npm **`next`** dist-tag（= `latest`）、0.3.x 線の最新プレリリースを追跡。**プリセット内容**はリポジトリ HEAD に追随 |
 
 ```nix
 # 本機で最新プレリリースを使う
 { nixkits.dsh.package = pkgs.dsh-alpha; }
 ```
 
-> **`dsh-alpha` が `next` を追う理由**（2026-12-21 に再確認；前回 2026-10-15 は `alpha` を追った）。npm の三つの dist-tag は現在 `alpha` = **`0.3.0-alpha.1`**、一方 `next` = `latest` = **`0.3.0-rc.4`** —— 今回は `alpha` が `next` より**遅れている**。判定基準は変わらず、**どちらの tag がより新しい版を指すか**である：再確認のたびに dist-tags を読み直して版を比べ、`alpha` が再びリードしたら戻せばよい。今回のアップグレードには具体的な利点もある：0.3.0-rc.4 の `llm-pi-ai` は `^1.9.0` に依存するため、lock を再生成すると pi-ai が **1.10.0** になり、内蔵カタログに `gpt-6.3-astra` が入る。
+> **`dsh-alpha` が `next` を追う理由**（2026-12-25 に再確認；前回 2026-10-15 は `alpha` を追った）。npm の三つの dist-tag は現在 `alpha` = **`0.4.0-alpha.1`**、一方 `next` = `latest` = **`0.3.0-rc.5`** —— 今回は `alpha` が `next` より**遅れている**。判定基準は変わらず、**どちらの tag がより新しい版を指すか**である：再確認のたびに dist-tags を読み直して版を比べ、`alpha` が再びリードしたら戻せばよい。今回のアップグレードには具体的な利点もある：0.3.0-rc.5 の `llm-pi-ai` は `^1.9.0` に依存するため、lock を再生成すると pi-ai が **1.10.0** になり、内蔵カタログに `gpt-6.3-astra` が入る。
 >
 > 両チャネルの**挙動差は二点**になった：① dsh バージョン（alpha が新しいため hash / `npmDepsHash` / vendored lock は**各自独立**——版が異なる間は stable の lock を共用できない）；② **プリセット内容**：stable のプリセットは `packages/dsh-nixos-shell-stable.nix` がピン留めした commit に凍結され、alpha はリポジトリ HEAD に追随する（下記「モード」参照）。
 >
@@ -360,9 +353,9 @@ dsh 0.2.2-rc.5 の内蔵プラグイン entry id（`nixkits.dsh.plugins.disabled
 
 > **一覧の生成方法**：`dsh --profile web --dump-default-config`（読み取り専用）の出力がそのまま `id -> name` 形式。dsh を更新したら再実行し、導入版の出力を正とする。本一覧は web プロファイルの base + web-app パッチセットに対応する。
 >
-> ⚠️ **alpha チャネル（`0.3.0-rc.4`）と stable の一覧**：stable は **2026-11-23** に
+> ⚠️ **alpha チャネル（`0.3.0-rc.5`）と stable の一覧**：stable は **2026-11-23** に
 > 同じコマンドで本リポジトリの成果物に対して実測し **202** 条（下表、0.2.2-rc.5 に対応）。
-> alpha は **2026-12-21** に再測して **232** 条（0.3.0-rc.4）——alpha のみ **37** 条、
+> alpha は **2026-12-25** に再測して **232** 条（0.3.0-rc.5）——alpha のみ **37** 条、
 > stable のみ **7** 条（明らかな改名：`session` は `dsh-session-store` を指し、
 > `tool-executor-{native,ptc}` → `tool-registry-{native,ptc}`、
 > `tool-working-directory` → `working-directory-context`；stable のみにはさらに
@@ -755,7 +748,7 @@ dsh の設定メニュー項目は `$DSH_HOME/settings.yaml`（ファイルバ�
 |----------------|-----------|-----------------------------------|
 | stable `0.1.5-rc.2`、alpha `0.1.6-alpha.1` | `deepseek-flash`、`deepseek-v4-flash`、`deepseek-v4-pro`、`deepseek-v4-flash-vision-exp` | `deepseek-flash`、`deepseek-v4-flash-vision-exp` |
 | alpha `0.1.6-alpha.2` | `deepseek-flash`、`deepseek-v4-pro` | `deepseek-flash` |
-| **両チャネル**（stable `0.2.2-rc.5`、alpha `0.3.0-rc.4`） | `deepseek-flash`、`deepseek-v4-pro` | `deepseek-flash` |
+| **両チャネル**（stable `0.2.2-rc.5`、alpha `0.3.0-rc.5`） | `deepseek-flash`、`deepseek-v4-pro` | `deepseek-flash` |
 
 `deepseek-flash` は三つの目録**すべてに存在**し、かつ**いずれでも image モダリティを宣言する**唯一の id であり、モジュールの既定値がこれを選ぶ理由でもある。もう一方の画像対応 id `deepseek-v4-flash-vision-exp` は古い二つの目録にしか無く、上流が 2026-09-10 に廃止したため既定値には使えない。
 

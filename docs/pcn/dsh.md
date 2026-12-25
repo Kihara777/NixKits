@@ -6,14 +6,7 @@ DeepSeek Harness（DSH）—— 万物皆插件（Everything is a Plugin）。
 
 ## 基本情報
 
-| 項目 | 値 |
-|------|-----|
-| 類型 | Node.js 応用（CLI） |
-| 上流 | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) |
-| 版 | `0.2.2-rc.5` |
-| 開発通道 | `dsh-alpha 0.3.0-rc.4`（npm `next` dist-tag） |
-| 許可 | MIT |
-| 命令 | `dsh` |
+> **`dsh-alpha` 為何追 `next`**（2026-12-25 復核）。npm 三 `dist-tag` 現在値 `alpha` = **`0.4.0-alpha.1`**、`next` = **`0.3.0-rc.5`**、`latest` = **`0.3.0-rc.5`**。本通道追 `next`（0.3.x 線 RC 系列）；`alpha` 已入別線 0.4.0 預發布線、不追。復核時再讀 dist-tags 比較版本序。
 
 ## 版通道
 
@@ -22,14 +15,14 @@ NixKits 倣 ruyi 薄包装模式（本体定義 + 版/hash 上書包装）複数
 | 包 | 通道 | 版 | 説明 |
 |---------|---------|---------|-------|
 | `pkgs.dsh` | stable | `0.2.2-rc.5` | npm `latest` dist-tag、既定。**預設内容** 指定 rev 凍結 |
-| `pkgs.dsh-alpha` | alpha | `0.3.0-rc.4` | npm **`next`** dist-tag（= `latest`）、0.3.x 線 最新 prerelease 追跡。**預設内容** repo HEAD 追随 |
+| `pkgs.dsh-alpha` | alpha | `0.3.0-rc.5` | npm **`next`** dist-tag（= `latest`）、0.3.x 線 最新 prerelease 追跡。**預設内容** repo HEAD 追随 |
 
 ```nix
 # 本機 最新 prerelease 使用
 { nixkits.dsh.package = pkgs.dsh-alpha; }
 ```
 
-> **`dsh-alpha` 為何 `next` 追随**（2026-12-21 復核；前回 2026-10-15 `alpha` 追随）。npm 三 dist-tag 現在値 `alpha` = **`0.3.0-alpha.1`**、一方 `next` = `latest` = **`0.3.0-rc.4`** —— 今回 `alpha` **落後** `next`。判定基準 不変、常 **何 tag 一層新版 指**：再確認毎 dist-tags 読直 両版 対照、`alpha` 再先導 時 復帰 可。今回 昇級 同時 具体利益：0.3.0-rc.4 之 `llm-pi-ai` `^1.9.0` 依存、lock 再生成後 pi-ai **1.10.0** —— 内蔵模型目録 才有 `gpt-6.3-astra`。
+> **`dsh-alpha` 為何 `next` 追随**（2026-12-25 復核；前回 2026-10-15 `alpha` 追随）。npm 三 dist-tag 現在値 `alpha` = **`0.4.0-alpha.1`**、一方 `next` = `latest` = **`0.3.0-rc.5`** —— 今回 `alpha` **落後** `next`。判定基準 不変、常 **何 tag 一層新版 指**：再確認毎 dist-tags 読直 両版 対照、`alpha` 再先導 時 復帰 可。今回 昇級 同時 具体利益：0.3.0-rc.5 之 `llm-pi-ai` `^1.9.0` 依存、lock 再生成後 pi-ai **1.10.0** —— 内蔵模型目録 才有 `gpt-6.3-astra`。
 >
 > 両通道 **挙動差 二点**：① dsh 版（alpha 新、故 hash / `npmDepsHash` / vendored lock **各独立**——版異 間 stable lock 共用 不可）；② **預設内容**：stable 預設 `packages/dsh-nixos-shell-stable.nix` 指定 commit 凍結、alpha repo HEAD 追随（下文「模式」参照）。
 >
@@ -354,9 +347,9 @@ dsh 0.2.2-rc.5 内建插件 entry id（`nixkits.dsh.plugins.disabled` 有效値�
 
 > **清單生成方法**：`dsh --profile web --dump-default-config`（読取専用）輸出即 `id -> name` 形式；dsh 升級後再実行、以所装版輸出為准。本表対応 web profile 之 base + web-app patch 集。
 >
-> ⚠️ **alpha 通道（`0.3.0-rc.4`）與 stable 清單**：stable 於 **2026-11-23** 同一命令
-> 本倉産物 実測 **202** 条（即下表、0.2.2-rc.5 対応）。alpha 於 **2026-12-21** 再測
-> **232** 条（0.3.0-rc.4）——alpha 独有 **37** 条、stable 独有 **7** 条（可看清改名：
+> ⚠️ **alpha 通道（`0.3.0-rc.5`）與 stable 清單**：stable 於 **2026-11-23** 同一命令
+> 本倉産物 実測 **202** 条（即下表、0.2.2-rc.5 対応）。alpha 於 **2026-12-25** 再測
+> **232** 条（0.3.0-rc.5）——alpha 独有 **37** 条、stable 独有 **7** 条（可看清改名：
 > `session` 指向 `dsh-session-store`、`tool-executor-{native,ptc}` → `tool-registry-{native,ptc}`、
 > `tool-working-directory` → `working-directory-context`；stable 独有 他 `cordis-inspect-providers`、
 > `ui-settings-plugin-inventory`、`ui-settings-plugins`）。
@@ -748,7 +741,7 @@ dsh 設定菜單項目 `$DSH_HOME/settings.yaml`（書類備份、hot reload）�
 |--------|-------------|--------------------------|
 | stable `0.1.5-rc.2`、alpha `0.1.6-alpha.1` | `deepseek-flash`、`deepseek-v4-flash`、`deepseek-v4-pro`、`deepseek-v4-flash-vision-exp` | `deepseek-flash`、`deepseek-v4-flash-vision-exp` |
 | alpha `0.1.6-alpha.2` | `deepseek-flash`、`deepseek-v4-pro` | `deepseek-flash` |
-| **両通道**（stable `0.2.2-rc.5`、alpha `0.3.0-rc.4`） | `deepseek-flash`、`deepseek-v4-pro` | `deepseek-flash` |
+| **両通道**（stable `0.2.2-rc.5`、alpha `0.3.0-rc.5`） | `deepseek-flash`、`deepseek-v4-pro` | `deepseek-flash` |
 
 `deepseek-flash` 三 目録 **全部 存在**、且 **各目録 image modality 宣言** 唯一 之 id —— 此 模塊 既定値 選択 理由。他 画像対応 id `deepseek-v4-flash-vision-exp` 古 二 目録 限 存在、上流 2026-09-10 廃止 為、既定値 使用 不可。
 
