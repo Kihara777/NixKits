@@ -3,6 +3,38 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-25T15:59:47+09:00
+
+**摘要**：dsh-alpha 0.3.0-rc.4 → 0.3.0-rc.5 — npm `next` 追従、lock 再生成
+
+- 版本 0.3.0-rc.4 → 0.3.0-rc.5（npm `next`；tarball hash 与 npmDepsHash 更新）
+- vendored lock 再生成（root 与各 @deepseek-ai/* 包 0.3.0-rc.5）；`--dump-default-config` 与 rc.4 逐字节相同（插件清單 不変）
+- 四語 docs/README 同步（dist-tag 説明：`alpha` 0.4.0-alpha.1 属 別線、不追）
+- 判準：`nix build .#dsh-alpha` 成功、`dsh --version` = 0.3.0-rc.5、`nix flake check` 全通過
+
+| 提交 | 説明 |
+|------|------|
+| `d0a5a11` | chore(dsh-alpha): 0.3.0-rc.5 昇格（npm next；lock 再生成、hash 回填、四語 docs 同步） |
+| 本条目 | docs(MAINTENANCE): dsh-alpha 0.3.0-rc.5 升級 記録 |
+
+| 軟件名 | 舊版本 | 新版本 |
+|--------|--------|--------|
+| dsh-alpha | 0.3.0-rc.4 | 0.3.0-rc.5 |
+| 　 | hash | `sha256-tPsdRBoi…` → `sha256-3a4JPLRB…` |
+| 　 | npmDepsHash | `sha256-HbPmQvA5…` → `sha256-ye1tj1wl…` |
+
+## 2026-12-25T15:59:46+09:00
+
+**摘要**：fix(dsh): connection 的 followBrowserNetwork 既定 無効
+
+- 根因：端末 `watchBrowserNetwork` 在 `navigator.onLine=false` 時 将連接状態 置 disconnected；手机 Chrome 刷新/切網瞬時 可能誤報 → 頁面「連接異常，刷新重試」、列表不全載（点重試的 immediateRetry 绕過）
+- 修正：生成 cordis.patch.yml 頂部 為 connection 行 加 `recovery.followBrowserNetwork: false`（再述 trustedHosts）、置於 user extraPatch 之前（可覆盖）
+
+| 提交 | 説明 |
+|------|------|
+| `df1395b` | fix(dsh): connection 的 followBrowserNetwork 既定 false（手机刷新後「連接異常，再試行」） |
+| 本条目 | docs(MAINTENANCE): dsh 連接既定値 記録 |
+
 ## 2026-12-23T17:21:07+09:00
 
 **摘要**：nixos_apply 再起動前 window 内 後発 running session 対 続行標記 補書

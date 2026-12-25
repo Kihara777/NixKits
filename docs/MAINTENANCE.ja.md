@@ -3,6 +3,38 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-25T15:59:47+09:00
+
+**概要**：dsh-alpha 0.3.0-rc.4 → 0.3.0-rc.5 — npm `next` 追従、lock 再生成
+
+- バージョン 0.3.0-rc.4 → 0.3.0-rc.5（npm `next`；tarball hash と npmDepsHash を更新）
+- vendored lock を再生成（root と各 @deepseek-ai/* パッケージが 0.3.0-rc.5）；`--dump-default-config` は rc.4 とバイト単位で同一（プラグイン一覧は不変）
+- 四言語 docs/README を同期（dist-tag の説明：`alpha` 0.4.0-alpha.1 は別ラインなので追わない）
+- 判据：`nix build .#dsh-alpha` 成功、`dsh --version` = 0.3.0-rc.5、`nix flake check` 全通過
+
+| コミット | 説明 |
+|------|------|
+| `d0a5a11` | chore(dsh-alpha): 0.3.0-rc.5 へ昇格（npm next；lock 再生成、hash 回填、四言語 docs 同期） |
+| 本エントリ | docs(MAINTENANCE): dsh-alpha 0.3.0-rc.5 更新を記録 |
+
+| パッケージ | 旧 | 新 |
+|--------|--------|--------|
+| dsh-alpha | 0.3.0-rc.4 | 0.3.0-rc.5 |
+| 　 | hash | `sha256-tPsdRBoi…` → `sha256-3a4JPLRB…` |
+| 　 | npmDepsHash | `sha256-HbPmQvA5…` → `sha256-ye1tj1wl…` |
+
+## 2026-12-25T15:59:46+09:00
+
+**概要**：fix(dsh): connection の followBrowserNetwork を既定で無効化
+
+- 根因：クライアントの `watchBrowserNetwork` は `navigator.onLine=false` で接続状態を disconnected にする。スマホ Chrome は更新/回線切替の瞬間に false を誤報告することがあり → ページが「接続異常、再読み込みして再試行」で止まり、セッション一覧が読み込まれない（再試行ボタンの immediateRetry が検査を迂回する）
+- 修正：生成される cordis.patch.yml の先頭に connection 行を置き `recovery.followBrowserNetwork: false` を追加（trustedHosts を再述）。ユーザーの extraPatch より前なので上書き可能
+
+| コミット | 説明 |
+|------|------|
+| `df1395b` | fix(dsh): connection の followBrowserNetwork を既定 false に（スマホ更新後の「接続異常、再試行」） |
+| 本エントリ | docs(MAINTENANCE): dsh 接続既定値の記録 |
+
 ## 2026-12-23T17:21:07+09:00
 
 **概要**：nixos_apply が再起動前の窓の中で、引渡し後に実行を始めたセッションの対向マーカーを補写する

@@ -3,6 +3,38 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-25T15:59:47+09:00
+
+**Summary**: dsh-alpha 0.3.0-rc.4 → 0.3.0-rc.5 — follows npm `next`, lock regenerated
+
+- Version 0.3.0-rc.4 → 0.3.0-rc.5 (npm `next`; tarball hash and npmDepsHash updated)
+- Vendored lock regenerated (root and @deepseek-ai/* packages at 0.3.0-rc.5); `--dump-default-config` is byte-identical to rc.4 (plugin inventory unchanged)
+- Four-language docs/README synced (dist-tags note: `alpha` 0.4.0-alpha.1 is a separate line, not followed)
+- Criteria: `nix build .#dsh-alpha` succeeds; `dsh --version` = 0.3.0-rc.5; `nix flake check` passes
+
+| Commit | Description |
+|--------|-------------|
+| `d0a5a11` | chore(dsh-alpha): bump to 0.3.0-rc.5 (npm next; lock regenerated, hashes refilled, docs synced) |
+| this entry | docs(MAINTENANCE): record dsh-alpha 0.3.0-rc.5 update |
+
+| Package | Old | New |
+|---------|-----|-----|
+| dsh-alpha | 0.3.0-rc.4 | 0.3.0-rc.5 |
+| 　 | hash | `sha256-tPsdRBoi…` → `sha256-3a4JPLRB…` |
+| 　 | npmDepsHash | `sha256-HbPmQvA5…` → `sha256-ye1tj1wl…` |
+
+## 2026-12-25T15:59:46+09:00
+
+**Summary**: fix(dsh): disable connection's followBrowserNetwork by default
+
+- Root cause: the client's `watchBrowserNetwork` sets the connection state to disconnected when `navigator.onLine=false`; mobile Chrome may wrongly report false on refresh/network switch → the page sticks at "connection error, refresh to retry" and the list does not load (the retry button's immediateRetry bypasses the check)
+- Fix: the generated cordis.patch.yml starts with a connection row adding `recovery.followBrowserNetwork: false` (restating trustedHosts), before the user extraPatch so it stays overridable
+
+| Commit | Description |
+|--------|-------------|
+| `df1395b` | fix(dsh): default connection followBrowserNetwork=false (mobile refresh "connection error, retry") |
+| this entry | docs(MAINTENANCE): record the dsh connection default |
+
 ## 2026-12-23T17:21:07+09:00
 
 **Summary**: nixos_apply rewrites peer resume markers during the pre-restart window for sessions that start running after the handoff
