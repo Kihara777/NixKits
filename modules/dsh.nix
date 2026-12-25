@@ -109,6 +109,17 @@ let
   # 并进来：预设正文只此一份来源，模块不复制它的插件行 —— 复制出来的副本一定
   # 会漂（见 AGENTS.md「技能内容单一来源」同一条理由）。
   cordisPatchText = ''
+    # ── connection：不跟随浏览器 navigator.onLine（2026-12-25）───────────
+    # dsh-client-connection 的 watchBrowserNetwork 在 navigator.onLine=false 时把
+    # 连接状态置成 disconnected 并停住；手机 Chrome 刷新/切网瞬间可能报 false →
+    # 页面卡在「连接异常，刷新重试」（点重试的 immediateRetry 绕过检查才连上，
+    # 实测见 Kitsunome journal 2026-12-25）。关掉后 networkAvailable 恒 true。
+    # 用户 extraPatch 在本行之后；若重写 connection 需重述 trustedHosts。
+    - id: connection
+      config:
+        trustedHosts: !!js ctx.webStartup.trustedHosts
+        recovery:
+          followBrowserNetwork: false
     ${cfg.plugins.extraPatch}
     ${lib.concatMapStrings (id: "- id: ${id}\n  disabled: true\n") cfg.plugins.disabled}
     ${lib.concatStrings (lib.mapAttrsToList (id: conf: "- id: ${id}\n  config: ${builtins.toJSON conf}\n") cfg.plugins.settings)}
