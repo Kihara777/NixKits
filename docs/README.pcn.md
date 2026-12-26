@@ -129,8 +129,8 @@ AI 符号化代理向：
 
 ## 許諾
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 
-[MITNC-1.0](../LICENSE)（MIT + NO CLAUDE License）
+[MITNC-1.1](../LICENSE)（MIT + No Capture License）
 
 安全政策（**評価済 外部報告一覧** 含——解決済 誤検出 再受理 不）[`SECURITY.md`](../SECURITY.md) 参照。

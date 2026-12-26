@@ -37,7 +37,7 @@ gh auth status 2>/dev/null && \
 NixKits 是一个 Nix flake 合集：软件包、NixOS 模块、补丁、overlay 以及 AI 代理技能。
 
 - 仓库：`github:Kihara777/NixKits`
-- 许可：MITNC-1.0（MIT + NO CLAUDE License，见 `LICENSE`）
+- 许可：MITNC-1.1（MIT + No Capture License，见 `LICENSE`）
 - 文档语言：zh（基准）→ en / ja → 扩展语言（通过 `skills/translate-*/` 自动发现）
 
 ## 核心规则

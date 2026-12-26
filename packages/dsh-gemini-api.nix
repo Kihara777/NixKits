@@ -55,10 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "DSH plugin: delegate multimodal tasks to Google Gemini / AI Studio with user approval";
     homepage = "https://github.com/Kihara777/dsh-gemini-api";
     license = {
-      shortName = "MITNC-1.0";
-      spdxId = "LicenseRef-MITNC-1.0";
-      fullName = "MIT + NO CLAUDE License 1.0";
-      url = "https://github.com/the-shop/mitnc/blob/main/LICENSE";
+      shortName = "MITNC-1.1";
+      spdxId = "LicenseRef-MITNC-1.1";
+      fullName = "MIT + No Capture License 1.1";
+      url = "https://github.com/the-shop/mitnc/blob/v1.1/LICENSE";
     };
     platforms = lib.platforms.all;
     maintainers = [ ];

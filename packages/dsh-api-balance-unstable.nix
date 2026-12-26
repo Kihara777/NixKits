@@ -38,10 +38,10 @@ buildNpmPackage (finalAttrs: {
     description = "用量环 — DeepSeek Harness 的 API 用量余额插件（unstable，从 main 构建）：用量圆环弹出面板显示余额、用量明细、图表与状态，并支持本地 Breeze 语音";
     homepage = "https://github.com/Kihara777/dsh-api-balance";
     license = {
-      shortName = "MITNC-1.0";
-      spdxId = "LicenseRef-MITNC-1.0";
-      fullName = "MIT + NO CLAUDE License 1.0";
-      url = "https://github.com/the-shop/mitnc/blob/main/LICENSE";
+      shortName = "MITNC-1.1";
+      spdxId = "LicenseRef-MITNC-1.1";
+      fullName = "MIT + No Capture License 1.1";
+      url = "https://github.com/the-shop/mitnc/blob/v1.1/LICENSE";
     };
     platforms = lib.platforms.all;
     maintainers = [ ];

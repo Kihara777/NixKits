@@ -130,8 +130,8 @@ nix registry add nixkits github:Kihara777/NixKits
 
 ## 许可
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 
-[MITNC-1.0](LICENSE)（MIT + NO CLAUDE License）
+[MITNC-1.1](LICENSE)（MIT + No Capture License）
 
 安全政策（含**已评估的外部报告清单**——误报不再重复受理）见 [`SECURITY.md`](SECURITY.md)。

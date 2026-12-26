@@ -129,8 +129,8 @@ AI コーディングアシスタント向け：
 
 ## ライセンス
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 
-[MITNC-1.0](../LICENSE)（MIT + NO CLAUDE License）
+[MITNC-1.1](../LICENSE)（MIT + No Capture License）
 
 セキュリティポリシー（**評価済みの外部報告一覧**を含む——解決済みの誤検出は再受理しません）は [`SECURITY.md`](../SECURITY.md) を参照。

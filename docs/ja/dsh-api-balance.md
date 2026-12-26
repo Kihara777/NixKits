@@ -18,7 +18,7 @@ DeepSeek Harness の API 使用量・残高プラグイン「使用量リング�
 | npm 名 | `@kihara777/dsh-api-balance` |
 | 安定版 | `0.3.0-rc.4.3`（バージョンとリリースタグは現行 DSH に追従） |
 | 種別 | DSH Host + Client プラグイン |
-| ライセンス | MITNC-1.0 |
+| ライセンス | MITNC-1.1 |
 | 作者 | 狐莉和小爪 |
 | NixKits 側の役割 | 薄いラッパー：安定版は npm tarball を固定、unstable は GitHub `main` からビルド |
 

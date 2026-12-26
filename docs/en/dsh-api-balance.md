@@ -18,7 +18,7 @@ API usage and balance plugin "Usage ring" for DeepSeek Harness — shows account
 | npm name | `@kihara777/dsh-api-balance` |
 | Stable version | `0.3.0-rc.4.3` (version and release tag follow the current DSH release) |
 | Type | DSH Host + Client plugin |
-| License | MITNC-1.0 |
+| License | MITNC-1.1 |
 | Author | 狐莉和小爪 |
 | Role in NixKits | Thin wrappers: stable pins the npm tarball; unstable builds from GitHub `main` |
 
