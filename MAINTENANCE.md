@@ -8,8 +8,8 @@
 **摘要**：dsh-alpha 0.3.0-rc.5 → 0.4.0-rc.1 — 跟 npm `next` 升到 0.4 线
 
 - 版本 0.3.0-rc.5 → 0.4.0-rc.1（npm `next` = `latest`；tarball hash 与 npmDepsHash 更新）
-- vendored lock 重生（0.4.0-rc.1；devDependencies 块删除后 `npm install --package-lock-only`，与 fixup 输出逐字节一致）
-- 插件清单实测：0.4.0-rc.1 默认配置 **259** 条（stable 202 表对照 alpha 独有 66、stable 独有 9）；四语文档同步版本与计数
+- vendored lock 重生（0.4.0-rc.1；devDependencies 删后 npm install --package-lock-only，与 fixup 一致）
+- 插件清单实测：默认配置 **259** 条（alpha 独有 66、stable 独有 9）；四语文档同步版本与计数
 - 判据：`nix build .#dsh-alpha` 成功、`dsh --version` = 0.4.0-rc.1、`nix flake check` 全过
 
 | 提交 | 说明 |
