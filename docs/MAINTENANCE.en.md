@@ -3,6 +3,26 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T13:29:59+09:00
+
+**Summary**: dsh-alpha 0.3.0-rc.5 → 0.4.0-rc.1 — follows npm `next` onto the 0.4 line
+
+- Version 0.3.0-rc.5 → 0.4.0-rc.1 (npm `next` = `latest`; tarball hash and npmDepsHash updated)
+- Vendored lock regenerated (0.4.0-rc.1; devDependencies block removed then `npm install --package-lock-only`, byte-identical to the fixup output)
+- Plugin inventory measured: 0.4.0-rc.1 default config **259** entries (66 alpha-only, 9 stable-only vs the stable 202 table); four-language docs synced for version and counts
+- Criteria: `nix build .#dsh-alpha` succeeds; `dsh --version` = 0.4.0-rc.1; `nix flake check` passes
+
+| Commit | Description |
+|--------|-------------|
+| `fcb6a138` | chore(dsh-alpha): bump to 0.4.0-rc.1 (npm next; lock regenerated, hashes refilled, docs synced) |
+| this entry | docs(MAINTENANCE): record dsh-alpha 0.4.0-rc.1 update |
+
+| Package | Old | New |
+|---------|-----|-----|
+| dsh-alpha | 0.3.0-rc.5 | 0.4.0-rc.1 |
+| 　 | hash | `sha256-3a4JPLRB…` → `sha256-6vKCQWSF…` |
+| 　 | npmDepsHash | `sha256-ye1tj1wl…` → `sha256-1tZSrRIe…` |
+
 ## 2026-12-25T15:59:47+09:00
 
 **Summary**: dsh-alpha 0.3.0-rc.4 → 0.3.0-rc.5 — follows npm `next`, lock regenerated

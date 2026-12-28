@@ -3,6 +3,26 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-28T13:29:59+09:00
+
+**摘要**：dsh-alpha 0.3.0-rc.5 → 0.4.0-rc.1 — npm `next` 追従、0.4 系列昇格
+
+- 版本 0.3.0-rc.5 → 0.4.0-rc.1（npm `next` = `latest`；tarball hash 与 npmDepsHash 更新）
+- vendored lock 再生成（0.4.0-rc.1；devDependencies 区塊削除後 `npm install --package-lock-only`、fixup 出力与逐字節一致）
+- 插件清單実測：0.4.0-rc.1 既定配置 **259** 条（stable 202 表対照 alpha 独有 66、stable 独有 9）；四語文書 版本与計数 同期
+- 判準：`nix build .#dsh-alpha` 成功、`dsh --version` = 0.4.0-rc.1、`nix flake check` 全通過
+
+| 提交 | 説明 |
+|------|------|
+| `fcb6a138` | chore(dsh-alpha): 0.4.0-rc.1 昇格（npm next；lock 再生成、hash 回填、四語 docs 同期） |
+| 本条目 | docs(MAINTENANCE): dsh-alpha 0.4.0-rc.1 升級 記録 |
+
+| 軟件名 | 舊版本 | 新版本 |
+|--------|--------|--------|
+| dsh-alpha | 0.3.0-rc.5 | 0.4.0-rc.1 |
+| 　 | hash | `sha256-3a4JPLRB…` → `sha256-6vKCQWSF…` |
+| 　 | npmDepsHash | `sha256-ye1tj1wl…` → `sha256-1tZSrRIe…` |
+
 ## 2026-12-25T15:59:47+09:00
 
 **摘要**：dsh-alpha 0.3.0-rc.4 → 0.3.0-rc.5 — npm `next` 追従、lock 再生成
