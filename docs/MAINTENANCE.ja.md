@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T15:06:46+09:00
+
+**概要**：fix(dsh): 0.4.0 適応の補完と Gemini / GPT プラグイン座標の追従
+
+- シミュレーションブランチで検証済みの適応を移植：news パッケージの `engines.dsh` を緩和、news-skill を `std:timer` へ、nixos-shell テストの fake ctx を `std.timer` へ、`progress-updates` を nixos-mode プリセットに追加して豁免を削除
+- 二つのプラグインを新しい rev へ固定：dsh-gemini-api `b3e6f14`、dsh-gpt-designer `1852e48`（モデルの特色・料金説明；主 session が過時・不適なモデルを折り畳む）
+- 判据：`develop/precheck.sh` 全通過；デプロイ後 `journalctl -u dsh` から news プリセットの 5 行の拒載が消え、sentinel / linghu のみ残る
+
+| コミット | 説明 |
+|----------|------|
+| `74773167` | fix(dsh): シミュレーションブランチで検証済みの 0.4.0 適応を移植（news engines/std:timer、nixos-shell テスト、progress-updates プリセット行） |
+| `b4dfb1a7` | chore(dsh-plugins): dsh-gemini-api と dsh-gpt-designer を更新（モデル説明と折り畳み） |
+| 本エントリ | docs(MAINTENANCE): 0.4.0 適応の補完とプラグイン座標更新を記録 |
+
 ## 2026-12-28T13:29:59+09:00
 
 **概要**：dsh-alpha 0.3.0-rc.5 → 0.4.0-rc.1 — npm `next` に追従し 0.4 ラインへ

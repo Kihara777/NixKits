@@ -3,6 +3,20 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T15:06:46+09:00
+
+**摘要**：fix(dsh): 0.4.0 适配补完与 Gemini / GPT 插件坐标跟进
+
+- 移植模拟分支验证过的适配：news 包 `engines.dsh` 放宽、news-skill 迁 `std:timer`、nixos-shell 测试 fake ctx 迁 `std.timer`、`progress-updates` 补进 nixos-mode 预设并删豁免
+- 两个插件钉新 rev：dsh-gemini-api `b3e6f14`、dsh-gpt-designer `1852e48`（模型特色/花销介绍；主 session 折叠过时 / 不适用模型）
+- 判据：`develop/precheck.sh` 全过；部署后 `journalctl -u dsh` 里 news 预设 5 行拒载消失，只剩 sentinel / linghu
+
+| 提交 | 说明 |
+|------|------|
+| `74773167` | fix(dsh): 移植模拟分支验证过的 0.4.0 适配（news engines/std:timer、nixos-shell 测试、progress-updates 进预设） |
+| `b4dfb1a7` | chore(dsh-plugins): 更新 dsh-gemini-api 与 dsh-gpt-designer（模型介绍与折叠） |
+| 本条目 | docs(MAINTENANCE): 记录 0.4.0 适配补完与插件坐标更新 |
+
 ## 2026-12-28T13:29:59+09:00
 
 **摘要**：dsh-alpha 0.3.0-rc.5 → 0.4.0-rc.1 — 跟 npm `next` 升到 0.4 线

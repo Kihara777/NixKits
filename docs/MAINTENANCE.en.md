@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T15:06:46+09:00
+
+**Summary**: fix(dsh): finish the 0.4.0 adaptation and follow the Gemini / GPT plugin coordinates
+
+- Port the adaptation verified on the simulation branch: relax the news package `engines.dsh`, move news-skill to `std:timer`, move the nixos-shell test fake ctx to `std.timer`, add `progress-updates` to the nixos-mode preset and drop its exemption
+- Pin both plugins to new revs: dsh-gemini-api `b3e6f14`, dsh-gpt-designer `1852e48` (model strengths/cost notes; main session folds outdated / unsuitable models)
+- Criteria: `develop/precheck.sh` passes; after deployment the five news preset refusals disappear from `journalctl -u dsh`, leaving only sentinel / linghu
+
+| Commit | Description |
+|--------|-------------|
+| `74773167` | fix(dsh): port the verified 0.4.0 adaptation from the simulation branch (news engines/std:timer, nixos-shell tests, progress-updates in preset) |
+| `b4dfb1a7` | chore(dsh-plugins): update dsh-gemini-api and dsh-gpt-designer (model notes and folding) |
+| this entry | docs(MAINTENANCE): record the 0.4.0 adaptation completion and plugin coordinate update |
+
 ## 2026-12-28T13:29:59+09:00
 
 **Summary**: dsh-alpha 0.3.0-rc.5 → 0.4.0-rc.1 — follows npm `next` onto the 0.4 line
