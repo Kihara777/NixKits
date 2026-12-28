@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T18:24:38+09:00
+
+**概要**：dsh-api-balance-unstable を 3f61e5b へ追従 — 音声サービス状態で CPU/GPU バックエンドを表示
+
+- `readVoiceBackend` を `journalctl --grep backend: -n 1 --reverse` に変更（旧 `-n 200` は TTS 出力に押し出され null →「正常」のみ表示）；「状態」タブ第一画面に音声サービス状態カードを追加
+- 判据：`nix build` 通過；子リポジトリ 126/126、WCAG 95/0；`precheck.sh` 全通過
+
+| コミット | 説明 |
+|----------|------|
+| `3f61e5b` | fix(voice-status): バックエンド読み取りを journalctl --grep/--reverse に変更；「状態」タブにローカル音声サービス状態を追加 |
+| 本エントリ | docs(MAINTENANCE): dsh-api-balance-unstable の 3f61e5b 追従を記録 |
+
 ## 2026-12-28T18:06:22+09:00
 
 **概要**：dsh-api-balance 0.3.0-rc.4.3 → 0.4.0-rc.1 — 薄ラッパーの座標同期（[子リポジトリのメンテナンスログ](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/MAINTENANCE.en.md#2026-12-28t1757250900)）

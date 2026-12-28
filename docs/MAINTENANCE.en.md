@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T18:24:38+09:00
+
+**Summary**: dsh-api-balance-unstable follows 3f61e5b — voice service status shows the CPU/GPU backend
+
+- `readVoiceBackend` now runs `journalctl --grep backend: -n 1 --reverse` (the old `-n 200` window was pushed out by TTS output → null → only "OK"); the Status tab's first screen shows the voice service status card
+- Criteria: `nix build` passes; child repo 126/126, WCAG 95/0; `precheck.sh` passes
+
+| Commit | Description |
+|--------|-------------|
+| `3f61e5b` | fix(voice-status): read the backend via journalctl --grep/--reverse; show the local voice service status block on the Status tab |
+| this entry | docs(MAINTENANCE): record dsh-api-balance-unstable follow-up to 3f61e5b |
+
 ## 2026-12-28T18:06:22+09:00
 
 **Summary**: dsh-api-balance 0.3.0-rc.4.3 → 0.4.0-rc.1 — thin-wrapper coordinate sync (see the [child maintenance log](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/MAINTENANCE.en.md#2026-12-28t1757250900))

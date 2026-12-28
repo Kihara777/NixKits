@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-28T18:24:38+09:00
+
+**摘要**：dsh-api-balance-unstable 追随 3f61e5b — 音声服務状態 表示 CPU/GPU 後端
+
+- `readVoiceBackend` 改 `journalctl --grep backend: -n 1 --reverse`（舊 `-n 200` 窗口被 TTS 輸出挤出→null→只表示「正常」）；「状態」頁 第一屏 加 音声服務状態 塊
+- 判準：`nix build` 通過；子倉 126/126、WCAG 95/0；`precheck.sh` 全通過
+
+| 提交 | 説明 |
+|------|------|
+| `3f61e5b` | fix(voice-status): 後端読取 改 journalctl --grep/--reverse；「状態」頁 加 本機 音声服務状態 塊 |
+| 本条目 | docs(MAINTENANCE): dsh-api-balance-unstable 追随 3f61e5b 記録 |
+
 ## 2026-12-28T18:06:22+09:00
 
 **摘要**：dsh-api-balance 0.3.0-rc.4.3 → 0.4.0-rc.1 — 薄封装 座標同期（[子倉 維護記録](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/MAINTENANCE.en.md#2026-12-28t1757250900)）
