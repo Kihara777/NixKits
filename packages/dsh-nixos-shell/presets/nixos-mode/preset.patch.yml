@@ -47,6 +47,10 @@
 
                 Load the `editing-cordis-compositions` skill before writing or changing a composition.
 
+          # 上游 standard 预设 0.4.0 新增：在自然节点提示 agent 汇报进度。
+          - id: progress-updates
+            name: '@deepseek-ai/dsh-progress-updates'
+
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:

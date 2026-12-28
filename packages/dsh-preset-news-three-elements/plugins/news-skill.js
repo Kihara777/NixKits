@@ -22,7 +22,8 @@
  * backoff and then keeps the local copy, and a long-lived session re-checks the
  * repository every {@link REFRESH_INTERVAL_MS} without restarting anything.
  *
- * Consumes the host `skills` seam; provides no service, so no realm is needed.
+ * Consumes the host `skills` seam and `std:timer`; provides no service, so no
+ * realm is needed.
  *
  * @module news-skill
  */
@@ -33,7 +34,7 @@ import { fileURLToPath } from "node:url";
 
 export const name = "news-skill";
 
-export const inject = ["skills", "timer"];
+export const inject = ["skills", "std:timer"];
 
 /** Canonical skill id — also the package directory name in the NixKits repository. */
 const SKILL_ID = "news-three-elements";

@@ -23,5 +23,5 @@ DeepSeek Harness 的只读创作模式 Agent 预设（id `news-three-elements`�
 
 ## 注意
 
-- 需要 DSH `^0.3.0-rc.4`（`engines.dsh`）。
+- 需要 DSH `^0.4.0-rc.1 || ^0.3.0-rc.4`（`engines.dsh`）。
 - `preset.patch.yml` 与 `cordis.patch.yml` 的元数据与插件结构由 `develop/check-preset-derivation.py` 核对一致。

@@ -33,7 +33,7 @@ function fakeCtx() {
         throw new Error("fakeCtx: 本用例不该真的 spawn");
       },
     },
-    timer: { timeout: async () => {} },
+    std: { timer: { timeout: async () => {} } },
     systemPrompt: { section: () => {} },
     get: () => undefined,
     toolsMap: tools,
@@ -92,7 +92,7 @@ function switchCtx({ dshHome }) {
     },
     terminate: () => {},
   });
-  ctx.timer.timeout = () => new Promise(() => {});
+  ctx.std.timer.timeout = () => new Promise(() => {});
   return ctx;
 }
 

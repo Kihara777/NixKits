@@ -31,7 +31,7 @@
  * shell tool advertises `sudo` / `justification` parameters and routes
  * `sudo: true` requests to the external root executor over a Unix socket.
  *
- * The plugin consumes only capability seams (`subprocess`, `timer`,
+ * The plugin consumes only capability seams (`subprocess`, `std:timer`,
  * `tools`) and provides no services, so it may sit loose in any
  * composition.  Execution policy (sandbox confinement) is intentionally
  * NOT applied — pair it with the nixkits.dsh module's PATH fix.

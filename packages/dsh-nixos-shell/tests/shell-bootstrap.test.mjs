@@ -47,7 +47,7 @@ function fakeCtx() {
       resolveExecutable: async (n) => n,
     },
     // unref：生产里这个 timer 本来就活到进程结束，但测试里它会把 --test 挂住 120s。
-    timer: { timeout: (ms) => new Promise((r) => { const t = setTimeout(r, ms); t.unref?.(); }) },
+    std: { timer: { timeout: (ms) => new Promise((r) => { const t = setTimeout(r, ms); t.unref?.(); }) } },
     systemPrompt: { section: () => {} },
     get: () => undefined,
     toolsMap: tools,
