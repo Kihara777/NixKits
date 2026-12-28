@@ -3,6 +3,25 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T18:06:22+09:00
+
+**摘要**：dsh-api-balance 0.3.0-rc.4.3 → 0.4.0-rc.1 — 薄封装坐标同步（[子仓日志](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/MAINTENANCE.en.md#2026-12-28t1757250900)）
+
+- 稳定包 `dsh-api-balance.nix`：version/URL/hash 同步 0.4.0-rc.1（hash 来自 registry tarball）
+- 不稳定包 rev → `f19999a`、index 与四语文档同步 0.4.0-rc.1（engines `^0.4.0-rc.1`）
+- 判据：`nix build` 两包通过、`precheck.sh` 全过
+
+| 提交 | 说明 |
+|------|------|
+| `bc5f455f` | chore(dsh-api-balance): bump 0.3.0-rc.4.3 → 0.4.0-rc.1（stable/unstable/index/四语文档；只支持 DSH 0.4 宿主） |
+| 本条目 | docs(MAINTENANCE): 记录 dsh-api-balance 0.4.0-rc.1 |
+
+| 软件名 | 旧版本 | 新版本 |
+|--------|--------|--------|
+| dsh-api-balance | 0.3.0-rc.4.3 | 0.4.0-rc.1 |
+| 　 | hash | `sha256-r02ufuZk…` → `sha256-4a7Gd0nd…` |
+| 　 | npmDepsHash | `sha256-vGCM2HPR…` → `sha256-u1ldTF0u…` |
+
 ## 2026-12-28T15:06:46+09:00
 
 **摘要**：fix(dsh): 0.4.0 适配补完与 Gemini / GPT 插件坐标跟进

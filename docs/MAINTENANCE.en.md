@@ -3,6 +3,25 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T18:06:22+09:00
+
+**Summary**: dsh-api-balance 0.3.0-rc.4.3 → 0.4.0-rc.1 — thin-wrapper coordinate sync (see the [child maintenance log](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/MAINTENANCE.en.md#2026-12-28t1757250900))
+
+- Stable `dsh-api-balance.nix`: version / npm tarball URL / hash synced to 0.4.0-rc.1 (hash from the registry tarball)
+- Unstable rev follows the child repo main (`f19999a`); `site/index.json` and the four-language docs synced to 0.4.0-rc.1 (engines `^0.4.0-rc.1`)
+- Criteria: `nix build .#dsh-api-balance .#dsh-api-balance-unstable` passes; `develop/precheck.sh` passes
+
+| Commit | Description |
+|--------|-------------|
+| `bc5f455f` | chore(dsh-api-balance): bump 0.3.0-rc.4.3 → 0.4.0-rc.1 (stable/unstable/index/docs; DSH 0.4 hosts only) |
+| this entry | docs(MAINTENANCE): record dsh-api-balance 0.4.0-rc.1 |
+
+| Package | Old | New |
+|---------|-----|-----|
+| dsh-api-balance | 0.3.0-rc.4.3 | 0.4.0-rc.1 |
+| 　 | hash | `sha256-r02ufuZk…` → `sha256-4a7Gd0nd…` |
+| 　 | npmDepsHash | `sha256-vGCM2HPR…` → `sha256-u1ldTF0u…` |
+
 ## 2026-12-28T15:06:46+09:00
 
 **Summary**: fix(dsh): finish the 0.4.0 adaptation and follow the Gemini / GPT plugin coordinates

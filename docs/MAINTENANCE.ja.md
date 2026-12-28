@@ -3,6 +3,25 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T18:06:22+09:00
+
+**概要**：dsh-api-balance 0.3.0-rc.4.3 → 0.4.0-rc.1 — 薄ラッパーの座標同期（[子リポジトリのメンテナンスログ](https://github.com/Kihara777/dsh-api-balance/blob/main/docs/MAINTENANCE.en.md#2026-12-28t1757250900)）
+
+- 安定版 `dsh-api-balance.nix`：version / npm tarball URL / hash を 0.4.0-rc.1 に同期（hash は registry tarball 由来）
+- 不安定版の rev は子リポジトリ main へ（`f19999a`）、`site/index.json` と四言語 docs は 0.4.0-rc.1 に同期（engines `^0.4.0-rc.1`）
+- 判据：`nix build .#dsh-api-balance .#dsh-api-balance-unstable` 通過；`develop/precheck.sh` 全通過
+
+| コミット | 説明 |
+|----------|------|
+| `bc5f455f` | chore(dsh-api-balance): 0.3.0-rc.4.3 → 0.4.0-rc.1（stable/unstable/index/四言語 docs；DSH 0.4 ホスト専用） |
+| 本エントリ | docs(MAINTENANCE): dsh-api-balance 0.4.0-rc.1 を記録 |
+
+| ソフト名 | 旧版 | 新版 |
+|----------|------|------|
+| dsh-api-balance | 0.3.0-rc.4.3 | 0.4.0-rc.1 |
+| 　 | hash | `sha256-r02ufuZk…` → `sha256-4a7Gd0nd…` |
+| 　 | npmDepsHash | `sha256-vGCM2HPR…` → `sha256-u1ldTF0u…` |
+
 ## 2026-12-28T15:06:46+09:00
 
 **概要**：fix(dsh): 0.4.0 適応の補完と Gemini / GPT プラグイン座標の追従
