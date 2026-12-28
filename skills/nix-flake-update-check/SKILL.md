@@ -309,6 +309,10 @@ gh api repos/<owner>/<known-repo> --jq .full_name || echo "取数链路异常 �
    （例：掌灯模式的 `lampkeeper-update-guide` 适配层）。
 2. **列出受影响的表面**：本仓/本机用到它的哪些 API、配置键、插件要求、存储格式、
    CLI 参数，逐条对照指引——不要泛泛说「可能有影响」。
+   **也查「上游删/改名的东西」本仓是否还在引用**：包名、插件行、预设 id——它们不会报错，
+   只会在加载时才炸或安静地少一项（2026-12-28 模拟测试里，dsh 0.4.0 删了
+   `delegation` / `workflow-ptc` / `tool-workflow`，本仓预设仍引用，最后是被 precheck 逼出来的，
+   不是第 3.5 步先查到的）。
 3. **用运行读数验证，不是只看构建绿**：更新并重启后，看日志里有没有拒载/跳过/报错
    （`journalctl -u <svc> ...` 里的 `disabling profile plugin ... incompatible`、
    `skipping profile bundle` 等），并跑一次关键入口（`--version`、一次实际调用）。
