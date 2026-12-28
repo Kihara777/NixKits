@@ -53,6 +53,21 @@ let
       ${lib.optionalString cfg.breeze.webUi.enable "--webui"} \
       --voices-dir ${lib.escapeShellArg "${dataDir}/voices"}
   '';
+  # 开机竞态（2026-12-28）：breeze-tts 常与 amdgpu 初始化撞在同一秒
+  # （13:41:02 服务启动，同一秒 `[drm] Initialized amdgpu` 才完成），
+  # Vulkan 枚举不到设备 → 静默回落 `backend: CPU`（日志里连
+  # `ggml_vulkan: Found 1 Vulkan devices` 都没有）。重启服务即恢复。
+  # 启动前等到 `vulkaninfo --summary` 真能列出 GPU0（最多 30 秒），超时也放行。
+  breezeWaitGpu = pkgs.writeShellScript "breeze-tts-wait-gpu" ''
+    for i in $(${pkgs.coreutils}/bin/seq 1 150); do
+      if ${pkgs.vulkan-tools}/bin/vulkaninfo --summary 2>/dev/null | ${pkgs.gnugrep}/bin/grep -q 'GPU0'; then
+        exit 0
+      fi
+      ${pkgs.coreutils}/bin/sleep 0.2
+    done
+    echo "breeze-tts: Vulkan GPU not ready after 30s; starting anyway (may fall back to CPU)" >&2
+    exit 0
+  '';
   # 用量环（dsh-api-balance）的用户配置文件。NixOS 声明式配置实际生成这份
   # 用户目录文件；普通 Linux 用户也可以手写同一份 schema（env 仍兼容且优先）。
   pluginConfig = {
@@ -318,6 +333,8 @@ in
         # ExecStart 走 wrapper：它从状态文件读运行时选中的模型，读不到/无效时
         # 回退声明式 `cfg.breeze.model`。dsh-api-balance 设置里切换模型时写状态
         # 文件并 `systemctl --user restart breeze-tts`。
+        # 开机时 GPU 还没就绪就启动会静默回落 CPU，先等 Vulkan 能列出 GPU。
+        ExecStartPre = "${breezeWaitGpu}";
         ExecStart = "${breezeRunner}";
         Restart = "on-failure";
         RestartSec = "5s";
