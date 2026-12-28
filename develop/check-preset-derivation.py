@@ -220,7 +220,7 @@ def check_news_bundle() -> None:
 #   ② 本机若装着 dsh，核对钉住的快照与**当前安装**是否一致。不一致说明上游又变了，
 #      该重采样。找不到 dsh 就显式跳过——「没量到」不是「没事」，也不该冒充失败。
 
-# dsh 0.3.0-rc.4 的 `dsh-web-app/presets/standard.patch.yml` 里的 id 集
+# dsh 0.4.0-rc.1 的 `dsh-web-app/presets/standard.patch.yml` 里的 id 集
 # （按源文件顺序；`preset-standard` 本身不计）。升级 dsh 后重采样：
 #     UPDATE_UPSTREAM_IDS=1 nix shell nixpkgs#python3 --command \
 #         python3 develop/check-preset-derivation.py
@@ -231,14 +231,12 @@ def check_news_bundle() -> None:
 # 停在旧版而快照按新版写，每次 push 都会判「上游移除」；那是版本回退的正确
 # 反映，不是缺陷——判据没错，采样源错了。
 UPSTREAM_STANDARD_IDS = (
-    "persona", "agent-instructions", "time-context", "tool-bash", "tool-pwsh",
-    "tool-fs", "tool-fs-search", "tool-jobs", "tool-schedule", "skill-filesystem",
-    "tool-skill", "command-goal", "tool-goal", "planning", "plan-mode",
-    "compaction", "compaction-basic", "command-compact", "tool-result-pruner",
-    "delegation", "tool-subagent-control", "tool-subagent", "tool-subagent-fork",
-    "workflow-ptc", "tool-workflow", "tool-ask-user", "tool-todo", "tool-web",
-    "tool-cordis", "present", "tool-document", "tool-plugin-manager",
-    "tool-plugin-market",
+    "persona", "progress-updates", "agent-instructions", "time-context", "tool-bash",
+    "tool-pwsh", "tool-fs", "tool-fs-search", "tool-jobs", "tool-schedule", "skill-filesystem",
+    "tool-skill", "command-goal", "tool-goal", "planning", "plan-mode", "compaction",
+    "compaction-basic", "command-compact", "tool-result-pruner", "tool-subagent-control",
+    "tool-subagent", "tool-subagent-fork", "tool-ask-user", "tool-todo", "tool-web",
+    "tool-cordis", "present", "tool-document", "tool-plugin-manager", "tool-plugin-market",
 )
 
 # 上游有、我们**有意不跟**的行。键是 id，值是理由（必须写清日期与代价判断）。

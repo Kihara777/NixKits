@@ -48,7 +48,7 @@ import { collectPeerResumeTargets, installApplyResumeWatcher, resolveResumeDir, 
 
 export const name = "nixos-shell";
 
-export const inject = ["subprocess", "timer", "tools"];
+export const inject = ["subprocess", "std:timer", "tools"];
 
 const DEFAULT_PATH_ENV =
   "/run/current-system/sw/bin:/run/wrappers/bin:/etc/profiles/per-user/$USER/bin:/nix/var/nix/profiles/default/bin:/usr/local/bin:/usr/bin:/bin";
@@ -359,7 +359,7 @@ export function apply(ctx, config = {}) {
 
     let timedOut = false;
     const deadline = (async () => {
-      await ctx.timer.timeout(timeoutMs);
+      await ctx.std.timer.timeout(timeoutMs);
       timedOut = true;
       handle.terminate();
     })();

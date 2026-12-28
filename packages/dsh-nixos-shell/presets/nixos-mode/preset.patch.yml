@@ -177,17 +177,13 @@
                   headChars: 4096
                   tailChars: 1024
 
-          # ── delegation and workflows ────────────────────────────────────────────────
+          # ── delegation ─────────────────────────────────────────────────────────────
 
           # The `subagents` registry and its spawn/fork backends live in the HOST
           # composition: the registry is a process singleton whose cross-session queries
           # the api-proxy serves to the browser, and a provider name may only be
           # registered once. This preset contributes the delegation TOOLS, which resolve
           # that host registry.
-          #
-          # `workflows` is different — nothing outside an agent reads it — so every row
-          # that reaches it shares one entry-local realm here, and a consumer left
-          # outside would resolve a host registry this preset does not populate.
           #
           # `tool-subagent-report` is host-plane for the same reason as the registry,
           # not because a preset may not want it: it registers a CONTINUABLE SETUP on
@@ -197,8 +193,6 @@
           - id: delegation
             name: cordis:group
             group: true
-            isolate:
-              workflowEngine: true
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'
@@ -237,23 +231,6 @@
                   toolName: subagent_claude_code
                   backgroundMode: one-shot
                   maxDepth: provider-managed
-
-              # 旧名 workflow-worker-thread / @deepseek-ai/dsh-workflow-worker-thread
-              # 在 dsh 0.1.6 已不存在，现名 workflow-ptc（config 逐字相同）。dsh ≤ alpha.1
-              # 静默忽略无法解析的插件行，alpha.2 改为硬失败：预设整个挂不起来。
-              - id: workflow-ptc
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config:
-                  provider: spawn
-
-              - id: tool-workflow
-                name: '@deepseek-ai/dsh-tool-workflow'
-
-              - id: tool-ralph
-                name: '@deepseek-ai/dsh-tool-ralph'
-                config:
-                  subagentProvider: spawn
-                  maxRounds: 64
 
           # ── remaining model-facing rows ─────────────────────────────────────────────
 
