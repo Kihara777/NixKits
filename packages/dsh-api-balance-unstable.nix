@@ -32,7 +32,7 @@ buildNpmPackage (finalAttrs: {
   # Pure JS plugin (lib/index.js + lib/client.js committed); no build script.
   dontNpmBuild = true;
 
-  npmDepsHash = "sha256-/vSoAM5Hu2Jr7oNuw3bu5rt2P2uaFJJwRqkirWdU+CA=";
+  npmDepsHash = "sha256-vGCM2HPRjElD49BpUrTIudGci/yFiherlAMnwqxNPQY=";
 
   meta = {
     description = "用量环 — DeepSeek Harness 的 API 用量余额插件（unstable，从 main 构建）：用量圆环弹出面板显示余额、用量明细、图表与状态，并支持本地 Breeze 语音";
