@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T19:08:13+09:00
+
+**Summary**: dsh-api-balance 0.4.0-rc.1 → 0.4.0-rc.1.1 — voice service status shows the CPU/GPU backend
+
+- Stable `dsh-api-balance.nix`: version / npm tarball URL / hash synced to 0.4.0-rc.1.1 (hash from the registry tarball)
+- Unstable rev → `f8667bd`; `site/index.json` and the four-language docs synced to 0.4.0-rc.1.1
+- Criteria: `nix build` passes for both packages; `precheck.sh` passes
+
+| Package | Old | New |
+|---------|-----|-----|
+| dsh-api-balance | 0.4.0-rc.1 | 0.4.0-rc.1.1 |
+| 　 | hash | `sha256-4a7Gd0nd…` → `sha256-kRT7BODO…` |
+| 　 | npmDepsHash | `sha256-u1ldTF0u…` → `sha256-QwjOR8Y8…` |
+
 ## 2026-12-28T18:39:16+09:00
 
 **Summary**: breeze-tts waits for the Vulkan GPU before starting (fixes the boot race falling back to CPU)

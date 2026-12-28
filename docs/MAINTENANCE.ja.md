@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T19:08:13+09:00
+
+**概要**：dsh-api-balance 0.4.0-rc.1 → 0.4.0-rc.1.1 — 音声サービス状態が CPU/GPU バックエンドを表示
+
+- 安定版 `dsh-api-balance.nix`：version / npm tarball URL / hash を 0.4.0-rc.1.1 に同期（hash は registry tarball 由来）
+- 不安定版 rev → `f8667bd`、`site/index.json` と四言語 docs を 0.4.0-rc.1.1 に同期
+- 判据：`nix build` 両パッケージ通過；`precheck.sh` 全通過
+
+| ソフト名 | 旧版 | 新版 |
+|----------|------|------|
+| dsh-api-balance | 0.4.0-rc.1 | 0.4.0-rc.1.1 |
+| 　 | hash | `sha256-4a7Gd0nd…` → `sha256-kRT7BODO…` |
+| 　 | npmDepsHash | `sha256-u1ldTF0u…` → `sha256-QwjOR8Y8…` |
+
 ## 2026-12-28T18:39:16+09:00
 
 **概要**：breeze-tts が起動前に Vulkan GPU の準備完了を待機（起動競合による CPU フォールバック修正）

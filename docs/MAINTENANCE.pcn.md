@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-28T19:08:13+09:00
+
+**摘要**：dsh-api-balance 0.4.0-rc.1 → 0.4.0-rc.1.1 — 音声服務状態 表示 CPU/GPU 後端
+
+- 安定包 `dsh-api-balance.nix`：version / npm tarball URL / hash 同期 0.4.0-rc.1.1（hash 取 registry tarball）
+- 不安定包 rev → `f8667bd`、`site/index.json` 與 四語 docs 同期 0.4.0-rc.1.1
+- 判準：`nix build` 両包 通過；`precheck.sh` 全通過
+
+| 軟件名 | 舊版本 | 新版本 |
+|--------|--------|--------|
+| dsh-api-balance | 0.4.0-rc.1 | 0.4.0-rc.1.1 |
+| 　 | hash | `sha256-4a7Gd0nd…` → `sha256-kRT7BODO…` |
+| 　 | npmDepsHash | `sha256-u1ldTF0u…` → `sha256-QwjOR8Y8…` |
+
 ## 2026-12-28T18:39:16+09:00
 
 **摘要**：breeze-tts 起動前 待 Vulkan GPU 就緒（修 起動競合 回落 CPU）
