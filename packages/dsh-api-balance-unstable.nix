@@ -12,7 +12,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "dsh-api-balance-unstable";
-  version = "0.3.0-rc.4.3";
+  version = "0.4.0-rc.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -20,8 +20,8 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-api-balance";
-    rev = "6fa2dbff2bfdd62bdbe14349d94fa0845aaa47f5";
-    hash = "sha256-yVXrSg9nt0jmsC4wEGge3L/RtZCBukfOveUD+MsNfFs=";
+    rev = "f19999ae86eaf28a28c2e23db5380d54510721a2";
+    hash = "sha256-bcPKauUBc09bfJs/Qi2RVyHuOUhpjlgaj7Ta4nAkHPs=";
   };
 
   # dsh ecosystem packages declare peers against same-release prereleases;
@@ -32,7 +32,7 @@ buildNpmPackage (finalAttrs: {
   # Pure JS plugin (lib/index.js + lib/client.js committed); no build script.
   dontNpmBuild = true;
 
-  npmDepsHash = "sha256-vGCM2HPRjElD49BpUrTIudGci/yFiherlAMnwqxNPQY=";
+  npmDepsHash = "sha256-u1ldTF0uJpDs/9uWTi6Nb5HWQ8bMf/z0qQ6xN14CNbc=";
 
   meta = {
     description = "用量环 — DeepSeek Harness 的 API 用量余额插件（unstable，从 main 构建）：用量圆环弹出面板显示余额、用量明细、图表与状态，并支持本地 Breeze 语音";
