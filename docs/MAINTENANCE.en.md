@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T18:39:16+09:00
+
+**Summary**: breeze-tts waits for the Vulkan GPU before starting (fixes the boot race falling back to CPU)
+
+- `modules/dsh-voice.nix`: added `ExecStartPre` that starts only once `vulkaninfo --summary` lists `GPU0` (up to 30 s, proceeds anyway on timeout)
+- Root cause: at boot breeze-tts raced amdgpu initialization → Vulkan enumeration failed → silent fall back to CPU
+- Criteria: `develop/precheck.sh` passes (including module-eval)
+
+| Commit | Description |
+|--------|-------------|
+| `a77315b3` | fix(dsh-voice): breeze-tts waits for the Vulkan GPU before starting (ExecStartPre, up to 30 s) |
+| this entry | docs(MAINTENANCE): record the breeze-tts boot-race fix |
+
 ## 2026-12-28T18:24:38+09:00
 
 **Summary**: dsh-api-balance-unstable follows 3f61e5b — voice service status shows the CPU/GPU backend

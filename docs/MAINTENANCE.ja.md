@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T18:39:16+09:00
+
+**概要**：breeze-tts が起動前に Vulkan GPU の準備完了を待機（起動競合による CPU フォールバック修正）
+
+- `modules/dsh-voice.nix` に `ExecStartPre` を追加：`vulkaninfo --summary` が `GPU0` を列挙してから起動（最大 30 秒、タイムアウト時は続行）
+- 原因：起動時に breeze-tts が amdgpu の初期化と競合 → Vulkan 列挙失敗 → 静かに CPU へフォールバック
+- 判据：`develop/precheck.sh` 全通過（module-eval 含む）
+
+| コミット | 説明 |
+|----------|------|
+| `a77315b3` | fix(dsh-voice): breeze-tts 起動前に Vulkan GPU の準備完了を待機（ExecStartPre 最大 30 秒） |
+| 本エントリ | docs(MAINTENANCE): breeze-tts の起動競合修正を記録 |
+
 ## 2026-12-28T18:24:38+09:00
 
 **概要**：dsh-api-balance-unstable を 3f61e5b へ追従 — 音声サービス状態で CPU/GPU バックエンドを表示

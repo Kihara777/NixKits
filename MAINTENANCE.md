@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-28T18:39:16+09:00
+
+**摘要**：breeze-tts 启动前等 Vulkan GPU 就绪（修开机竞态回落 CPU）
+
+- `modules/dsh-voice.nix` 加 `ExecStartPre`：`vulkaninfo --summary` 列出 `GPU0` 才启动（最多 30 秒，超时放行）
+- 根因：开机时 breeze-tts 与 amdgpu 初始化撞车 → Vulkan 枚举失败 → 静默回落 CPU
+- 判据：`develop/precheck.sh` 全过（含 module-eval）
+
+| 提交 | 说明 |
+|------|------|
+| `a77315b3` | fix(dsh-voice): breeze-tts 启动前等 Vulkan GPU 就绪（ExecStartPre 最多 30 秒） |
+| 本条目 | docs(MAINTENANCE): 记录 breeze-tts 开机竞态修复 |
+
 ## 2026-12-28T18:24:38+09:00
 
 **摘要**：dsh-api-balance-unstable 跟到 3f61e5b — 语音服务状态显示 CPU/GPU 后端
