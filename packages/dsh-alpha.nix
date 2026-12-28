@@ -1,4 +1,10 @@
-# dsh-alpha — 0.3.x 线的最新预发布通道
+# dsh-alpha — 最新预发布通道（追 npm next）
+#
+# ── 2026-12-28 复核：next 0.3.0-rc.5 → 0.4.0-rc.1 ────────────────────────
+# dist-tags：{ "alpha": "0.4.0-alpha.3", "next": "0.4.0-rc.1", "latest": "0.4.0-rc.1" }。
+# 本通道跟 next 升到 0.4.0-rc.1（alpha 线 0.4.0-alpha.3 未追）。
+# vendored lock 按 2026-12-28 tarball 重新生成；npmDepsHash 从 fakeHash 构建的 got 回填；
+# 插件清单（--dump-default-config）259 条（203.0-rc.5 为 232 条）——alpha 独有 66、stable 独有 9。
 #
 # Thin wrapper around the stable dsh.nix with version + hash + channel overrides.
 #
@@ -30,9 +36,9 @@
 # dsh-nixos-shell-stable 钉住的 commit（稳定通道的预设内容冻结）。
 { callPackage, lib, allowLanSettings ? false }:
 callPackage ./dsh.nix {
-  version = "0.3.0-rc.5";
-  hash = "sha256-3a4JPLRBcUCS6MMmk3ceFtuq/fSnNtnGO+I4k3GyR9c=";
-  npmDepsHash = "sha256-ye1tj1wlK+phvhEvYNq/PNKTjgU3u+iH5B2k94pxUGM=";
+  version = "0.4.0-rc.1";
+  hash = "sha256-6vKCQWSFCb860oSUG/qASHYDzID2VGZPMXqMPRHq1s4=";
+  npmDepsHash = "sha256-1tZSrRIexrJpq65wwik1NQ/Hb4haj+NqCNMHX5Ur6hk=";
   # 与 stable 版本不同 ⇒ 不同 tarball ⇒ 独立的 vendored lock。生成方式（AGENTS.md
   # 的 npm 流程）：tarball 的 package.json 经 dsh.nix postPatch **同一段** awk 去掉
   # devDependencies，再 `npm install --package-lock-only`（**不加** --legacy-peer-deps，
