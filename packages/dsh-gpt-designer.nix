@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Kihara777";
     repo = "dsh-gpt-designer";
     rev = "50801d5f8e8c9a5a498efd6f612a17bc90d65793";
-    hash = "sha256-OF6GCKOBeO3aPjB++eZMIY0Bwb6vEJ7yw5VhP/ZuM5s=";
+    hash = "sha256-hpMPqVNHPQG4TdQxNUphvHtzypzZFYFxODR0x3a/Uug=";
   };
 
   dontBuild = true;
