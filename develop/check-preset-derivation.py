@@ -241,6 +241,12 @@ UPSTREAM_STANDARD_IDS = (
 
 # 上游有、我们**有意不跟**的行。键是 id，值是理由（必须写清日期与代价判断）。
 UPSTREAM_SKIP = {
+    "progress-updates": (
+        "dsh 0.4.0-rc.1 新增的 \`@deepseek-ai/dsh-progress-updates\`（上游 standard 预设 persona 之后）。"
+        "NixKits 的同一预设也服务 stable 通道（dsh 0.2.2-rc.5 的插件清单里没有它）——"
+        "补进预设会让 stable 的行解析/挂载失败；等 stable 升级或按通道分叉时再补。"
+        "（2026-12-28，随 0.4.0-rc.1 升级登记）"
+    ),
     # 豁免表不许有墓碑（上游没有 = 红）。11-24 回退到 0.2.2-alpha.3 时这两项不在
     # 上游，键被摘掉过；11-25 升回 0.2.3-alpha.2 后又回来，按原样恢复。
     "tool-cordis": (
