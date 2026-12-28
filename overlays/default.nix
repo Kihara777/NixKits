@@ -35,6 +35,8 @@ final: prev: {
   dsh-api-balance      = final.callPackage ../packages/dsh-api-balance.nix { };
   dsh-api-balance-unstable = final.callPackage ../packages/dsh-api-balance-unstable.nix { };
   dsh-gemini-api       = final.callPackage ../packages/dsh-gemini-api.nix { };
+  dsh-gpt-designer     = final.callPackage ../packages/dsh-gpt-designer.nix { };
+  dsh-fox-carrot       = final.callPackage ../packages/dsh-fox-carrot.nix { };
   dsh-ajar-plugin     = final.callPackage ../packages/dsh-ajar-plugin.nix { };
   dsh-webauthn-host    = final.callPackage ../packages/dsh-webauthn-host.nix { };
   # dsh-go 的 Host 侧插件（2026-11-27）。放在 overlay 里，
