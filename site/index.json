@@ -28,6 +28,18 @@
           "zh": "Agent 预设",
           "ja": "Agent プリセット"
         }
+      },
+      "design": {
+        "title": {
+          "en": "Design",
+          "zh": "设计"
+        }
+      },
+      "goal": {
+        "title": {
+          "en": "Goal",
+          "zh": "目标"
+        }
       }
     }
   },
@@ -114,7 +126,7 @@
         "en": "Delegates multimodal tasks to Google Gemini / AI Studio after user approval — direct API tools plus a Gemini subagent delegation tool.",
         "zh": "经用户同意后把多模态任务交给 Google Gemini / AI Studio——直接 API 工具加 Gemini 子代理委派工具。"
       },
-      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-gemini-api/a8e46e51a5e4f3313d022feef5c3439a2cd1c0a9/icon.svg",
+      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-gemini-api/e6f81d866be51b8c23c88804b54f84aa2ea0fd58/icon.svg",
       "author": "Kihara777",
       "homepage": "https://github.com/Kihara777/dsh-gemini-api#readme",
       "repository": {
@@ -130,7 +142,71 @@
           "source": {
             "type": "git",
             "url": "https://github.com/Kihara777/dsh-gemini-api",
-            "commit": "a8e46e51a5e4f3313d022feef5c3439a2cd1c0a9"
+            "commit": "e6f81d866be51b8c23c88804b54f84aa2ea0fd58"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@kihara777/dsh-gpt-designer",
+      "title": {
+        "en": "GPT Designer",
+        "zh": "GPT 设计师",
+        "ja": "GPT デザイナー"
+      },
+      "description": {
+        "en": "UI/UX design via OpenAI GPT (direct tool + subagent delegation) after user approval; two-step consent and live model list.",
+        "zh": "经用户同意后通过 OpenAI GPT 做 UI/UX 设计（直连工具 + 子代理委派）——两段确认与实时模型列表。"
+      },
+      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-gpt-designer/7c181f4bd47741ddc9ebd530b98f5df5c80c2930/icon.svg",
+      "author": "Kihara777",
+      "homepage": "https://github.com/Kihara777/dsh-gpt-designer#readme",
+      "repository": {
+        "url": "https://github.com/Kihara777/dsh-gpt-designer"
+      },
+      "metadata": {
+        "category": "design"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798429443,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Kihara777/dsh-gpt-designer",
+            "commit": "7c181f4bd47741ddc9ebd530b98f5df5c80c2930"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@kihara777/dsh-fox-carrot",
+      "title": {
+        "en": "Fox Carrot",
+        "zh": "狐萝卜",
+        "ja": "狐のニンジン"
+      },
+      "description": {
+        "en": "Hang a goal with an interactive max-rounds question; DSH goal rounds auto-continue until done or capped.",
+        "zh": "把目标挂上并交互式设最大轮数，由 DSH goal 轮驱每轮自动继续——不用一遍遍发「下一步」。"
+      },
+      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-fox-carrot/7fae8e7a1ce611109dd609fbfcf7f7e7691624b7/icon.svg",
+      "author": "Kihara777",
+      "homepage": "https://github.com/Kihara777/dsh-fox-carrot#readme",
+      "repository": {
+        "url": "https://github.com/Kihara777/dsh-fox-carrot"
+      },
+      "metadata": {
+        "category": "goal"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798429443,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Kihara777/dsh-fox-carrot",
+            "commit": "7fae8e7a1ce611109dd609fbfcf7f7e7691624b7"
           }
         }
       ]
