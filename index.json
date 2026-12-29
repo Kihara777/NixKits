@@ -40,6 +40,13 @@
           "en": "Goal",
           "zh": "目标"
         }
+      },
+      "device": {
+        "title": {
+          "en": "Device",
+          "zh": "设备",
+          "ja": "デバイス"
+        }
       }
     }
   },
@@ -207,6 +214,43 @@
             "type": "git",
             "url": "https://github.com/Kihara777/dsh-fox-carrot",
             "commit": "7fae8e7a1ce611109dd609fbfcf7f7e7691624b7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@kihara777/dsh-linghu",
+      "title": {
+        "en": "Linghu (Linglong Host control)",
+        "zh": "玲狐（玲珑主机控制）",
+        "ja": "玲狐（Linglong Host 制御）"
+      },
+      "description": {
+        "en": "Control a Linglong Host: info/config/test tools aligned one-to-one with the linghu-qt pages (sensors, power modes, TDP, fan, iGPU, virtual display, hotspot, keyboard mode, Fn events, calibration and GPU verification), the Ms. Linghu local assistant, Linglong detection with remote connections (local socket / TCP / SSH tunnel), and a bundled skill.",
+        "zh": "控制口袋玲珑（Linglong Host）：与 linghu-qt 页面一一对应的信息/配置/测试三类工具（传感器、性能模式、TDP、风扇、核显、虚拟显示器、热点、键盘模式、Fn 事件、校准与 GPU 验证）、玲狐小姐本地助手、玲珑检测与远程连接（本机 socket / TCP / SSH 隧道），并内嵌使用技能。",
+        "ja": "Linglong Host を制御する DSH プラグイン：linghu-qt の各ページに対応した情報・設定・テストの 3 種ツール（センサー、電源モード、TDP、ファン、iGPU、仮想ディスプレイ、Wi-Fi ホットスポット、キーボードモード、Fn イベント、キャリブレーション、GPU 検証）、ローカルアシスタント「玲狐お嬢様」、Linglong 検出とリモート接続（ローカル socket / TCP / SSH トンネル）、内蔵スキル。"
+      },
+      "icon": "https://raw.githubusercontent.com/Kihara777/msfox-linghu/c6de1a81b34c5d1c3372aea5b6b4540f55cd15e0/dsh-plugin/icon.svg",
+      "author": "狐莉和小爪",
+      "homepage": "https://github.com/Kihara777/msfox-linghu#readme",
+      "repository": {
+        "url": "https://github.com/Kihara777/msfox-linghu"
+      },
+      "metadata": {
+        "category": "device"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798522696,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Kihara777/msfox-linghu",
+            "commit": "c6de1a81b34c5d1c3372aea5b6b4540f55cd15e0",
+            "path": "dsh-plugin"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1 || ^0.3.0-rc.5"
           }
         }
       ]
