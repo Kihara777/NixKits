@@ -114,6 +114,7 @@ nix registry add nixkits github:Kihara777/NixKits
 | write-project-docs | 按 NixKits 风格为任意项目编写多语言文档系统 | [docs/zh/skills/write-project-docs.md](docs/zh/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | 设计 NixOS specialisation 分面并在统一内存设备上调优 llama.cpp | [docs/zh/skills/nixos-specialisation-tuning.md](docs/zh/skills/nixos-specialisation-tuning.md) |
 | nixos-garbage-cleanup | NixOS 垃圾清理：默认关键词交互式盘点/多选/确认/详尽报告；默认关键词前加「模拟/只读/测试」或 `dey-run` 走只读预演 | [docs/zh/skills/nixos-garbage-cleanup.md](docs/zh/skills/nixos-garbage-cleanup.md) |
+| llama-cpp-performance-tuning | llama.cpp 本地推理性能调优：prefill/decode/并发三瓶颈、参数实测、MTP 甜点、带宽账与并发吞吐 | [docs/zh/skills/llama-cpp-performance-tuning.md](docs/zh/skills/llama-cpp-performance-tuning.md) |
 
 ## 已废弃
 

@@ -112,6 +112,7 @@ AI 符号化代理向：
 | write-project-docs | 任意計画 NixKits 式多言語文書作成 | [docs/pcn/skills/write-project-docs.md](pcn/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | NixOS specialisation 面設計、統一記憶域機器 llama.cpp 最適化 | [docs/pcn/skills/nixos-specialisation-tuning.md](pcn/skills/nixos-specialisation-tuning.md) |
 | nixos-garbage-cleanup | NixOS 磁盘整理：既定关键词 交互式棚卸・多選・確認・詳細報告；既定关键词前 模拟/只读/测试 或 `dey-run` 只読取予演 | [docs/pcn/skills/nixos-garbage-cleanup.md](pcn/skills/nixos-garbage-cleanup.md) |
+| llama-cpp-performance-tuning | llama.cpp 本地推論 性能調整：prefill/decode/並発 三隘路、実測 調整項目地図、MTP 甘点、帯域計算、並発呑吐 | [docs/pcn/skills/llama-cpp-performance-tuning.md](pcn/skills/llama-cpp-performance-tuning.md) |
 
 ## 已廃棄
 

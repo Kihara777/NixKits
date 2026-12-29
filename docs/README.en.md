@@ -112,6 +112,7 @@ For AI coding assistants:
 | write-project-docs | Write multilingual documentation for any project in NixKits style | [docs/en/skills/write-project-docs.md](en/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | Design NixOS specialisation faces and tune llama.cpp on unified-memory devices | [docs/en/skills/nixos-specialisation-tuning.md](en/skills/nixos-specialisation-tuning.md) |
 | nixos-garbage-cleanup | NixOS disk cleanup: default keywords run interactive survey/multi-select/confirm/detailed report; prefixing a default keyword with 模拟/只读/测试 or using `dey-run` runs a read-only preview | [docs/en/skills/nixos-garbage-cleanup.md](en/skills/nixos-garbage-cleanup.md) |
+| llama-cpp-performance-tuning | Tuning llama.cpp local inference: prefill/decode/concurrency bottlenecks, measured parameter map, MTP sweet spot, bandwidth accounting, concurrent throughput | [docs/en/skills/llama-cpp-performance-tuning.md](en/skills/llama-cpp-performance-tuning.md) |
 
 ## Deprecated
 

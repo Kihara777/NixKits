@@ -112,6 +112,7 @@ AI コーディングアシスタント向け：
 | write-project-docs | 任意のプロジェクトに NixKits スタイルの多言語ドキュメントを作成 | [docs/ja/skills/write-project-docs.md](ja/skills/write-project-docs.md) |
 | nixos-specialisation-tuning | NixOS の specialisation 面を設計し、ユニファイドメモリ機器で llama.cpp を最適化 | [docs/ja/skills/nixos-specialisation-tuning.md](ja/skills/nixos-specialisation-tuning.md) |
 | nixos-garbage-cleanup | NixOS ディスク整理：既定キーワードは対話的棚卸し・多選・確認・詳細レポート、既定キーワード前に 模拟/只读/测试 を付けるか `dey-run` で読取専用予演 | [docs/ja/skills/nixos-garbage-cleanup.md](ja/skills/nixos-garbage-cleanup.md) |
+| llama-cpp-performance-tuning | llama.cpp ローカル推論の性能調整：prefill/decode/並発の三隘路、実測パラメータ地図、MTP 甘点、帯域計算、並発吞吐 | [docs/ja/skills/llama-cpp-performance-tuning.md](ja/skills/llama-cpp-performance-tuning.md) |
 
 ## 廃止済み
 
