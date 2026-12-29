@@ -18,8 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "msfox-linghu";
-    rev = "6050e571f336fbe1158b4c9bb321400a133e92c2";
-    hash = "sha256-vrm9kJoTVP/IHKrWYJ+FsHozA+u23unXMAAF8qJdBXg=";
+    rev = "3174260219a340b32869bb86d524845d6cd1451d";
+    hash = "sha256-0IZ6qT9tMr+y1HiVPrIstAwkxWnmsL12OEOPb++whQ0=";
   };
 
   dontBuild = true;
