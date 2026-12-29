@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T09:32:32+09:00
+
+**Summary**: dsh-api-balance-unstable follows ebe9cf0 — turn-jumper bottom anchor uses the composer seat
+
+- The buttons no longer overlap the timeline task dock (`.timeline-dock`) or other dock cards: the anchor is the top of `[data-composer-seat]` (old goal-bar/queue-dock selectors kept as fallback)
+- Criteria: `nix build .#dsh-api-balance-unstable` passes; child repo 126/126, WCAG 95/0; `precheck.sh` passes
+
+| Commit | Description |
+|--------|-------------|
+| `ebe9cf0` | fix(turn-jumper): bottom anchor uses the [data-composer-seat] top (covers the timeline task dock and all dock cards) |
+| this entry | docs(MAINTENANCE): dsh-api-balance-unstable follows ebe9cf0 |
+
 ## 2026-12-28T19:08:13+09:00
 
 **Summary**: dsh-api-balance 0.4.0-rc.1 → 0.4.0-rc.1.1 — voice service status shows the CPU/GPU backend

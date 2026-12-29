@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-29T09:32:32+09:00
+
+**摘要**：dsh-api-balance-unstable 追随 ebe9cf0 — turn-jumper 底部 錨点 改 composer seat
+
+- 按钮 不再 叠 在 時間線 任務樹（`.timeline-dock`）等 dock 札 上：錨点 用 `[data-composer-seat]` 上沿（舊 goal-bar/queue-dock 留 兼容）
+- 判準：`nix build .#dsh-api-balance-unstable` 通過；子倉 126/126、WCAG 95/0；`precheck.sh` 全通過
+
+| 提交 | 説明 |
+|------|------|
+| `ebe9cf0` | fix(turn-jumper): 底部 錨点 改 [data-composer-seat] 上沿（覆蓋 時間線 任務樹 等 全 dock 札） |
+| 本条目 | docs(MAINTENANCE): dsh-api-balance-unstable 追随 ebe9cf0 |
+
 ## 2026-12-28T19:08:13+09:00
 
 **摘要**：dsh-api-balance 0.4.0-rc.1 → 0.4.0-rc.1.1 — 音声服務状態 表示 CPU/GPU 後端
@@ -4868,7 +4880,7 @@
 - 検証：配備後特徴 grep（TopupModal/speechOn/announceHunger）確認生效
 | 提交 | 説明 |
 |------|------|
-| `eeffc49` | feat(dsh-api-balance): 充值卡片弾窓代替 iframe + 残高不足語音提醒 |
+| `eeffc49` | feat(dsh-api-balance): 充值札片弾窓代替 iframe + 残高不足語音提醒 |
 
 ## 2026-08-26T11:44:45+09:00
 

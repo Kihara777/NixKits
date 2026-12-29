@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T09:32:32+09:00
+
+**概要**：dsh-api-balance-unstable を ebe9cf0 へ追従 — turn-jumper の下部アンカーを composer seat に変更
+
+- ボタンがタイムラインのタスクドック（`.timeline-dock`）等の dock カードに重ならなくなる：アンカーは `[data-composer-seat]` の上端（旧 goal-bar/queue-dock は互換で残す）
+- 判据：`nix build .#dsh-api-balance-unstable` 通過；子リポジトリ 126/126、WCAG 95/0；`precheck.sh` 全通過
+
+| コミット | 説明 |
+|----------|------|
+| `ebe9cf0` | fix(turn-jumper): 下部アンカーを [data-composer-seat] の上端に変更（タイムラインのタスクドック等すべての dock カードをカバー） |
+| 本エントリ | docs(MAINTENANCE): dsh-api-balance-unstable の ebe9cf0 追従 |
+
 ## 2026-12-28T19:08:13+09:00
 
 **概要**：dsh-api-balance 0.4.0-rc.1 → 0.4.0-rc.1.1 — 音声サービス状態が CPU/GPU バックエンドを表示
