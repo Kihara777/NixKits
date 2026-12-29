@@ -3,6 +3,19 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T14:38:47+09:00
+
+**摘要**：feat(dsh): dsh-linghu 插件薄封装包 + NixKits 插件索引条目
+
+- `packages/dsh-linghu.nix`：fetchFromGitHub 薄封装（`Kihara777/msfox-linghu` @ `c6de1a8`，`dsh-plugin/` 子目录）；产物自检含内嵌技能与文档
+- `site/index.json`：新增 `device` 类别与 `@kihara777/dsh-linghu`（git 源，`path=dsh-plugin`）
+- CI：`build-dsh-linghu-{x86_64,aarch64}.yml`；README 四语插件表与索引说明补 dsh-linghu
+- 判据：`nix build .#dsh-linghu` 通过（含 installCheck）
+
+| 提交 | 说明 |
+|------|------|
+| `84401b2` | feat(dsh): dsh-linghu 插件薄封装包 + NixKits 插件索引条目 + CI |
+
 ## 2026-12-29T13:50:31+09:00
 
 **摘要**：docs(skill): llama-cpp-performance-tuning 补 780M 设备实测

@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T14:38:47+09:00
+
+**Summary**: feat(dsh): thin wrapper package for dsh-linghu + NixKits plugin index entry
+
+- `packages/dsh-linghu.nix`: fetchFromGitHub thin wrapper (`Kihara777/msfox-linghu` @ `c6de1a8`, `dsh-plugin/` subdirectory); the install check verifies the bundled skill and docs
+- `site/index.json`: new `device` category and `@kihara777/dsh-linghu` (git source, `path=dsh-plugin`)
+- CI: `build-dsh-linghu-{x86_64,aarch64}.yml`; plugin table and index note in all four READMEs
+- Evidence: `nix build .#dsh-linghu` passes (including installCheck)
+
+| Commit | Description |
+|--------|-------------|
+| `84401b2` | feat(dsh): dsh-linghu 插件薄封装包 + NixKits 插件索引条目 + CI |
+
 ## 2026-12-29T13:50:31+09:00
 
 **Summary**: docs(skill): llama-cpp-performance-tuning adds 780M device measurements

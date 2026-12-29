@@ -3,6 +3,19 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T14:38:47+09:00
+
+**概要**：feat(dsh): dsh-linghu プラグイン薄ラッパー包 + NixKits プラグイン索引項目
+
+- `packages/dsh-linghu.nix`：fetchFromGitHub 薄ラッパー（`Kihara777/msfox-linghu` @ `c6de1a8`、`dsh-plugin/` サブディレクトリ）；installCheck で内蔵技能と文書を確認
+- `site/index.json`：`device` カテゴリと `@kihara777/dsh-linghu`（git 源、`path=dsh-plugin`）を追加
+- CI：`build-dsh-linghu-{x86_64,aarch64}.yml`；四語 README のプラグイン表と索引注記に dsh-linghu を追加
+- 判定：`nix build .#dsh-linghu` 成功（installCheck 含む）
+
+| コミット | 説明 |
+|------|------|
+| `84401b2` | feat(dsh): dsh-linghu 插件薄封装包 + NixKits 插件索引条目 + CI |
+
 ## 2026-12-29T13:50:31+09:00
 
 **概要**：docs(skill): llama-cpp-performance-tuning に 780M 装置実測を追記
