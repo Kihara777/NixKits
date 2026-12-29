@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T13:29:46+09:00
+
+**Summary**: feat(skill): add llama-cpp-performance-tuning (llama.cpp performance tuning)
+
+- Three bottlenecks (prefill / decode / concurrency) and measurement discipline
+- MTP speculation sweet spot (n=3), draft KV quantization (48→50.4 t/s), bandwidth accounting and concurrency scaling
+- The skill tree auto-registers into fuli mode; README and four-language skill docs synced
+
+| Commit | Description |
+|------|------|
+| `0a62f7e2` | feat(skill): add llama-cpp-performance-tuning（llama.cpp 性能调优） |
+
 ## 2026-12-29T09:32:32+09:00
 
 **Summary**: dsh-api-balance-unstable follows ebe9cf0 — turn-jumper bottom anchor uses the composer seat

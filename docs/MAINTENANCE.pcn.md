@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-29T13:29:46+09:00
+
+**摘要**：feat(skill): llama-cpp-performance-tuning（llama.cpp 性能調整）追加
+
+- 三隘路（prefill / decode / 並発）與 測定規律
+- MTP 投機甘点（n=3）、draft KV 量化（48→50.4 t/s）、帯域計算 與 並発 scaling
+- 技能樹 自動登録 狐莉模式 入、README 與 四語技能文書 同期
+
+| 提交 | 説明 |
+|------|------|
+| `0a62f7e2` | feat(skill): add llama-cpp-performance-tuning（llama.cpp 性能调优） |
+
 ## 2026-12-29T09:32:32+09:00
 
 **摘要**：dsh-api-balance-unstable 追随 ebe9cf0 — turn-jumper 底部 錨点 改 composer seat
