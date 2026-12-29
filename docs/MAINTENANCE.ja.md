@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T13:50:31+09:00
+
+**概要**：docs(skill): llama-cpp-performance-tuning に 780M 装置実測を追記
+
+- 玲瓏装置（780M / 8840U）実測：batch/ubatch、threads、KV 種別いずれも安定した利得なし、既定 preset が既に最適近傍
+- 熱 / 隣接負荷の交絡を記録：同一設定で tg 15→12 t/s（−17%）
+
+| コミット | 説明 |
+|------|------|
+| `e8982c3` | docs(skill): llama-cpp-performance-tuning 补 780M 设备实测与热/负载混淆 |
+
 ## 2026-12-29T13:29:46+09:00
 
 **概要**：feat(skill): llama-cpp-performance-tuning（llama.cpp 性能調整）追加
@@ -13,7 +24,7 @@
 
 | コミット | 説明 |
 |------|------|
-| `0a62f7e2` | feat(skill): add llama-cpp-performance-tuning（llama.cpp 性能调优） |
+| `0a62f7e` | feat(skill): add llama-cpp-performance-tuning（llama.cpp 性能调优） |
 
 ## 2026-12-29T09:32:32+09:00
 

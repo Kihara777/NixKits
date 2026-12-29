@@ -3,6 +3,17 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T13:50:31+09:00
+
+**Summary**: docs(skill): llama-cpp-performance-tuning adds 780M device measurements
+
+- Linglong device (780M / 8840U) measurements: no stable gain from batch/ubatch, threads, or KV type; default preset is already near-optimal
+- Documents the thermal / neighbour-load confound: same config tg 15→12 t/s (−17%)
+
+| Commit | Description |
+|--------|-------------|
+| `e8982c3` | docs(skill): llama-cpp-performance-tuning 补 780M 设备实测与热/负载混淆 |
+
 ## 2026-12-29T13:29:46+09:00
 
 **Summary**: feat(skill): add llama-cpp-performance-tuning (llama.cpp performance tuning)
@@ -13,7 +24,7 @@
 
 | Commit | Description |
 |------|------|
-| `0a62f7e2` | feat(skill): add llama-cpp-performance-tuning（llama.cpp 性能调优） |
+| `0a62f7e` | feat(skill): add llama-cpp-performance-tuning（llama.cpp 性能调优） |
 
 ## 2026-12-29T09:32:32+09:00
 
