@@ -87,6 +87,7 @@
       dsh-gemini-api       = pkgs.callPackage ./packages/dsh-gemini-api.nix { };
       dsh-gpt-designer     = pkgs.callPackage ./packages/dsh-gpt-designer.nix { };
       dsh-fox-carrot       = pkgs.callPackage ./packages/dsh-fox-carrot.nix { };
+      dsh-linghu           = pkgs.callPackage ./packages/dsh-linghu.nix { };
       dsh-ajar-plugin     = pkgs.callPackage ./packages/dsh-ajar-plugin.nix { };
       dsh-webauthn-host    = pkgs.callPackage ./packages/dsh-webauthn-host.nix { };
       # 独立分发的 Agent 预设包（新闻三要素模式）：只装预设数据，模块把它
