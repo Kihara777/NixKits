@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T14:52:39+09:00
+
+**Summary**: dsh-linghu follows 3174260 — plugin LOGO switched to the Linghu wordmark
+
+- Wrapper pin (rev/hash) updated to `3174260`; `site/index.json` icon and source.commit synced
+- Criteria: `nix build .#dsh-linghu` passes; `precheck.sh` passes
+
+| Commit | Description |
+|--------|-------------|
+| `3174260` | dsh-plugin: LOGO switched to the Linghu wordmark (`assets/logo/linghu-mark.svg`, transparent background) |
+| this entry | docs(MAINTENANCE): dsh-linghu follows 3174260 (LOGO) |
+
 ## 2026-12-29T14:48:25+09:00
 
 **Summary**: dsh-linghu follows `6050e57` — model manager tools added

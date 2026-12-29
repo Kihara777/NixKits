@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T14:52:39+09:00
+
+**概要**：dsh-linghu を `3174260` へ追従 — プラグイン LOGO を玲狐の単字標に変更
+
+- ラッパーの pin（rev/hash）を `3174260` に更新；`site/index.json` の icon と source.commit を同期
+- 判据：`nix build .#dsh-linghu` 通過；`precheck.sh` 全通過
+
+| コミット | 説明 |
+|----------|------|
+| `3174260` | dsh-plugin: LOGO を玲狐の単字標に変更（`assets/logo/linghu-mark.svg`、透明背景） |
+| 本エントリ | docs(MAINTENANCE): dsh-linghu を 3174260 へ追従（LOGO） |
+
 ## 2026-12-29T14:48:25+09:00
 
 **概要**：dsh-linghu を `6050e57` に追従 — モデル管理ツールを追加

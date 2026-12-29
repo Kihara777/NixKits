@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-29T14:52:39+09:00
+
+**摘要**：dsh-linghu 追従 `3174260` — 插件 LOGO 改 玲狐 単字標
+
+- `packages/dsh-linghu.nix` rev/hash → `3174260`；`site/index.json` icon 与 source.commit 同期
+- 判準：`nix build .#dsh-linghu` 通過；`precheck.sh` 全通過
+
+| 提交 | 説明 |
+|------|------|
+| `3174260` | dsh-plugin: LOGO 改 玲狐 単字標（`assets/logo/linghu-mark.svg`，透明底） |
+| 本条目 | docs(MAINTENANCE): dsh-linghu 追従 3174260（LOGO） |
+
 ## 2026-12-29T14:48:25+09:00
 
 **摘要**：dsh-linghu `6050e57` 追従 — 模型管理 tool 追加
