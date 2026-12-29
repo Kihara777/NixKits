@@ -3,6 +3,18 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T14:48:25+09:00
+
+**摘要**：dsh-linghu 跟到 `6050e57` — 补模型管理工具
+
+- `linghu_assistant` 新增 `official_models` / `download` / `download_status`（对应 qt「模型管理」对话框：官方清单、断点续传下载、进度）
+- 薄封装 pin 更新到 `6050e571f336fbe1158b4c9bb321400a133e92c2`，索引条目同步
+- 判据：`nix build .#dsh-linghu` 通过（installCheck）
+
+| 提交 | 说明 |
+|------|------|
+| `02a1dcba` | chore(dsh): dsh-linghu 跟到 6050e57 — 补模型管理工具 |
+
 ## 2026-12-29T14:38:47+09:00
 
 **摘要**：feat(dsh): dsh-linghu 插件薄封装包 + NixKits 插件索引条目

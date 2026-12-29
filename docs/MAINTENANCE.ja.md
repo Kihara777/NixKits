@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T14:48:25+09:00
+
+**概要**：dsh-linghu を `6050e57` に追従 — モデル管理ツールを追加
+
+- `linghu_assistant` に `official_models` / `download` / `download_status` を追加（linghu-qt の「模型管理」ダイアログに対応：公式一覧、レジューム可能なダウンロード、進捗）
+- ラッパーの pin を `6050e571f336fbe1158b4c9bb321400a133e92c2` に更新し、索引項目も同期
+- 判定：`nix build .#dsh-linghu` 成功（installCheck）
+
+| コミット | 説明 |
+|------|------|
+| `02a1dcba` | chore(dsh): dsh-linghu 跟到 6050e57 — 补模型管理工具 |
+
 ## 2026-12-29T14:38:47+09:00
 
 **概要**：feat(dsh): dsh-linghu プラグイン薄ラッパー包 + NixKits プラグイン索引項目

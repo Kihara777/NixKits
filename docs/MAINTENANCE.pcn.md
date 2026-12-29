@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-29T14:48:25+09:00
+
+**摘要**：dsh-linghu `6050e57` 追従 — 模型管理 tool 追加
+
+- `linghu_assistant` `official_models` / `download` / `download_status` 追加（linghu-qt「模型管理」dialog 対応：公式 list、断点續伝 download、進捗）
+- wrapper pin `6050e571f336fbe1158b4c9bb321400a133e92c2` 更新、索引項目 同期
+- 判定：`nix build .#dsh-linghu` 成功（installCheck）
+
+| 提交 | 説明 |
+|------|------|
+| `02a1dcba` | chore(dsh): dsh-linghu 跟到 6050e57 — 补模型管理工具 |
+
 ## 2026-12-29T14:38:47+09:00
 
 **摘要**：feat(dsh): dsh-linghu 插件 薄 wrapper 包 + NixKits 插件索引 項目

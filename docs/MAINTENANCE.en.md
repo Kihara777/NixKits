@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-29T14:48:25+09:00
+
+**Summary**: dsh-linghu follows `6050e57` — model manager tools added
+
+- `linghu_assistant` gains `official_models` / `download` / `download_status` (matching the linghu-qt "Model management" dialog: official list, resumable download, progress)
+- Wrapper pin updated to `6050e571f336fbe1158b4c9bb321400a133e92c2`; index entry synced
+- Evidence: `nix build .#dsh-linghu` passes (installCheck)
+
+| Commit | Description |
+|--------|-------------|
+| `02a1dcba` | chore(dsh): dsh-linghu 跟到 6050e57 — 补模型管理工具 |
+
 ## 2026-12-29T14:38:47+09:00
 
 **Summary**: feat(dsh): thin wrapper package for dsh-linghu + NixKits plugin index entry
