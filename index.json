@@ -165,7 +165,7 @@
         "en": "UI/UX design via OpenAI GPT (direct tool + subagent delegation) after user approval; two-step consent and live model list.",
         "zh": "经用户同意后通过 OpenAI GPT 做 UI/UX 设计（直连工具 + 子代理委派）——两段确认与实时模型列表。"
       },
-      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-gpt-designer/7c181f4bd47741ddc9ebd530b98f5df5c80c2930/icon.svg",
+      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-gpt-designer/0a5250eb859089e9a99fa0ec94314115b3556ef3/icon.svg",
       "author": "Kihara777",
       "homepage": "https://github.com/Kihara777/dsh-gpt-designer#readme",
       "repository": {
@@ -177,11 +177,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798429443,
+          "publishTimestamp": 1798631903,
           "source": {
             "type": "git",
             "url": "https://github.com/Kihara777/dsh-gpt-designer",
-            "commit": "7c181f4bd47741ddc9ebd530b98f5df5c80c2930"
+            "commit": "0a5250eb859089e9a99fa0ec94314115b3556ef3"
           }
         }
       ]
