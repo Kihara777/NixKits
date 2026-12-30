@@ -3,6 +3,20 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-30T17:29:25+09:00
+
+**摘要**：fix(dsh-fox-carrot): registerProvider 传工厂
+
+- 包装 rev/hash 跟到 `b77957c`；`site/index.json` 同步
+- 根因：DSH `skills.registerProvider(create)` 要工厂，传了对象 → `create is not a function`（12-28 起 22 次）
+- 判据：测试 4/4（改前全红）；`nix build .#dsh-fox-carrot` 过
+- 未 apply；要普通会话 rebuild
+
+| 提交 | 说明 |
+|------|------|
+| `b77957c` | fix(skill): registerProvider 传工厂 |
+| 本条目 | docs(MAINTENANCE): dsh-fox-carrot 跟到 b77957c |
+
 ## 2026-12-30T13:20:18+09:00
 
 **摘要**：feat(dsh): 退役 dsh-webauthn-host 与 ds-harness-remote

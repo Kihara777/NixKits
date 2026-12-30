@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-30T17:29:25+09:00
+
+**Summary**: fix(dsh-fox-carrot): registerProvider now receives a factory — the embedded skill had not registered since 12-28
+
+- Wrapper rev/hash updated to `b77957c`; `site/index.json` icon and source.commit synced
+- Root cause: DSH `skills.registerProvider(create)` takes a factory; fox-carrot passed the provider object → `TypeError: create is not a function` (dsh journal, 22 times since 12-28, 1 entry did not activate)
+- Verified: tests 3→4 (new factory case; fake registerProvider enforces the real signature), 4/4 red before → 4/4 pass after; `nix build .#dsh-fox-carrot` passes
+- Deploy: not applied (duty boundary); an ordinary session must `nix flake update kitsunome` + rebuild
+
+| Commit | Description |
+|--------|-------------|
+| `b77957c` | fix(skill): registerProvider factory instead of provider object |
+| this entry | docs(MAINTENANCE): dsh-fox-carrot follows b77957c |
+
 ## 2026-12-30T13:20:18+09:00
 
 **Summary**: feat(dsh): retire dsh-webauthn-host and ds-harness-remote

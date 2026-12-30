@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-30T17:29:25+09:00
+
+**概要**：fix(dsh-fox-carrot): registerProvider にファクトリを渡す — 同梱スキルが 12-28 から登録されていなかった
+
+- `packages/dsh-fox-carrot.nix` の rev/hash を `b77957c` に更新；`site/index.json` の icon と source.commit も同期
+- 原因：DSH の `skills.registerProvider(create)` はファクトリを受け取るが、fox-carrot は provider オブジェクトを渡していた → `TypeError: create is not a function`（dsh journal、12-28 から 22 回、1 entry did not activate）
+- 検証：テスト 3→4（ファクトリのケースを追加、fake registerProvider は実署名どおり function を要求）、改前 4/4 赤 → 改後 4/4 通過；`nix build .#dsh-fox-carrot` 通過
+- 配信：未 apply（值班の境界）；通常セッションで `nix flake update kitsunome` + rebuild が必要
+
+| コミット | 説明 |
+|----------|------|
+| `b77957c` | fix(skill): registerProvider に provider オブジェクトではなくファクトリを渡す |
+| 本エントリ | docs(MAINTENANCE): dsh-fox-carrot を b77957c に追従 |
+
 ## 2026-12-30T13:20:18+09:00
 
 **概要**：feat(dsh): dsh-webauthn-host と ds-harness-remote を廃止

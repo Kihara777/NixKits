@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-30T17:29:25+09:00
+
+**摘要**：fix(dsh-fox-carrot): registerProvider 工場渡 — 同梱技能 12-28 起未登録
+
+- `packages/dsh-fox-carrot.nix` rev/hash `b77957c` 追従；`site/index.json` icon 及 source.commit 同期
+- 原因：DSH `skills.registerProvider(create)` 工場受、fox-carrot provider 対象渡 → `TypeError: create is not a function`（dsh journal 12-28 起 22 回）
+- 判据：test 3→4、改前 4/4 赤 → 改後 4/4 通過；`nix build .#dsh-fox-carrot` 通過
+- 配信：未 apply（当直）；通常 session `nix flake update kitsunome` + rebuild 必要
+
+| commit | 説明 |
+|--------|------|
+| `b77957c` | fix(skill): registerProvider 工場渡 |
+| 本条目 | docs(MAINTENANCE): dsh-fox-carrot b77957c 追従 |
+
 ## 2026-12-30T13:20:18+09:00
 
 **摘要**：feat(dsh): dsh-webauthn-host 与 ds-harness-remote 退役
