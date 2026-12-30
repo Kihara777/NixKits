@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-30T13:20:18+09:00
+
+**摘要**：feat(dsh): dsh-webauthn-host 与 ds-harness-remote 退役
+
+- packages/dsh-webauthn-host.nix 与 packages/ds-harness-remote.nix 削除、flake.nix / overlays/default.nix 之参照 除去
+- 四語 DEPRECATED 索引 与 独立文書 二条目 追加；/etc/nixos 之 passkey 插件 与 passkeyProxy モ f1d99d2 デ 削除（rebuild 無）
+- 判据：grep 残留参照 無；言語間 条目数 一致
+
+| 提交 | 説明 |
+|------|------|
+| `7aac1cb5` | feat(dsh): dsh-webauthn-host 与 ds-harness-remote 退役（ajar 検証済） |
+
 ## 2026-12-29T14:52:39+09:00
 
 **摘要**：dsh-linghu 追従 `3174260` — 插件 LOGO 改 玲狐 単字標

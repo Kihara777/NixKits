@@ -3,6 +3,18 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-30T13:20:18+09:00
+
+**Summary**: feat(dsh): retire dsh-webauthn-host and ds-harness-remote
+
+- Delete packages/dsh-webauthn-host.nix and packages/ds-harness-remote.nix, drop references from flake.nix / overlays/default.nix
+- Four-language DEPRECATED index and per-package docs for both entries; /etc/nixos passkey plugin and passkeyProxy were removed too (f1d99d2, no rebuild)
+- Verified: no leftover grep references; item counts match across languages
+
+| Commit | Description |
+|--------|-------------|
+| `7aac1cb5` | feat(dsh): retire dsh-webauthn-host and ds-harness-remote (ajar verified) |
+
 ## 2026-12-29T14:52:39+09:00
 
 **Summary**: dsh-linghu follows 3174260 — plugin LOGO switched to the Linghu wordmark
