@@ -8,7 +8,7 @@
 **摘要**：feat(dsh): dsh-webauthn-host 与 ds-harness-remote 退役
 
 - packages/dsh-webauthn-host.nix 与 packages/ds-harness-remote.nix 削除、flake.nix / overlays/default.nix 之参照 除去
-- 四語 DEPRECATED 索引 与 独立文書 二条目 追加；/etc/nixos 之 passkey 插件 与 passkeyProxy モ f1d99d2 デ 削除（rebuild 無）
+- 四語 DEPRECATED 索引 与 独立文書 二条目 追加；/etc/nixos 之 passkey 插件 与 passkeyProxy f1d99d2 削除（rebuild 無）
 - 判据：grep 残留参照 無；言語間 条目数 一致
 
 | 提交 | 説明 |

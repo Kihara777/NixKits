@@ -10,13 +10,13 @@
 
 ## 曾 何 解決
 
-dsh-go（Android）之 Host 側：本機 dsh ヲ Relay Server ニ 登録、客户端
-`Noise_IK_25519_ChaChaPoly_SHA256` デ 暗号通道 張。0.6.8。
+dsh-go（Android）之 Host 側：本機 dsh Relay Server 登録、客戸端
+`Noise_IK_25519_ChaChaPoly_SHA256` 暗号通道 張。0.6.8。
 
 ## 何故 廃止 可能
 
-`/etc/nixos` ハ 2026-11-28 既 插件一覧 カラ 外シタ（独自 `dsh-webauthn-server` 切替、
-dsh-go 一時 接続不可）。今 ajar モ 検証済、遠隔接続 ハ 自前方式（VPS 之 lodge + hatch + clicker）ヲ 持ツ。
+`/etc/nixos` 2026-11-28 既 插件一覧 由 外（独自 `dsh-webauthn-server` 切替、
+dsh-go 一時 接続不可）。今 ajar 検証済、遠隔接続 自前方式（VPS 之 lodge + hatch + clicker）保有。
 
 ## 廃止後 設定
 

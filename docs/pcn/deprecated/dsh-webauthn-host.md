@@ -10,13 +10,13 @@
 
 ## 曾 何 解決
 
-WebAuthn デバイス 結合：Host 側 `/api/passkey` 与 `/api/passkey-bind` 二 経路、
+WebAuthn 機器 結合：Host 側 `/api/passkey` 与 `/api/passkey-bind` 二 経路、
 Web 側 側欄 下端 入口。資格情報 `/home/kix/.dsh/passkey-credentials.json`。
 
 ## 何故 廃止 可能
 
 **ajar 新套件 VPS 上 検証済**（2026-12-30：3 回連続 `ready=complete`、
-`title=DeepSeek Harness`）。遠隔接続 ハ ajar 担当（主机確認 + 客户端鍵 + 通道結合）。
+`title=DeepSeek Harness`）。遠隔接続 ajar 担当（主机確認 + 客戸端鍵 + 通道結合）。
 WebAuthn 別系統 不要。
 
 ## 廃止後 設定
