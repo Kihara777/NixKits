@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-30T20:59:01+09:00
+
+**概要**：fix(dsh-gpt-designer): 同梱スキルが未登録 — registerProvider を追加
+
+- ラッパーの rev/hash を `0a5250e` に更新；`site/index.json` の icon（旧 commit はさらに古い）と source.commit を同期
+- 原因：index.js が skillProvider を作って渡していたが、registerGptDesigner は分解せず登録も呼んでいなかった → スキルは一度もマウントされない（fox-carrot と同じ穴だが無警告）
+- 検証：テスト 20/20（工場のケースを新規追加；改前 19/20）
+- 未 apply；通常セッションで rebuild が必要
+
+| コミット | 説明 |
+|----------|------|
+| `0a5250e` | fix(skill): 同梱 gpt-designer スキル登録（工場） |
+| 本エントリ | docs(MAINTENANCE): dsh-gpt-designer を 0a5250e に追従 |
+
 ## 2026-12-30T17:29:25+09:00
 
 **概要**：fix(dsh-fox-carrot): registerProvider にファクトリを渡す — 同梱スキルが 12-28 から登録されていなかった

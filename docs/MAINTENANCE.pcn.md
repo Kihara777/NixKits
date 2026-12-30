@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-30T20:59:01+09:00
+
+**摘要**：fix(dsh-gpt-designer): 同梱技能未登録 — registerProvider 追加
+
+- 包装 rev/hash `0a5250e` 追従；`site/index.json` icon（旧 commit 更旧）及 source.commit 同期
+- 原因：index.js 造 skillProvider 渡入、registerGptDesigner 未解构・未呼出 → 技能永不掛載（fox-carrot 同坑、無警告）
+- 判据：test 20/20（新規工場用例；改前 19/20）
+- 未 apply；通常 session rebuild 必要
+
+| commit | 説明 |
+|--------|------|
+| `0a5250e` | fix(skill): 同梱 gpt-designer 技能登録（工場） |
+| 本条目 | docs(MAINTENANCE): dsh-gpt-designer 0a5250e 追従 |
+
 ## 2026-12-30T17:29:25+09:00
 
 **摘要**：fix(dsh-fox-carrot): registerProvider 工場渡 — 同梱技能 12-28 起未登録

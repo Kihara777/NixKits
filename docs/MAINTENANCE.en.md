@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-30T20:59:01+09:00
+
+**Summary**: fix(dsh-gpt-designer): embedded skill never registered — registerProvider added
+
+- Wrapper rev/hash updated to `0a5250e`; `site/index.json` icon (previous commit was older) and source.commit synced
+- Root cause: index.js built a skillProvider and passed it in, but registerGptDesigner never destructured it or called the register API → the skill never mounted (same bug as fox-carrot, but silent)
+- Verified: tests 20/20 (new factory case; 19/20 before)
+- Not applied; an ordinary session must rebuild
+
+| Commit | Description |
+|--------|-------------|
+| `0a5250e` | fix(skill): embedded gpt-designer skill registration (factory) |
+| this entry | docs(MAINTENANCE): dsh-gpt-designer follows 0a5250e |
+
 ## 2026-12-30T17:29:25+09:00
 
 **Summary**: fix(dsh-fox-carrot): registerProvider now receives a factory — the embedded skill had not registered since 12-28

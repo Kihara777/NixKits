@@ -3,6 +3,20 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-30T20:59:01+09:00
+
+**摘要**：fix(dsh-gpt-designer): 内嵌技能从未注册——补上 registerProvider
+
+- 包装 rev/hash 跟到 `0a5250e`；`site/index.json` 的 icon（原 commit 更旧）与 source.commit 同步
+- 根因：index.js 造了 skillProvider 传进去，registerGptDesigner 没解构、也没调用 → 技能从不挂载（和 fox-carrot 同一个坑，但连报错都没有）
+- 判据：测试 20/20（新增工厂用例；改前 19/20）
+- 未 apply；要普通会话 rebuild
+
+| 提交 | 说明 |
+|------|------|
+| `0a5250e` | fix(skill): 内嵌 gpt-designer 技能注册（工厂） |
+| 本条目 | docs(MAINTENANCE): dsh-gpt-designer 跟到 0a5250e |
+
 ## 2026-12-30T17:29:25+09:00
 
 **摘要**：fix(dsh-fox-carrot): registerProvider 传工厂
