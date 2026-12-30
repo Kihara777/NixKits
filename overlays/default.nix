@@ -38,10 +38,6 @@ final: prev: {
   dsh-gpt-designer     = final.callPackage ../packages/dsh-gpt-designer.nix { };
   dsh-fox-carrot       = final.callPackage ../packages/dsh-fox-carrot.nix { };
   dsh-ajar-plugin     = final.callPackage ../packages/dsh-ajar-plugin.nix { };
-  dsh-webauthn-host    = final.callPackage ../packages/dsh-webauthn-host.nix { };
-  # dsh-go 的 Host 侧插件（2026-11-27）。放在 overlay 里，
-  # /etc/nixos 那边就能直接写 `pkgs.ds-harness-remote` —— 不必伸手进 flake input。
-  ds-harness-remote    = final.callPackage ../packages/ds-harness-remote.nix { };
   # 独立分发的 Agent 预设包（新闻三要素模式）。
   dsh-preset-news-three-elements = final.callPackage ../packages/dsh-preset-news-three-elements.nix { };
   # B 站 CLI（掌灯模式用，2026-11-04 加）。⚠️ 与 `flake.nix` 的

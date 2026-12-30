@@ -18,3 +18,5 @@ ground, and makes past decisions easy to locate if something regresses.
 | [mcp-searxng self-built package](en/deprecated/mcp-searxng.md) | Upstream nixpkgs ships it (2026-08-29, now 2.6.0) | `packages/mcp-searxng.nix` + three build workflows |
 | [nixkits-package-upstream skill name](en/deprecated/nixkits-package-upstream.md) | Superseded by `upstream-audit` (2026-10-20 split: read-only audit + a private submit layer) | `skills/nixkits-package-upstream/` |
 | [obs-bilibili-stream self-built package](en/deprecated/obs-bilibili-stream.md) | Upstream nixpkgs ships it (PR #574725 merged 2026-10-19, reached `nixos-unstable` on 10-20) | `packages/obs-bilibili-stream.nix` + two build workflows |
+| [dsh-webauthn-host plugin](en/deprecated/dsh-webauthn-host.md) | ajar suite verified on the VPS (2026-12-30); remote access now comes from it | `packages/dsh-webauthn-host.nix` + overlay/flake |
+| [ds-harness-remote plugin](en/deprecated/ds-harness-remote.md) | Dropped from /etc/nixos on 2026-11-28; ajar is verified now | `packages/ds-harness-remote.nix` + overlay/flake |

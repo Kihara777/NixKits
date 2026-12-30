@@ -16,3 +16,5 @@
 | [mcp-searxng 自建包](docs/zh/deprecated/mcp-searxng.md) | 上游 nixpkgs 已收录（2026-08-29，当前 2.6.0） | `packages/mcp-searxng.nix` + 三个构建工作流 |
 | [nixkits-package-upstream 技能名](docs/zh/deprecated/nixkits-package-upstream.md) | 已被 `upstream-audit` 取代（2026-10-20 拆分：只读审计 + 本机私有提交层） | `skills/nixkits-package-upstream/` |
 | [obs-bilibili-stream 自建包](docs/zh/deprecated/obs-bilibili-stream.md) | 上游 nixpkgs 已收录（PR #574725，2026-10-19 合并，10-20 进 `nixos-unstable`） | `packages/obs-bilibili-stream.nix` + 两个构建工作流 |
+| [dsh-webauthn-host 插件](docs/zh/deprecated/dsh-webauthn-host.md) | ajar 新套件已验通（2026-12-30），远程访问改由它承担 | `packages/dsh-webauthn-host.nix` + overlay/flake |
+| [ds-harness-remote 插件](docs/zh/deprecated/ds-harness-remote.md) | 2026-11-28 已从 /etc/nixos 移除；ajar 已验通 | `packages/ds-harness-remote.nix` + overlay/flake |

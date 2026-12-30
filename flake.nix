@@ -30,9 +30,6 @@
       # Vulkan SDK，而产物依赖实测只有 libvulkan.so.1 一条（见包内注释）。
       # **模型不在这里**：3.4 GB 的 GGUF 是独立的 `breeze-tts-model` 派生，
       # 因为它不随二进制版本走，塞进同一个闭包等于每次换代多背一份。
-      # dsh-go 的 Host 侧插件（2026-11-27）：把本机 dsh 登记到 Relay Server，
-      # 由客户端经 Noise 加密通道连接。**它不是一个「远程桌面」，是一条加密隧道。**
-      ds-harness-remote    = pkgs.callPackage ./packages/ds-harness-remote.nix { };
       breeze-tts           = pkgs.callPackage ./packages/breeze-tts.nix { };
       breeze-tts-model     = pkgs.callPackage ./packages/breeze-tts-model.nix { };
       blender-mcp          = pkgs.callPackage ./packages/blender-mcp.nix { };
@@ -89,7 +86,6 @@
       dsh-fox-carrot       = pkgs.callPackage ./packages/dsh-fox-carrot.nix { };
       dsh-linghu           = pkgs.callPackage ./packages/dsh-linghu.nix { };
       dsh-ajar-plugin     = pkgs.callPackage ./packages/dsh-ajar-plugin.nix { };
-      dsh-webauthn-host    = pkgs.callPackage ./packages/dsh-webauthn-host.nix { };
       # 独立分发的 Agent 预设包（新闻三要素模式）：只装预设数据，模块把它
       # 注册为 agent-presets roster 的额外 root。
       dsh-preset-news-three-elements = pkgs.callPackage ./packages/dsh-preset-news-three-elements.nix { };

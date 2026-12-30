@@ -16,3 +16,5 @@
 | [mcp-searxng 自前 package](pcn/deprecated/mcp-searxng.md) | 上流 nixpkgs 収録済（2026-08-29、現在 2.6.0） | `packages/mcp-searxng.nix` + 三 build workflow |
 | [nixkits-package-upstream skill 名](pcn/deprecated/nixkits-package-upstream.md) | `upstream-audit` 置換（2026-10-20 分割：読取専用監査 + 本機私有提出層） | `skills/nixkits-package-upstream/` |
 | [obs-bilibili-stream 自前 package](pcn/deprecated/obs-bilibili-stream.md) | 上流 nixpkgs 収録（PR #574725、2026-10-19 merge、10-20 `nixos-unstable` 到達） | `packages/obs-bilibili-stream.nix` + 二 build workflow |
+| [dsh-webauthn-host 插件](pcn/deprecated/dsh-webauthn-host.md) | ajar 新套件 VPS 上 検証済（2026-12-30）、遠隔接続 ハ 其方 担当 | `packages/dsh-webauthn-host.nix` + overlay/flake |
+| [ds-harness-remote 插件](pcn/deprecated/ds-harness-remote.md) | 2026-11-28 ニ /etc/nixos カラ 削除、ajar モ 検証済 | `packages/ds-harness-remote.nix` + overlay/flake |
