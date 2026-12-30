@@ -197,7 +197,7 @@
         "en": "Hang a goal with an interactive max-rounds question; DSH goal rounds auto-continue until done or capped.",
         "zh": "把目标挂上并交互式设最大轮数，由 DSH goal 轮驱每轮自动继续——不用一遍遍发「下一步」。"
       },
-      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-fox-carrot/7fae8e7a1ce611109dd609fbfcf7f7e7691624b7/icon.svg",
+      "icon": "https://raw.githubusercontent.com/Kihara777/dsh-fox-carrot/b77957ccbe7cf19257020c7e50e7c78637f684fd/icon.svg",
       "author": "Kihara777",
       "homepage": "https://github.com/Kihara777/dsh-fox-carrot#readme",
       "repository": {
@@ -209,11 +209,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798429443,
+          "publishTimestamp": 1798619339,
           "source": {
             "type": "git",
             "url": "https://github.com/Kihara777/dsh-fox-carrot",
-            "commit": "7fae8e7a1ce611109dd609fbfcf7f7e7691624b7"
+            "commit": "b77957ccbe7cf19257020c7e50e7c78637f684fd"
           }
         }
       ]

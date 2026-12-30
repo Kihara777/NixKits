@@ -16,8 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "dsh-fox-carrot";
-    rev = "7fae8e7a1ce611109dd609fbfcf7f7e7691624b7";
-    hash = "sha256-SOMBNNQsueXI7ruHlJo4DTqiSqf30jTAV6SO7yWVGcs=";
+    rev = "b77957ccbe7cf19257020c7e50e7c78637f684fd";
+    hash = "sha256-VKZJY7bjRbH9o0HtKFiKfFQrDSqI2kaxCzN3LpidwE8=";
   };
 
   dontBuild = true;
