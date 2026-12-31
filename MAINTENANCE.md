@@ -3,6 +3,20 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-31T10:44:05+09:00
+
+**摘要**：dsh-linghu 0.2.1 — 评审修复后首发与 connect status 修复
+
+- 包装 rev/hash 跟到 `d72e010`（0.2.1）；`site/index.json` versions 0.2.1、icon 与 source.commit 同步
+- 修 `linghu_connect status` 的 `error: undefined`（DSH lossless JSON 判 invalid）
+- 判据：`nix build .#dsh-linghu`、dsh-plugin smoke ok、真机 ssh 隧道 doctor `missingDeps=[]`、v0.2.1 release
+- 未 apply；本机 dsh profile 仍是手动副本（待 rebuild）
+
+| 提交 | 说明 |
+|------|------|
+| `d72e010` | chore(dsh-plugin): 0.2.1 |
+| 本条目 | docs(MAINTENANCE): dsh-linghu 跟到 d72e010（0.2.1） |
+
 ## 2026-12-31T10:00:36+09:00
 
 **摘要**：dsh-nixos-shell：nixos_shell 手动重启 dsh 也 arm 续跑

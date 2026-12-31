@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-31T10:44:05+09:00
+
+**概要**：dsh-linghu 0.2.1 — リリース前レビュー修正後の初版；connect status の lossless JSON 修正
+
+- ラッパーの rev/hash を `d72e010`（0.2.1）に更新；`site/index.json` の versions を 0.2.1 に、icon と source.commit を同期
+- 3174260 からの変化：`linghu_connect status` の成功経路で `error: undefined` -> DSH の lossless JSON で invalid（修正済み）；`linghu_install` の例を外側 nixosSystem 形式に、DSH スニペットの `//` を `#` に
+- 判据：`nix build .#dsh-linghu` 通過；dsh-plugin smoke ok；実機 ssh トンネルの doctor で `missingDeps=[]`；`v0.2.1` tag + GitHub Release 作成済み
+- 未 apply；ローカル dsh の profile は手動コピーのまま（rebuild 待ち）
+
+| コミット | 説明 |
+|----------|------|
+| `d72e010` | chore(dsh-plugin): 0.2.1 |
+| 本エントリ | docs(MAINTENANCE): dsh-linghu を d72e010（0.2.1）に追従 |
+
 ## 2026-12-31T10:00:36+09:00
 
 **概要**：dsh-nixos-shell：nixos_shell による dsh 再起動でも続走を arm

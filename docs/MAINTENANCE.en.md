@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-31T10:44:05+09:00
+
+**Summary**: dsh-linghu 0.2.1 — first release after the pre-release review fixes; connect status lossless JSON fix
+
+- Wrapper rev/hash updated to `d72e010` (0.2.1); `site/index.json` versions updated to 0.2.1, icon and source.commit synced
+- Since 3174260: `linghu_connect status` success path had `error: undefined` -> DSH lossless JSON invalid (fixed); `linghu_install` example now uses the outer nixosSystem form; DSH snippet `//` comments -> `#`
+- Verified: `nix build .#dsh-linghu` passes; dsh-plugin smoke ok; real device via ssh tunnel doctor `missingDeps=[]`; `v0.2.1` tag + GitHub Release created
+- Not applied; local dsh profile still has a manual copy (rebuild pending)
+
+| Commit | Description |
+|--------|-------------|
+| `d72e010` | chore(dsh-plugin): 0.2.1 |
+| this entry | docs(MAINTENANCE): dsh-linghu follows d72e010 (0.2.1) |
+
 ## 2026-12-31T10:00:36+09:00
 
 **Summary**: dsh-nixos-shell: nixos_shell restarts of dsh now arm the post-restart resume
