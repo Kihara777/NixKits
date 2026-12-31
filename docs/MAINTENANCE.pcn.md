@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2026-12-31T10:00:36+09:00
+
+**摘要**：dsh-nixos-shell：nixos_shell 的 dsh 再起 也 arm resume
+
+- resume marker 以前 `nixos_apply --stage switch` 限定（apply-resume watcher）；`nixos_shell` 的 `systemctl restart dsh` 後 session 停「已停止」
+- `armResumeAfterShellRestart` 追加：detach 分岐 書 caller + running peer marker（`cause: "shell-restart"`）；resume 文案 cause 分岐
+- 判据：test 42/42（apply-resume 18 含 2 新例；nixos_shell 集成例 追加）；`nix build .#dsh-nixos-shell`
+- 未 apply；通常 session apply 必要
+
+| commit | 説明 |
+|--------|------|
+| `bddd081e` | fix(dsh-nixos-shell): nixos_shell dsh 再起 也 resume marker |
+| 本条目 | docs(MAINTENANCE): nixos_shell 再起 resume |
+
 ## 2026-12-30T20:59:01+09:00
 
 **摘要**：fix(dsh-gpt-designer): 同梱技能未登録 — registerProvider 追加

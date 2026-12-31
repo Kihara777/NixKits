@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-31T10:00:36+09:00
+
+**概要**：dsh-nixos-shell：nixos_shell による dsh 再起動でも続走を arm
+
+- 続走マーカーはこれまで `nixos_apply --stage switch` だけが書いていた（apply-resume の watcher）；`nixos_shell` の `systemctl restart dsh` では再起動後にセッションが「停止」のまま
+- `armResumeAfterShellRestart` を追加：detach 分岐が caller + running peer のマーカーを書く（`cause: "shell-restart"`）、続走文は cause で分岐
+- 検証：テスト 42/42（apply-resume 18、新規 2 件を含む；nixos_shell 統合テスト 1 件を追加）；`nix build .#dsh-nixos-shell`
+- 未 apply；通常セッションで apply が必要
+
+| コミット | 説明 |
+|----------|------|
+| `bddd081e` | fix(dsh-nixos-shell): nixos_shell の dsh 再起動でも続走マーカーを書く |
+| 本エントリ | docs(MAINTENANCE): nixos_shell 再起動の続走 |
+
 ## 2026-12-30T20:59:01+09:00
 
 **概要**：fix(dsh-gpt-designer): 同梱スキルが未登録 — registerProvider を追加

@@ -3,6 +3,20 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2026-12-31T10:00:36+09:00
+
+**摘要**：dsh-nixos-shell：nixos_shell 手动重启 dsh 也 arm 续跑
+
+- 续跑标记此前只有 `nixos_apply --stage switch` 写（apply-resume 的 watcher）；`nixos_shell` 的 `systemctl restart dsh` 重启后会话停在「已停止」
+- 新增 `armResumeAfterShellRestart`：detach 分支写 caller + running peer 的 marker（`cause: "shell-restart"`），续跑文案按 cause 分支
+- 判据：测试 42/42（apply-resume 18 含 2 新例；新增 nixos_shell 集成例 1 条）；`nix build .#dsh-nixos-shell` 验
+- 未 apply；要普通会话 apply
+
+| 提交 | 说明 |
+|------|------|
+| `bddd081e` | fix(dsh-nixos-shell): nixos_shell 重启 dsh 也写续跑标记 |
+| 本条目 | docs(MAINTENANCE): nixos_shell 重启续跑 |
+
 ## 2026-12-30T20:59:01+09:00
 
 **摘要**：fix(dsh-gpt-designer): 内嵌技能从未注册——补上 registerProvider

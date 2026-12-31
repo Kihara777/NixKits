@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2026-12-31T10:00:36+09:00
+
+**Summary**: dsh-nixos-shell: nixos_shell restarts of dsh now arm the post-restart resume
+
+- Resume markers were only written by `nixos_apply --stage switch` (apply-resume watcher); a `systemctl restart dsh` via `nixos_shell` left the session stopped
+- New `armResumeAfterShellRestart`: the detach branch writes caller + running peer markers (`cause: "shell-restart"`); continuation text branches on cause
+- Verified: tests 42/42 (apply-resume 18 incl. 2 new; one new nixos_shell integration case); `nix build .#dsh-nixos-shell`
+- Not applied; an ordinary session must apply
+
+| Commit | Description |
+|--------|-------------|
+| `bddd081e` | fix(dsh-nixos-shell): arm resume for nixos_shell dsh restart |
+| this entry | docs(MAINTENANCE): nixos_shell restart resume |
+
 ## 2026-12-30T20:59:01+09:00
 
 **Summary**: fix(dsh-gpt-designer): embedded skill never registered — registerProvider added
