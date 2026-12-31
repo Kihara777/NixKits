@@ -10,7 +10,7 @@
 # 源在 https://github.com/Kihara777/msfox-linghu 的 dsh-plugin/ 子目录；与 qt 应用同版本、同步发布。
 stdenv.mkDerivation (finalAttrs: {
   pname = "dsh-linghu";
-  version = "0.1.0";
+  version = "0.2.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -18,8 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Kihara777";
     repo = "msfox-linghu";
-    rev = "3174260219a340b32869bb86d524845d6cd1451d";
-    hash = "sha256-0IZ6qT9tMr+y1HiVPrIstAwkxWnmsL12OEOPb++whQ0=";
+    rev = "d72e010434ae84e755db600a2f6786d192160648";
+    hash = "sha256-2ziyHHO15k3IGxh5kQUgg8Uzoa4Kk465ARh84plPeuo=";
   };
 
   dontBuild = true;
