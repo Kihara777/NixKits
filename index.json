@@ -230,7 +230,7 @@
         "zh": "控制口袋玲珑（Linglong Host）：与 linghu-qt 页面一一对应的信息/配置/测试三类工具（传感器、性能模式、TDP、风扇、核显、虚拟显示器、热点、键盘模式、Fn 事件、校准与 GPU 验证）、玲狐小姐本地助手、玲珑检测与远程连接（本机 socket / TCP / SSH 隧道），并内嵌使用技能。",
         "ja": "Linglong Host を制御する DSH プラグイン：linghu-qt の各ページに対応した情報・設定・テストの 3 種ツール（センサー、電源モード、TDP、ファン、iGPU、仮想ディスプレイ、Wi-Fi ホットスポット、キーボードモード、Fn イベント、キャリブレーション、GPU 検証）、ローカルアシスタント「玲狐お嬢様」、Linglong 検出とリモート接続（ローカル socket / TCP / SSH トンネル）、内蔵スキル。"
       },
-      "icon": "https://raw.githubusercontent.com/Kihara777/msfox-linghu/3174260219a340b32869bb86d524845d6cd1451d/dsh-plugin/icon.svg",
+      "icon": "https://raw.githubusercontent.com/Kihara777/msfox-linghu/d72e010434ae84e755db600a2f6786d192160648/dsh-plugin/icon.svg",
       "author": "狐莉和小爪",
       "homepage": "https://github.com/Kihara777/msfox-linghu#readme",
       "repository": {
@@ -241,12 +241,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798523552,
+          "version": "0.2.1",
+          "publishTimestamp": 1798681411,
           "source": {
             "type": "git",
             "url": "https://github.com/Kihara777/msfox-linghu",
-            "commit": "3174260219a340b32869bb86d524845d6cd1451d",
+            "commit": "d72e010434ae84e755db600a2f6786d192160648",
             "path": "dsh-plugin"
           },
           "engines": {
