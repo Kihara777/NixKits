@@ -192,6 +192,17 @@ export function buildApplyContinuationText(marker) {
     ? marker.statusFile
     : "/run/nixos-apply/<unit>.status";
   const flakeDir = typeof marker?.flakeDir === "string" && marker.flakeDir !== "" ? marker.flakeDir : "/etc/nixos";
+  if (marker?.cause === "shell-restart") {
+    return (
+      "上一轮对话被 dsh 重启打断了：你通过 `nixos_shell` 执行了一条会重启 dsh 的命令" +
+      "（单元 `" + unit + "`，状态文件 `" + statusFile + "`）。" +
+      "请接着完成原来的任务，不要从头再来。按顺序做：\n" +
+      "1. 先读这次重启命令的结局：`nixos_cli(op=\"apply-status\", unit=\"" + unit + "\")`，状态文件最后一行是 `done … exit=0` 才算成功；" +
+      "`exit` 非 0 或没有 `done` 行时，用 `nixos_cli(op=\"journal\", unit=\"" + unit + "\")` 查原因。\n" +
+      "2. 核对被中断的工具调用是否已有结果或副作用（写文件、提交、请求等），再决定是否重试；只从断点接着做，不重复已完成的步骤。\n" +
+      "3. 子代理或后台任务如果也被打断，不会自行回复；仍需要结果就重新委派或继续它们。"
+    );
+  }
   return (
     "上一轮对话被 dsh 重启打断了：你调用 `nixos_apply --stage switch` 发起的 NixOS 激活在切换过程中重启了 dsh" +
     "（单元 `" + unit + "`，状态文件 `" + statusFile + "`，flake 目录 `" + flakeDir + "`）。" +
@@ -221,6 +232,19 @@ export function buildPeerContinuationText(marker) {
   const caller = typeof marker?.callerSessionId === "string" && marker.callerSessionId !== ""
     ? `（触发它的会话：\`${marker.callerSessionId}\`）`
     : "";
+  if (marker?.cause === "shell-restart") {
+    return (
+      "上一轮对话被 dsh 重启打断了：另一个会话" +
+      caller +
+      "用 `nixos_shell` 重启了 dsh（单元 `" + unit + "`，状态文件 `" + statusFile + "`）。" +
+      "你的回合因此被打断——这不是你自己发起的。请核对当前状况后继续原来的任务，不要从头再来。按顺序做：\n" +
+      "1. 回顾对话，确认被打断前正在做什么、哪些工具调用还没有结果；重启时正在运行的子进程、后台任务和子代理都已中断，不会自行恢复或回复。\n" +
+      "2. 在重试任何有副作用的操作（写文件、提交、发请求、调用外部 API 等）前，先检查它是否已经生效；只从断点接着做。\n" +
+      "3. 如果你的任务依赖这次重启的结果（插件加载、服务重启等），用 `nixos_cli(op=\"apply-status\", unit=\"" + unit + "\")` 读结局" +
+      "（最后一行 `done … exit=0` 才算成功；否则用 `nixos_cli(op=\"journal\", unit=\"" + unit + "\")` 查原因）。\n" +
+      "4. 子代理或后台任务如果也被打断，仍需要结果就重新委派或继续它们。"
+    );
+  }
   return (
     "上一轮对话被 dsh 重启打断了：另一个会话调用了 `nixos_apply --stage switch` 发起 NixOS 激活" +
     caller +
@@ -370,6 +394,68 @@ async function resumeOne(marker, { services, log, isDisposed, createUserMessage 
  * @param options.delayMs - delay after the services are ready before scanning.
  * @param options.logger - logger for resume diagnostics.
  */
+/**
+ * 为「nixos_shell 自己重启了 dsh」写续跑标记（2026-12-31 加）。
+ *
+ * 由来：续跑此前只有 `nixos_apply --stage switch` 会 arm（写 marker）。用
+ * `nixos_shell` 跑 `systemctl restart dsh` 的会话重启后没有 marker，watcher
+ * 什么也不做——会话停在「已停止」。这里与 apply 那套共用 marker 格式与
+ * watcher，只多一个 `cause: "shell-restart"`，让续跑文案说人话（不是「你调用了
+ * nixos_apply --stage switch」）。
+ *
+ * 只给普通会话写（subagent 不写）。任何失败只记日志——续跑是加分项，不能
+ * 因为写 marker 失败就打断重启命令本身。
+ * @returns 诊断计数；不抛异常。
+ */
+export function armResumeAfterShellRestart({ dir, unit, statusFile, exec, agents, log } = {}) {
+  const result = { resumeArmed: false, peerResumeMarkers: [] };
+  const sid = exec?.agent?.id;
+  const origin = exec?.agent?.session?.header?.origin;
+  if (typeof sid !== "string" || sid === "" || origin === "subagent") return result;
+  const createdAt = new Date().toISOString();
+  const seq = exec?.agent?.session?.seq;
+  try {
+    result.resumeMarker = writeApplyMarker(dir, {
+      version: 1,
+      resumeKind: "caller",
+      cause: "shell-restart",
+      sessionId: sid,
+      unit,
+      statusFile,
+      seq: typeof seq === "number" ? seq : undefined,
+      createdAt,
+    });
+    result.resumeArmed = true;
+  } catch (error) {
+    result.resumeError = String(error?.message ?? error);
+    log?.warn?.(`nixos-shell: failed to write shell-restart resume marker: ${result.resumeError}`);
+  }
+  try {
+    for (const target of collectPeerResumeTargets(agents, sid)) {
+      try {
+        writeApplyMarker(dir, {
+          version: 1,
+          resumeKind: "peer",
+          cause: "shell-restart",
+          sessionId: target.sessionId,
+          callerSessionId: sid,
+          unit,
+          statusFile,
+          seq: target.seq,
+          createdAt,
+        });
+        result.peerResumeMarkers.push(target.sessionId);
+      } catch (error) {
+        (result.peerResumeErrors ??= []).push({ sessionId: target.sessionId, error: String(error?.message ?? error) });
+        log?.warn?.(`nixos-shell: failed to write shell-restart peer resume marker for ${target.sessionId}`);
+      }
+    }
+  } catch (error) {
+    result.peerResumeErrors = [{ sessionId: "*", error: String(error?.message ?? error) }];
+  }
+  return result;
+}
+
 export function installApplyResumeWatcher(ctx, { dir, delayMs, logger }) {
   if (typeof ctx?.inject !== "function") return;
   ctx.inject(["agents", "sessions", "sessionController"], (scope) => {

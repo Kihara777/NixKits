@@ -6,11 +6,13 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { existsSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
+  armResumeAfterShellRestart,
   buildApplyContinuationText,
   buildPeerContinuationText,
   collectPeerResumeTargets,
@@ -353,6 +355,69 @@ test("peer marker resumes with the peer-specific continuation and is removed", a
     assert.match(message.content[0].text, /sess-caller/);
     assert.doesNotMatch(message.content[0].text, /你调用 `nixos_apply --stage switch`/);
     assert.deepEqual(listApplyMarkers(dir), []);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("shell-restart marker 的续跑文案说 nixos_shell 而不是 nixos_apply", () => {
+  const caller = buildApplyContinuationText({
+    cause: "shell-restart",
+    unit: "nixkits-dsh-restart-abc",
+    statusFile: "/run/nixos-apply/nixkits-dsh-restart-abc.status",
+  });
+  assert.match(caller, /nixos_shell/);
+  assert.match(caller, /nixkits-dsh-restart-abc/);
+  assert.match(caller, /apply-status/);
+  assert.doesNotMatch(caller, /nixos_apply --stage switch/);
+  const peer = buildPeerContinuationText({
+    cause: "shell-restart",
+    unit: "u1",
+    statusFile: "/run/nixos-apply/u1.status",
+    callerSessionId: "sess-c",
+  });
+  assert.match(peer, /nixos_shell/);
+  assert.match(peer, /sess-c/);
+  assert.doesNotMatch(peer, /nixos_apply --stage switch/);
+});
+
+test("armResumeAfterShellRestart 给调用会话和 running 的普通 peer 写 marker；subagent 不写", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "nixos-shell-restart-"));
+  try {
+    const agents = {
+      list: () => [
+        { id: "sess-1", status: "running", session: { header: { origin: "user" }, seq: 3 } },
+        { id: "peer-run", status: "running", session: { header: { origin: "user" }, seq: 9 } },
+        { id: "peer-idle", status: "idle", session: { header: { origin: "user" }, seq: 10 } },
+        { id: "peer-sub", status: "running", session: { header: { origin: "subagent" }, seq: 11 } },
+      ],
+    };
+    const r = armResumeAfterShellRestart({
+      dir,
+      unit: "nixkits-dsh-restart-x",
+      statusFile: "/run/nixos-apply/nixkits-dsh-restart-x.status",
+      exec: { agent: { id: "sess-1", session: { header: { origin: "user" }, seq: 3 } } },
+      agents,
+      log: { warn() {} },
+    });
+    assert.equal(r.resumeArmed, true);
+    assert.deepEqual(r.peerResumeMarkers, ["peer-run"]);
+    const caller = JSON.parse(await readFile(join(dir, "sess-1.json"), "utf8"));
+    assert.equal(caller.cause, "shell-restart");
+    assert.equal(caller.resumeKind, "caller");
+    assert.equal(caller.unit, "nixkits-dsh-restart-x");
+    const peer = JSON.parse(await readFile(join(dir, "peer-run.json"), "utf8"));
+    assert.equal(peer.cause, "shell-restart");
+    assert.equal(peer.resumeKind, "peer");
+    assert.equal(peer.callerSessionId, "sess-1");
+    assert.equal(existsSync(join(dir, "peer-idle.json")), false);
+    assert.equal(existsSync(join(dir, "peer-sub.json")), false);
+    const sub = armResumeAfterShellRestart({
+      dir, unit: "u", statusFile: "s",
+      exec: { agent: { id: "s", session: { header: { origin: "subagent" } } } },
+      agents,
+    });
+    assert.equal(sub.resumeArmed, false);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

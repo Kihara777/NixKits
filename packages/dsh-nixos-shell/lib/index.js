@@ -44,7 +44,7 @@ import { existsSync, readFileSync, readdirSync, lstatSync, readlinkSync } from "
 import { homedir } from "node:os";
 import path from "node:path";
 import net from "node:net";
-import { collectPeerResumeTargets, installApplyResumeWatcher, resolveResumeDir, writeApplyMarker } from "./apply-resume.js";
+import { armResumeAfterShellRestart, collectPeerResumeTargets, installApplyResumeWatcher, resolveResumeDir, writeApplyMarker } from "./apply-resume.js";
 
 export const name = "nixos-shell";
 
@@ -706,10 +706,26 @@ export function apply(ctx, config = {}) {
     // 及其子进程同 cgroup），激活中途死亡且 socket 无法自动恢复。分离到
     // systemd-run 瞬态单元（独立 cgroup）后激活可以完整跑完。
     let detachedUnit = null;
+    let resumeFields = {};
     if (args.sudo === true && isSystemMutationCommand(finalCommand)) {
       const detached = wrapDetachedSystemCommand(finalCommand, cwd, pathEnv);
       finalCommand = detached.wrapped;
       detachedUnit = detached.unit;
+      // 2026-12-31：手动用 nixos_shell 重启 dsh（systemctl restart dsh）以前不写
+      // 续跑标记——续跑只在 nixos_apply 的 switch 上 arm，重启后会话停在「已停止」。
+      // 这里补上：与那套共用 marker 格式与 watcher，cause 让续跑文案说实话。
+      if (applyResumeEnabled) {
+        let agents;
+        try { agents = typeof ctx.get === "function" ? ctx.get("agents") : undefined; } catch { agents = undefined; }
+        resumeFields = armResumeAfterShellRestart({
+          dir: applyResumeDir,
+          unit: detached.unit,
+          statusFile: detached.statusFile,
+          exec,
+          agents,
+          log: ctx.logger,
+        });
+      }
     }
 
     // Background execution: register a dsh-jobs job and return its id
@@ -768,7 +784,7 @@ export function apply(ctx, config = {}) {
         }),
         sudo: args.sudo === true,
         justification: args.sudo === true ? args.justification : undefined,
-        ...(detachedUnit !== null ? { detachedUnit, detached: true } : {}),
+        ...(detachedUnit !== null ? { detachedUnit, detached: true, ...resumeFields } : {}),
       };
     }
 
@@ -801,7 +817,7 @@ export function apply(ctx, config = {}) {
           stderrSpillPath: null,
           sudo: true,
           justification: args.justification,
-          ...(detachedUnit !== null ? { detachedUnit, detached: true } : {}),
+          ...(detachedUnit !== null ? { detachedUnit, detached: true, ...resumeFields } : {}),
         };
       }
       if (detachedUnit !== null) {
@@ -821,7 +837,9 @@ export function apply(ctx, config = {}) {
           justification: args.justification,
           detachedUnit,
           detached: true,
-          note: `detached: this result only confirms the handoff to transient unit ${detachedUnit} — the real outcome is pending. Track progress via nixos_cli op=journal unit=${detachedUnit} and verify completion via nixos_cli op=generations.`,
+          ...resumeFields,
+          note: `detached: this result only confirms the handoff to transient unit ${detachedUnit} — the real outcome is pending. Track progress via nixos_cli op=journal unit=${detachedUnit} and verify completion via nixos_cli op=generations.` +
+            (resumeFields.resumeArmed ? " dsh 重启后本会话会自动收到续跑消息。" : ""),
         };
       }
       return {

@@ -290,3 +290,27 @@ test("stage=switch 后重启前窗口内新进入 running 的会话会补写 pee
     await rm(dshHome, { recursive: true, force: true });
   }
 });
+
+test("nixos_shell 的 sudo systemctl restart dsh 也写续跑标记（2026-12-31）", async () => {
+  const dshHome = await mkdtemp(join(tmpdir(), "nixos-shell-restart-"));
+  try {
+    await withSudoDaemon({ exitCode: 0, stdout: "", stderr: "" }, async ({ socketPath }) => {
+      const ctx = switchCtx({ dshHome });
+      apply(ctx, { sudoSocketPath: socketPath });
+      const tool = ctx.toolsMap.get("nixos_shell");
+      const result = await tool.execute(
+        { command: "systemctl restart dsh", sudo: true, justification: "restart dsh to load the updated plugin" },
+        { agent: { id: "sess-1", session: { header: { origin: "user" }, seq: 7 }, cwd: "/tmp" } },
+      );
+      assert.equal(result.detached, true);
+      assert.equal(result.resumeArmed, true);
+      const marker = JSON.parse(await readFile(join(dshHome, "nixos-shell", "apply-resume", "sess-1.json"), "utf8"));
+      assert.equal(marker.cause, "shell-restart");
+      assert.equal(marker.unit, result.detachedUnit);
+      assert.equal(marker.resumeKind, "caller");
+      assert.equal(marker.seq, 7);
+    });
+  } finally {
+    await rm(dshHome, { recursive: true, force: true });
+  }
+});
