@@ -19,6 +19,12 @@ on:
         required: false
         type: boolean
         default: false
+      # 允许 unfree 许可证的包通过求值（Build 步骤加 --impure 并设 NIXPKGS_ALLOW_UNFREE=1）。
+      # 默认关：不许静默把 unfree 当自由包构建。
+      allow-unfree:
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -63,11 +69,15 @@ jobs:
       - name: Build ${{ inputs.package }}
         id: build
         if: ${{ !inputs.riscv64-cross }}
+        env:
+          NIXPKGS_ALLOW_UNFREE: ${{ inputs.allow-unfree && '1' || '' }}
         run: |
           set -euo pipefail
+          extra=()
+          if [ "${{ inputs.allow-unfree }}" = "true" ]; then extra+=(--impure); fi
           # 用仓库里**已提交**的 flake.lock：main 已无浮动输入，lock 就是受测基线。
           # `--no-write-lock-file`：需要更新时直接失败，不静默生成新 lock。
-          out="$(nix build --no-write-lock-file --print-build-logs --print-out-paths ".#${{ inputs.package }}")"
+          out="$(nix build "${extra[@]}" --no-write-lock-file --print-build-logs --print-out-paths ".#${{ inputs.package }}")"
           echo "out=$out" >> "$GITHUB_OUTPUT"
           echo "产物：$out"
 
@@ -111,7 +121,8 @@ jobs:
           # 自动注册处理器（binfmt-support）。
           if [ "${{ inputs.riscv64-cross }}" = "true" ]; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq qemu-user-static binfmt-support
+            # ubuntu-latest 已切到 26.04：qemu-user-static 在那里是虚拟包（qemu-user-binfmt 提供），apt 无候选。
+            sudo apt-get install -y -qq qemu-user qemu-user-binfmt binfmt-support
             # 处理器没就位就必须失败：否则脚本会以「exec format error」失败，
             # 或者更糟——被当成偶发而重跑掉。
             if ! ls /proc/sys/fs/binfmt_misc/ | grep -qi riscv64; then

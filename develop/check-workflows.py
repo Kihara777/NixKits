@@ -23,6 +23,8 @@ EXEMPT = {
     ),
     "dsh-nixos-shell-stable": "不是独立包：dsh-nixos-shell.nix 的钉-rev 变体（同一 npm 依赖树、同一构建脚本，只换 presets 数据），由 dsh-nixos-shell 的 workflow 覆盖主构建",
     "codewhale-src": "不是独立包，而是 codewhale.nix 在 riscv64 上的源构建分支",
+    "cn2an": "内部依赖：Kokoro 中文前端的 cn2an，未导出到 flake packages，由使用它的包覆盖",
+    "proces": "内部依赖：cn2an 的唯一依赖，未导出到 flake packages，由使用它的包覆盖",
 }
 
 

@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | [日本語](MAINTENANCE.ja.md) | 偽中国語
 
 
+## 2027-01-02T22:36:46+09:00
+
+**摘要**：CI 旧赤 整理——旧 workflow 削除、breeze-tts-model unfree 許可、riscv64 煙測 qemu 包 変更
+
+- 旧 workflow 8 個 削除（退役 dsh-webauthn-host / ds-harness-remote、未導出 cn2an / proces）
+- `check-workflows.py` EXEMPT：cn2an / proces 登録
+- `build-package.yml`：`allow-unfree` 入力（既定 false）。breeze-tts-model workflow true 渡
+- 煙測 qemu 導入：`qemu-user qemu-user-binfmt binfmt-support`（26.04 `qemu-user-static` 候補 無）
+
+| commit | 説明 |
+|------|------|
+| `38388754` | fix(ci): 旧 workflow 8 個 削除、breeze-tts-model unfree 許可、riscv64 煙測 qemu 包 変更 |
+| 本条目 | docs(MAINTENANCE): CI 旧赤 整理 記録 |
+
 ## 2027-01-02T22:16:00+09:00
 
 **摘要**：dsh-api-balance 0.4.0-rc.1.1 → 0.4.0-rc.1.2 — 法定祝日終日低谷課金、7 套祝日主題、開発者 switch

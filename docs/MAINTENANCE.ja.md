@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2027-01-02T22:36:46+09:00
+
+**概要**：CI の旧赤を整理——古い workflow を削除、breeze-tts-model の unfree を許可、riscv64 煙測の qemu パッケージ変更
+
+- 古い workflow 8 個を削除（退役 dsh-webauthn-host / ds-harness-remote、未エクスポート cn2an / proces）
+- `check-workflows.py` の EXEMPT に cn2an / proces を登録
+- `build-package.yml` に `allow-unfree` 入力（既定 false）。breeze-tts-model workflow は true を渡す
+- 煙測の qemu インストールは `qemu-user qemu-user-binfmt binfmt-support`（26.04 では `qemu-user-static` の候補なし）
+
+| コミット | 説明 |
+|------|------|
+| `38388754` | fix(ci): 古い workflow 8 個を削除、breeze-tts-model の unfree 許可、riscv64 煙測の qemu パッケージ変更 |
+| 本エントリ | docs(MAINTENANCE): CI の旧赤整理を記録 |
+
 ## 2027-01-02T22:16:00+09:00
 
 **概要**：dsh-api-balance 0.4.0-rc.1.1 → 0.4.0-rc.1.2 — 法定祝日の終日オフピーク課金、7 つの祝日テーマ、開発者スイッチ

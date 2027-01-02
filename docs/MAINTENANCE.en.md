@@ -3,6 +3,20 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2027-01-02T22:36:46+09:00
+
+**Summary**: CI cleanup — drop stale workflows, allow unfree for breeze-tts-model, qemu packages for the riscv64 smoke test
+
+- Delete 8 stale workflows (retired dsh-webauthn-host / ds-harness-remote; unexported cn2an / proces)
+- `check-workflows.py`: EXEMPT entries for cn2an / proces
+- `build-package.yml`: `allow-unfree` input (default false); breeze-tts-model workflow passes true
+- Smoke-test qemu install: `qemu-user qemu-user-binfmt binfmt-support` (no `qemu-user-static` candidate on 26.04)
+
+| Commit | Description |
+|------|------|
+| `38388754` | fix(ci): drop 8 stale workflows, allow unfree for breeze-tts-model, qemu packages for the riscv64 smoke test |
+| this entry | docs(MAINTENANCE): record the CI backlog cleanup |
+
 ## 2027-01-02T22:16:00+09:00
 
 **Summary**: dsh-api-balance 0.4.0-rc.1.1 → 0.4.0-rc.1.2 — statutory-holiday off-peak billing, 7 festival themes, developer switch

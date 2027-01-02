@@ -12,5 +12,6 @@ jobs:
     with:
       package: "breeze-tts-model"
       runs-on: "ubuntu-latest"
+      allow-unfree: true
       riscv64-cross: false
     secrets: inherit
