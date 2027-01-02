@@ -59,8 +59,9 @@
         "ja": "使用量リング"
       },
       "description": {
-        "en": "Shows DeepSeek account balance, usage breakdown, charts and service status in the webui usage ring popover, with local Breeze voice alerts and model/cloned-voice settings.",
-        "zh": "在 WebUI 用量圆环弹出面板显示余额、用量明细、图表、服务状态，支持本地 Breeze 语音与模型/克隆音色设置。"
+        "en": "Shows DeepSeek account balance, usage breakdown, cost charts and service status in the WebUI usage ring popover, with peak/off-peak and Chinese public-holiday billing markers (7 festival themes), local Breeze voice alerts and model/cloned-voice settings.",
+        "zh": "在 WebUI 用量圆环与弹出面板中显示 DeepSeek 账户余额、用量明细、消耗图表与服务状态，支持峰谷 / 中国法定节假日低谷计费标记（7 套节日主题色）、本地 Breeze 语音提醒及模型/克隆音色设置。",
+        "ja": "WebUI の使用量リングとポップアップに DeepSeek の残高・使用量内訳・コストグラフ・サービス状態を表示し、ピーク/オフピークと中国法定祝日の課金マーカー（7 つの祝日テーマ色）、ローカル Breeze 音声通知、モデル/クローン音色設定に対応します。"
       },
       "icon": "https://raw.githubusercontent.com/Kihara777/dsh-api-balance/main/assets/icon-180.png",
       "author": "狐莉和小爪",
