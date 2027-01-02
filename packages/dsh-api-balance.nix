@@ -14,14 +14,14 @@
 # node_modules tree once the NixKits dsh module injects this package there.
 stdenv.mkDerivation (finalAttrs: {
   pname = "dsh-api-balance";
-  version = "0.4.0-rc.1.1";
+  version = "0.4.0-rc.1.2";
 
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchurl {
-    url = "https://registry.npmjs.org/@kihara777/dsh-api-balance/-/dsh-api-balance-0.4.0-rc.1.1.tgz";
-    hash = "sha256-kRT7BODO72GbbPBBOMegMq+4v/mVjIg3ZpQn5mhGUJc=";
+    url = "https://registry.npmjs.org/@kihara777/dsh-api-balance/-/dsh-api-balance-0.4.0-rc.1.2.tgz";
+    hash = "sha256-JFGW7yuCDOVIg/ytB7gFMF0l6lWWCna0HGGfACgQmgA=";
   };
 
   # npm tarball extracts to package/.  No npm install: the tarball is

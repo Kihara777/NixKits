@@ -3,6 +3,23 @@
 [中文](../MAINTENANCE.md) | [English](MAINTENANCE.en.md) | 日本語 | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2027-01-02T22:16:00+09:00
+
+**概要**：dsh-api-balance 0.4.0-rc.1.1 → 0.4.0-rc.1.2 — 法定祝日の終日オフピーク課金、7 つの祝日テーマ、開発者スイッチ
+
+- 安定版：version・npm tarball URL・hash を 0.4.0-rc.1.2 に同期
+- 不安定版：rev → `2c9102c`、hash・npmDepsHash を同期、ビルド通過
+- `site/index.json` のバージョンと publishTimestamp を同期
+- 四言語 docs（dsh-api-balance ページ）のバージョンと祝日記述を同期
+
+安定版 hash は registry tarball 由来：`sha256-JFGW7yuCDOVIg/ytB7gFMF0l6lWWCna0HGGfACgQmgA=`（1,118,988 B）、不安定版 rev `2c9102c374fdcf88e97f1f7a39c5916d15d30728`、publishTimestamp 1798895615。
+上流タグ `v0.4.0-rc.1.2` / ブランチ `release/v0.4.0-rc.1.2`（dsh-api-balance `2c9102c`）、npm 0.4.0-rc.1.2、Release <https://github.com/Kihara777/dsh-api-balance/releases/tag/v0.4.0-rc.1.2>。
+
+| コミット | 説明 |
+|------|------|
+| `2c01764` | chore(dsh-api-balance): unstable を 0.4.0-rc.1.2 に追従（rev 2c9102c、npmDepsHash）+ 四言語 docs のバージョンと祝日記述 |
+| 本エントリ | docs(MAINTENANCE): dsh-api-balance 0.4.0-rc.1.2 同期を記録 |
+
 ## 2026-12-31T10:44:05+09:00
 
 **概要**：dsh-linghu 0.2.1 — リリース前レビュー修正後の初版；connect status の lossless JSON 修正

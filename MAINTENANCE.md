@@ -3,6 +3,23 @@
 中文 | [English](docs/MAINTENANCE.en.md) | [日本語](docs/MAINTENANCE.ja.md) | [偽中国語](docs/MAINTENANCE.pcn.md)
 
 
+## 2027-01-02T22:16:00+09:00
+
+**摘要**：dsh-api-balance 0.4.0-rc.1.1 → 0.4.0-rc.1.2 — 补法定节假日低谷计费、7 套节日主题、开发者开关
+
+- 稳定包：version、npm tarball URL、hash 同步 0.4.0-rc.1.2
+- 不稳定包：rev → `2c9102c`，hash、npmDepsHash 同步；build 通过
+- `site/index.json` 版本与 publishTimestamp 同步
+- 四语文档（dsh-api-balance 页）版本与节假日描述同步
+
+stable hash 取自 registry tarball：`sha256-JFGW7yuCDOVIg/ytB7gFMF0l6lWWCna0HGGfACgQmgA=`（1,118,988 B）；unstable rev `2c9102c374fdcf88e97f1f7a39c5916d15d30728`；publishTimestamp 1798895615。
+上游 tag `v0.4.0-rc.1.2` / 分支 `release/v0.4.0-rc.1.2`（dsh-api-balance `2c9102c`）；npm 0.4.0-rc.1.2；Release <https://github.com/Kihara777/dsh-api-balance/releases/tag/v0.4.0-rc.1.2>。
+
+| 提交 | 说明 |
+|------|------|
+| `2c01764` | chore(dsh-api-balance): unstable 跟进 0.4.0-rc.1.2（rev 2c9102c、npmDepsHash）+ 四语文档版本与节假日描述 |
+| 本条目 | docs(MAINTENANCE): 记录 dsh-api-balance 0.4.0-rc.1.2 同步 |
+
 ## 2026-12-31T10:44:05+09:00
 
 **摘要**：dsh-linghu 0.2.1 — 评审修复后首发与 connect status 修复

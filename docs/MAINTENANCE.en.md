@@ -3,6 +3,23 @@
 [中文](../MAINTENANCE.md) | English | [日本語](MAINTENANCE.ja.md) | [偽中国語](MAINTENANCE.pcn.md)
 
 
+## 2027-01-02T22:16:00+09:00
+
+**Summary**: dsh-api-balance 0.4.0-rc.1.1 → 0.4.0-rc.1.2 — statutory-holiday off-peak billing, 7 festival themes, developer switch
+
+- Stable package: version, npm tarball URL and hash synced to 0.4.0-rc.1.2
+- Unstable package: rev → `2c9102c`, hash and npmDepsHash synced; build passes
+- `site/index.json` version and publishTimestamp synced
+- Four-language docs (dsh-api-balance page): version and holiday description synced
+
+Stable hash from the registry tarball: `sha256-JFGW7yuCDOVIg/ytB7gFMF0l6lWWCna0HGGfACgQmgA=` (1,118,988 B); unstable rev `2c9102c374fdcf88e97f1f7a39c5916d15d30728`; publishTimestamp 1798895615.
+Upstream tag `v0.4.0-rc.1.2` / branch `release/v0.4.0-rc.1.2` (dsh-api-balance `2c9102c`); npm 0.4.0-rc.1.2; Release <https://github.com/Kihara777/dsh-api-balance/releases/tag/v0.4.0-rc.1.2>.
+
+| Commit | Description |
+|------|------|
+| `2c01764` | chore(dsh-api-balance): unstable to 0.4.0-rc.1.2 (rev 2c9102c, npmDepsHash) + four-language docs version and holiday description |
+| this entry | docs(MAINTENANCE): record the dsh-api-balance 0.4.0-rc.1.2 sync |
+
 ## 2026-12-31T10:44:05+09:00
 
 **Summary**: dsh-linghu 0.2.1 — first release after the pre-release review fixes; connect status lossless JSON fix
