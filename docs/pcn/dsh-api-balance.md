@@ -16,7 +16,7 @@ DeepSeek Harness 的 API 用量余額插件「用量環」——webui 用量圓�
 |------|-----|
 | 源码 repo | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
-| 安定版 | `0.4.0-rc.1.1`（版 與 release tag 現行 DSH 追従） |
+| 安定版 | `0.4.0-rc.1.2`（版 與 release tag 現行 DSH 追従） |
 | 種別 | DSH Host + Client plugin |
 | license | MITNC-1.1 |
 | 作者 | 狐莉和小爪 |
@@ -29,7 +29,7 @@ DeepSeek Harness 的 API 用量余額插件「用量環」——webui 用量圓�
 ### 方式 A：`dsh plugin add`（DSH native）
 
 ```bash
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.4.0-rc.1.1   # npm（推奨）
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.4.0-rc.1.2   # npm（推奨）
 dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main（不安定版）
 ```
 
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub ma
 
 NixKits 二 wrapper package 提供：
 
-- `pkgs.dsh-api-balance`：**安定版**。公開 npm tarball（現在 `0.4.0-rc.1.1`）固定、再現可能。
+- `pkgs.dsh-api-balance`：**安定版**。公開 npm tarball（現在 `0.4.0-rc.1.2`）固定、再現可能。
 - `pkgs.dsh-api-balance-unstable`：**不安定版**。plugin repo `main` 固定 commit 自 源码 build（npm 不使用）。本地・先行試用 向。
 
 ```nix
@@ -62,7 +62,7 @@ NixKits 二 wrapper package 提供：
 
 ## wrapper 更新
 
-- `packages/dsh-api-balance.nix`：安定版 wrapper。npm tarball 的 `version`・URL・`hash`（現在 `0.4.0-rc.1.1`）固定。更新時 三者 同時 変更。
+- `packages/dsh-api-balance.nix`：安定版 wrapper。npm tarball 的 `version`・URL・`hash`（現在 `0.4.0-rc.1.2`）固定。更新時 三者 同時 変更。
 - `packages/dsh-api-balance-unstable.nix`：不安定版 wrapper。plugin `main` 的 `rev`・源码 `hash`・`npmDepsHash` 固定。更新時 三者 同時 変更。
 - 汎用手順 `nix-flake-update-check` 技能。本地 不安定版 使用。
 
@@ -74,5 +74,5 @@ NixKits 二 wrapper package 提供：
 - **用量**：当日 / 当月 / 30 日 消費（金額 + token + model 別内訳）與 日別 / 月別 chart
 - **状態**：DeepSeek service 状態 與 event（失敗時 自動 此 page 落）
 - **platform token**：既定 本機瀏覽器 login 状態 自 自動 scan、手動接続 fallback
-- **音声**：本地 Breeze-TTS。外部 service 設定 file / 環境変数 指定（本 repo `services.dsh-voice` NixOS 上 同 `config.json` 生成・Breeze 管理、非 NixOS 同 schema 手写 可）；非 NixOS Linux x64 plugin 設定内 Breeze runtime download・托管 可。「model / 音色 / 朗読」3 子標籤、公式量化 variant 與 clone 音色、峰/谷課金通知
-- **UI 強化**：多言語（zh / en / ja）、峰時赤 theme、内容 合 panel 幅、Enter 改行 switch、右上「…」menu fullscreen switch、前/次 質問 button 等
+- **音声**：本地 Breeze-TTS。外部 service 設定 file / 環境変数 指定（本 repo `services.dsh-voice` NixOS 上 同 `config.json` 生成・Breeze 管理、非 NixOS 同 schema 手写 可）；非 NixOS Linux x64 plugin 設定内 Breeze runtime download・托管 可。「model / 音色 / 朗読」3 子標籤、公式量化 variant 與 clone 音色、峰/谷與中国法定祝日課金通知
+- **UI 強化**：多言語（zh / en / ja）、峰時赤 theme、中国法定祝日 theme（7 套祝日色）、内容 合 panel 幅、Enter 改行 switch、右上「…」menu fullscreen switch、前/次 質問 button 等

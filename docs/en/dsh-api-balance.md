@@ -16,7 +16,7 @@ API usage and balance plugin "Usage ring" for DeepSeek Harness — shows account
 |------|-------|
 | Source repository | <https://github.com/Kihara777/dsh-api-balance> |
 | npm name | `@kihara777/dsh-api-balance` |
-| Stable version | `0.4.0-rc.1.1` (version and release tag follow the current DSH release) |
+| Stable version | `0.4.0-rc.1.2` (version and release tag follow the current DSH release) |
 | Type | DSH Host + Client plugin |
 | License | MITNC-1.1 |
 | Author | 狐莉和小爪 |
@@ -29,7 +29,7 @@ Author: 狐莉和小爪. Developed by Kitsunori with accessibility assistance fr
 ### Route A: `dsh plugin add` (native DSH)
 
 ```bash
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.4.0-rc.1.1   # npm (recommended)
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.4.0-rc.1.2   # npm (recommended)
 dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main (unstable)
 ```
 
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub ma
 
 NixKits provides two wrapper packages:
 
-- `pkgs.dsh-api-balance`: the **stable** package, pinned to the published npm tarball (`0.4.0-rc.1.1`), reproducible.
+- `pkgs.dsh-api-balance`: the **stable** package, pinned to the published npm tarball (`0.4.0-rc.1.2`), reproducible.
 - `pkgs.dsh-api-balance-unstable`: the **unstable** package, built from a pinned commit on the plugin repository's `main` branch, not npm; intended for local use / early adoption.
 
 ```nix
@@ -62,7 +62,7 @@ Besides injecting environment variables, `services.dsh-voice` declaratively gene
 
 ## Updating the wrappers
 
-- `packages/dsh-api-balance.nix`: stable wrapper; pins the npm tarball `version`, URL and `hash` (currently `0.4.0-rc.1.1`). Update all three together.
+- `packages/dsh-api-balance.nix`: stable wrapper; pins the npm tarball `version`, URL and `hash` (currently `0.4.0-rc.1.2`). Update all three together.
 - `packages/dsh-api-balance-unstable.nix`: unstable wrapper; pins a `rev` on the plugin's `main` branch plus the source `hash` and `npmDepsHash`. Update all three together.
 - General flow: `nix-flake-update-check` skill. Local use defaults to the unstable package.
 
@@ -74,5 +74,5 @@ Full feature documentation lives in the [new repository](https://github.com/Kiha
 - **Usage**: today / this-month / 30-day consumption (cost + tokens + per-model breakdown) with daily / monthly charts
 - **Status**: DeepSeek service status and incidents (failures fall back to this page automatically)
 - **Platform token**: auto-scanned from local browser sessions by default, manual connect as fallback
-- **Voice**: local Breeze-TTS; external services come from the config file / environment (this repo's `services.dsh-voice` generates the same `config.json` and manages Breeze on NixOS; non-NixOS can hand-write the same schema); on non-NixOS Linux x64 the plugin can also download and manage the Breeze runtime itself; Model / Voice / Playback sub-tabs, official quantization variants and cloned voice, peak/off-peak pricing alerts
-- **UI enhancements**: languages (zh / en / ja), peak-hour red theme, content-fitted panel width, Enter-to-newline toggle, fullscreen toggle in the 「…」 menu, previous/next question buttons, etc.
+- **Voice**: local Breeze-TTS; external services come from the config file / environment (this repo's `services.dsh-voice` generates the same `config.json` and manages Breeze on NixOS; non-NixOS can hand-write the same schema); on non-NixOS Linux x64 the plugin can also download and manage the Breeze runtime itself; Model / Voice / Playback sub-tabs, official quantization variants and cloned voice, peak/off-peak and Chinese statutory-holiday pricing alerts
+- **UI enhancements**: languages (zh / en / ja), peak-hour red theme, statutory-holiday themes (7 festival palettes), content-fitted panel width, Enter-to-newline toggle, fullscreen toggle in the 「…」 menu, previous/next question buttons, etc.

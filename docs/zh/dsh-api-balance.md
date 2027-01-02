@@ -16,7 +16,7 @@ DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量
 |------|-----|
 | 源码仓库 | <https://github.com/Kihara777/dsh-api-balance> |
 | npm 名 | `@kihara777/dsh-api-balance` |
-| 稳定版 | `0.4.0-rc.1.1`（版本与 release tag 跟随当前 DSH 版本） |
+| 稳定版 | `0.4.0-rc.1.2`（版本与 release tag 跟随当前 DSH 版本） |
 | 类型 | DSH Host + Client 插件 |
 | 许可 | MITNC-1.1 |
 | 作者 | 狐莉和小爪 |
@@ -29,7 +29,7 @@ DeepSeek Harness 的 API 用量余额插件「用量环」——在 webui 用量
 ### 方式 A：`dsh plugin add`（DSH 原生）
 
 ```bash
-dsh plugin --profile web add @kihara777/dsh-api-balance@0.4.0-rc.1.1   # npm（推荐）
+dsh plugin --profile web add @kihara777/dsh-api-balance@0.4.0-rc.1.2   # npm（推荐）
 dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub main（不稳定）
 ```
 
@@ -37,7 +37,7 @@ dsh plugin --profile web add github:Kihara777/dsh-api-balance        # GitHub ma
 
 NixKits 提供两个封装包：
 
-- `pkgs.dsh-api-balance`：**稳定版**，从 npm 发布的 tarball 锁定（当前 `0.4.0-rc.1.1`），可复现。
+- `pkgs.dsh-api-balance`：**稳定版**，从 npm 发布的 tarball 锁定（当前 `0.4.0-rc.1.2`），可复现。
 - `pkgs.dsh-api-balance-unstable`：**不稳定版**，从插件仓库 `main` 的固定 commit 拉源码构建，不走 npm；本地/尝鲜使用。
 
 ```nix
@@ -62,7 +62,7 @@ NixKits 提供两个封装包：
 
 ## 封装更新方式
 
-- `packages/dsh-api-balance.nix`：稳定包，锁定 npm tarball 的 `version`、URL 与 `hash`（当前 `0.4.0-rc.1.1`）；升级时同步改三者。
+- `packages/dsh-api-balance.nix`：稳定包，锁定 npm tarball 的 `version`、URL 与 `hash`（当前 `0.4.0-rc.1.2`）；升级时同步改三者。
 - `packages/dsh-api-balance-unstable.nix`：不稳定包，固定插件 `main` 的一个 `rev` 与 `hash`、`npmDepsHash`；升级时同步改三者。
 - 通用流程见 `nix-flake-update-check` 技能；默认本地使用不稳定包。
 
@@ -74,5 +74,5 @@ NixKits 提供两个封装包：
 - **用量**：当日 / 当月 / 30 日消耗（金额 + token + 分模型明细）与按日 / 按月图表
 - **状态**：DeepSeek 服务状态与事件（接口失败自动落到该页）
 - **平台令牌**：默认从本机浏览器登录态自动扫描，手动连接为回退
-- **语音**：本地 Breeze-TTS；外部服务由配置文件 / 环境变量指定（本仓 `services.dsh-voice` 在 NixOS 上生成同一份 `config.json` 并管理 Breeze，非 NixOS 可按同一 schema 手写）；非 NixOS Linux x64 也可在插件设置里下载并托管 Breeze 运行时；设置分「模型 / 音色 / 朗读」三个子标签，支持官方量化模型与克隆音色，峰谷计费提示
-- **界面增强**：多语言（zh / en / ja）、峰时红色标识、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏、上一条 / 下一条提问圆钮等
+- **语音**：本地 Breeze-TTS；外部服务由配置文件 / 环境变量指定（本仓 `services.dsh-voice` 在 NixOS 上生成同一份 `config.json` 并管理 Breeze，非 NixOS 可按同一 schema 手写）；非 NixOS Linux x64 也可在插件设置里下载并托管 Breeze 运行时；设置分「模型 / 音色 / 朗读」三个子标签，支持官方量化模型与克隆音色，峰谷计费与法定节假日低谷提示
+- **界面增强**：多语言（zh / en / ja）、峰时红色标识、法定节假日主题（7 套节日色）、面板按内容自适应宽度、回车换行开关、右上「…」菜单切换全屏、上一条 / 下一条提问圆钮等
